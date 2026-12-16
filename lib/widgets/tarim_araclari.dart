@@ -1,0 +1,208 @@
+import 'package:flutter/material.dart';
+import '../utils/renkler.dart';
+import '../screens/toprak_analizi/toprak_analizi_ekrani.dart';
+import '../screens/mahsul_kontrolu/mahsul_kontrol_ekrani.dart';
+
+class TarimAraclari extends StatelessWidget {
+  const TarimAraclari({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+
+      children: [
+
+        // Menü başlığı
+        const Text(
+          'Tarım Araçları',
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: UygulamaRenkleri.anaRenk,
+          ),
+        ),
+
+        const SizedBox(height: 4),
+
+        const Text(
+          'Üretiminizi akıllıca yönetin.',
+          style: TextStyle(
+            fontSize: 13,
+            color: Color(0xFF68766A),
+          ),
+        ),
+
+        const SizedBox(height: 14),
+
+        // Üç sütunlu araç menüsü
+        GridView.count(
+          crossAxisCount: 3,
+
+          shrinkWrap: true,
+
+          physics: const NeverScrollableScrollPhysics(),
+
+          padding: EdgeInsets.zero,
+
+          crossAxisSpacing: 10,
+          mainAxisSpacing: 10,
+
+          childAspectRatio: 0.95,
+
+          children: [
+
+            aracKarti(
+              'Toprak Analizi',
+              Icons.science_outlined,
+              const Color(0xFF205B39),
+              const Color(0xFFE5EFDE),
+
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        const ToprakAnaliziEkrani(),
+                  ),
+                );
+              },
+            ),
+
+            aracKarti(
+              'Mahsul Kontrolü',
+              Icons.gpp_maybe_outlined,
+              const Color(0xFFB17C32),
+              const Color(0xFFFFF0D9),
+
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        const MahsulKontrolEkrani(),
+                  ),
+                );
+              },
+            ),
+
+            aracKarti(
+              'Tarlalarım',
+              Icons.agriculture_outlined,
+              const Color(0xFF547B36),
+              const Color(0xFFEAF0DA),
+            ),
+
+            aracKarti(
+              'Analiz Geçmişi',
+              Icons.history,
+              const Color(0xFF527DA8),
+              const Color(0xFFE6EFF8),
+            ),
+
+            aracKarti(
+              'Mahsul Rehberi',
+              Icons.menu_book_outlined,
+              const Color(0xFF205B39),
+              const Color(0xFFE5EFDE),
+            ),
+
+            aracKarti(
+              'Tarım Takvimi',
+              Icons.calendar_month_outlined,
+              const Color(0xFF99753B),
+              const Color(0xFFF8EFDD),
+            ),
+
+            aracKarti(
+              'Gelir - Gider',
+              Icons.account_balance_wallet_outlined,
+              const Color(0xFF527B46),
+              const Color(0xFFE8F0E3),
+            ),
+
+            aracKarti(
+              'Akıllı Sulama',
+              Icons.water_drop_outlined,
+              const Color(0xFF4B8FB8),
+              const Color(0xFFE4F1F9),
+            ),
+
+            aracKarti(
+              'Toprak Besinleri',
+              Icons.grass,
+              const Color(0xFF806044),
+              const Color(0xFFF3EADF),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  // Ortak araç kartı tasarımı
+  Widget aracKarti(
+    String baslik,
+    IconData ikon,
+    Color ikonRengi,
+    Color ikonArkaPlani, {
+    VoidCallback? onTap,
+  }) {
+    return Material(
+      color: UygulamaRenkleri.beyaz,
+
+      borderRadius: BorderRadius.circular(14),
+
+      clipBehavior: Clip.antiAlias,
+
+      child: InkWell(
+        onTap: onTap,
+
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+
+            children: [
+
+              // İkonun arka planı
+              Container(
+                width: 42,
+                height: 42,
+
+                decoration: BoxDecoration(
+                  color: ikonArkaPlani,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+
+                child: Icon(
+                  ikon,
+                  size: 25,
+                  color: ikonRengi,
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              // Araç adı
+              Flexible(
+                child: Text(
+                  baslik,
+
+                  textAlign: TextAlign.center,
+
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: UygulamaRenkleri.yaziRengi,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
