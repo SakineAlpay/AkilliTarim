@@ -7,6 +7,7 @@ import '../../models/kimlik/kullanici.dart';
 import 'muhendis_basvurulari_ekrani.dart';
 import 'kullanici_yonetimi_ekrani.dart';
 import 'sistem_istatistikleri_ekrani.dart';
+import '../rehber/rehber_liste_ekrani.dart';
 
 class AdminAnaEkrani extends StatelessWidget {
   final Kullanici kullanici;
@@ -155,12 +156,16 @@ class AdminAnaEkrani extends StatelessWidget {
 
             // MAHSUL YONETIMI
             _yonetimKarti(
-              context,
-              'Mahsul Yönetimi',
-              'Mahsul bilgilerini ve rehberlerini düzenleyin.',
-              Icons.grass_rounded,
-              const Color(0xFF81AD68),
-            ),
+  context,
+  'Mahsul Rehberi Onayları',
+  'Rehberleri inceleyin, onaylayın veya reddedin.',
+  Icons.menu_book_outlined,
+  const Color(0xFF81AD68),
+
+  hedefEkran: const RehberListeEkrani(
+    rol: 'ADMIN',
+  ),
+),
 
             // TARIMSAL UYARILAR
             _yonetimKarti(

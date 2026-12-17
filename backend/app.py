@@ -44,6 +44,9 @@ from routes.tarla_routes import (
 from routes.analiz_routes import (
     analiz_routes_olustur
 )
+from routes.rehber_routes import (
+    rehber_routes_olustur
+)
 
 
 # Ortam degiskenlerini yukle
@@ -235,9 +238,12 @@ def uygulama_olustur():
     analiz_routes_olustur(
         tahmin_servisi,
         uyari_servisi
+     )
     )
-)
-    
+    # Mahsul rehberi API'leri
+    app.register_blueprint(
+        rehber_routes_olustur()
+    )
 
     # ============================================
     # ANA API ADRESI

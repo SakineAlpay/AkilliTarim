@@ -4,6 +4,8 @@ import '../profil/profil_navigasyonu.dart';
 
 import '../../models/kimlik/kullanici.dart';
 
+import '../rehber/rehber_liste_ekrani.dart';
+
 class MuhendisAnaEkrani extends StatelessWidget {
   final Kullanici kullanici;
   final Future<void> Function() cikisYap;
@@ -84,11 +86,22 @@ class MuhendisAnaEkrani extends StatelessWidget {
                       const Color(0xFFD5A34F),
                     ),
                     _modulKarti(
-                      context,
-                      'Mahsul Rehberi',
-                      Icons.grass_rounded,
-                      const Color(0xFF81AD68),
-                    ),
+  context,
+  'Mahsul Rehberi',
+  Icons.grass_rounded,
+  const Color(0xFF81AD68),
+
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const RehberListeEkrani(
+          rol: 'MUHENDIS',
+        ),
+      ),
+    );
+  },
+),
                     _modulKarti(
                       context,
                       'Bildirimler',

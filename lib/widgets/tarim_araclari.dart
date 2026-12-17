@@ -4,6 +4,7 @@ import '../utils/renkler.dart';
 import '../screens/toprak_analizi/toprak_analizi_ekrani.dart';
 import '../screens/mahsul_kontrolu/mahsul_kontrol_ekrani.dart';
 import '../screens/analiz/analiz_gecmisi_ekrani.dart';
+import '../screens/rehber/rehber_liste_ekrani.dart';
 
 class TarimAraclari extends StatelessWidget {
   const TarimAraclari({super.key});
@@ -109,9 +110,20 @@ class TarimAraclari extends StatelessWidget {
             aracKarti(
               'Mahsul Rehberi',
               Icons.menu_book_outlined,
-              const Color(0xFF205B39),
-              const Color(0xFFE5EFDE),
-            ),
+               const Color(0xFF205B39),
+               const Color(0xFFE5EFDE),
+
+              onTap: () {
+                  Navigator.push(
+                 context,
+                MaterialPageRoute(
+                 builder: (_) => const RehberListeEkrani(
+                   rol: 'CIFTCI',
+              ),
+             ),
+           );
+      },
+),
 
             aracKarti(
               'Tarım Takvimi',
