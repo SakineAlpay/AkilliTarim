@@ -13,9 +13,7 @@ class MuhendisBasvurulariEkrani extends StatefulWidget {
       _MuhendisBasvurulariEkraniState();
 }
 
-class _MuhendisBasvurulariEkraniState
-    extends State<MuhendisBasvurulariEkrani> {
-
+class _MuhendisBasvurulariEkraniState extends State<MuhendisBasvurulariEkrani> {
   final _apiServisi = AdminApiServisi();
 
   List<MuhendisBasvurusu> _basvurular = [];
@@ -46,8 +44,7 @@ class _MuhendisBasvurulariEkraniState
     });
 
     try {
-      final sonuc =
-          await _apiServisi.muhendisBasvurulariniGetir(
+      final sonuc = await _apiServisi.muhendisBasvurulariniGetir(
         onayDurumu: _secilenDurum,
       );
 
@@ -56,25 +53,19 @@ class _MuhendisBasvurulariEkraniState
       setState(() {
         _basvurular = sonuc;
       });
-
     } on KimlikApiHatasi catch (hata) {
-
       if (!mounted) return;
 
       setState(() {
         _hataMesaji = hata.mesaj;
       });
-
     } catch (_) {
-
       if (!mounted) return;
 
       setState(() {
         _hataMesaji = 'Başvurular yüklenemedi.';
       });
-
     } finally {
-
       if (mounted) {
         setState(() {
           _yukleniyor = false;
@@ -87,10 +78,7 @@ class _MuhendisBasvurulariEkraniState
   // ONAYLAMA ISLEMI
   // ============================================
 
-  Future<void> _onayla(
-    MuhendisBasvurusu basvuru,
-  ) async {
-
+  Future<void> _onayla(MuhendisBasvurusu basvuru) async {
     if (_islemYapiliyor || _yukleniyor) return;
 
     final onay = await showDialog<bool>(
@@ -133,9 +121,7 @@ class _MuhendisBasvurulariEkraniState
     if (!mounted || onay != true) return;
 
     await _islemiGerceklestir(
-      () => _apiServisi.muhendisOnayla(
-        basvuru.kullaniciId,
-      ),
+      () => _apiServisi.muhendisOnayla(basvuru.kullaniciId),
     );
   }
 
@@ -143,17 +129,12 @@ class _MuhendisBasvurulariEkraniState
   // REDDETME ISLEMI
   // ============================================
 
-  Future<void> _reddet(
-    MuhendisBasvurusu basvuru,
-  ) async {
-
+  Future<void> _reddet(MuhendisBasvurusu basvuru) async {
     if (_islemYapiliyor || _yukleniyor) return;
 
     final redNedeni = await showDialog<String>(
       context: context,
-      builder: (_) => _RetNedeniPenceresi(
-        muhendisAdi: basvuru.tamAd,
-      ),
+      builder: (_) => _RetNedeniPenceresi(muhendisAdi: basvuru.tamAd),
     );
 
     if (!mounted || redNedeni == null) return;
@@ -170,10 +151,7 @@ class _MuhendisBasvurulariEkraniState
   // ORTAK ISLEM YONETIMI
   // ============================================
 
-  Future<void> _islemiGerceklestir(
-    Future<String> Function() islem,
-  ) async {
-
+  Future<void> _islemiGerceklestir(Future<String> Function() islem) async {
     if (_islemYapiliyor) return;
 
     setState(() {
@@ -188,27 +166,15 @@ class _MuhendisBasvurulariEkraniState
       _mesajGoster(mesaj);
 
       await _basvurulariGetir();
-
     } on KimlikApiHatasi catch (hata) {
-
       if (!mounted) return;
 
-      _mesajGoster(
-        hata.mesaj,
-        hataMi: true,
-      );
-
+      _mesajGoster(hata.mesaj, hataMi: true);
     } catch (_) {
-
       if (!mounted) return;
 
-      _mesajGoster(
-        'İşlem gerçekleştirilemedi.',
-        hataMi: true,
-      );
-
+      _mesajGoster('İşlem gerçekleştirilemedi.', hataMi: true);
     } finally {
-
       if (mounted) {
         setState(() {
           _islemYapiliyor = false;
@@ -217,16 +183,11 @@ class _MuhendisBasvurulariEkraniState
     }
   }
 
-  void _mesajGoster(
-    String mesaj, {
-    bool hataMi = false,
-  }) {
+  void _mesajGoster(String mesaj, {bool hataMi = false}) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(mesaj),
-        backgroundColor: hataMi
-            ? _hataRengi
-            : UygulamaRenkleri.anaRenk,
+        backgroundColor: hataMi ? _hataRengi : UygulamaRenkleri.anaRenk,
       ),
     );
   }
@@ -263,12 +224,9 @@ class _MuhendisBasvurulariEkraniState
 
             _filtreAlani(),
 
-            if (_islemYapiliyor)
-              const LinearProgressIndicator(),
+            if (_islemYapiliyor) const LinearProgressIndicator(),
 
-            Expanded(
-              child: _icerigiGetir(),
-            ),
+            Expanded(child: _icerigiGetir()),
           ],
         ),
       ),
@@ -287,10 +245,7 @@ class _MuhendisBasvurulariEkraniState
 
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [
-            Color(0xFF205B39),
-            Color(0xFF4F8758),
-          ],
+          colors: [Color(0xFF205B39), Color(0xFF4F8758)],
         ),
         borderRadius: BorderRadius.circular(22),
       ),
@@ -299,11 +254,7 @@ class _MuhendisBasvurulariEkraniState
         crossAxisAlignment: CrossAxisAlignment.start,
 
         children: [
-          Icon(
-            Icons.fact_check_outlined,
-            size: 42,
-            color: Colors.white,
-          ),
+          Icon(Icons.fact_check_outlined, size: 42, color: Colors.white),
 
           SizedBox(height: 12),
 
@@ -321,11 +272,7 @@ class _MuhendisBasvurulariEkraniState
           Text(
             'Ziraat mühendisi başvurularını inceleyin '
             've uygun hesapların erişimini onaylayın.',
-            style: TextStyle(
-              color: Colors.white,
-              height: 1.5,
-              fontSize: 13,
-            ),
+            style: TextStyle(color: Colors.white, height: 1.5, fontSize: 13),
           ),
         ],
       ),
@@ -378,10 +325,7 @@ class _MuhendisBasvurulariEkraniState
     );
   }
 
-  Widget _filtreButonu(
-    String baslik,
-    String? durum,
-  ) {
+  Widget _filtreButonu(String baslik, String? durum) {
     return ChoiceChip(
       label: Text(baslik),
       selected: _secilenDurum == durum,
@@ -410,9 +354,7 @@ class _MuhendisBasvurulariEkraniState
   Widget _icerigiGetir() {
     if (_yukleniyor) {
       return const Center(
-        child: CircularProgressIndicator(
-          color: UygulamaRenkleri.anaRenk,
-        ),
+        child: CircularProgressIndicator(color: UygulamaRenkleri.anaRenk),
       );
     }
 
@@ -438,13 +380,10 @@ class _MuhendisBasvurulariEkraniState
 
         itemCount: _basvurular.length,
 
-        separatorBuilder: (_, _) =>
-            const SizedBox(height: 14),
+        separatorBuilder: (_, _) => const SizedBox(height: 14),
 
         itemBuilder: (context, index) {
-          return _basvuruKarti(
-            _basvurular[index],
-          );
+          return _basvuruKarti(_basvurular[index]);
         },
       ),
     );
@@ -454,13 +393,8 @@ class _MuhendisBasvurulariEkraniState
   // BASVURU KARTI
   // ============================================
 
-  Widget _basvuruKarti(
-    MuhendisBasvurusu basvuru,
-  ) {
-
-    final durumRengi = _durumRengi(
-      basvuru.onayDurumu,
-    );
+  Widget _basvuruKarti(MuhendisBasvurusu basvuru) {
+    final durumRengi = _durumRengi(basvuru.onayDurumu);
 
     return Container(
       padding: const EdgeInsets.all(18),
@@ -506,8 +440,7 @@ class _MuhendisBasvurulariEkraniState
 
               Expanded(
                 child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
 
                   children: [
                     Text(
@@ -523,10 +456,7 @@ class _MuhendisBasvurulariEkraniState
 
                     const Text(
                       'Ziraat Mühendisi',
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: Color(0xFF68766A),
-                      ),
+                      style: TextStyle(fontSize: 13, color: Color(0xFF68766A)),
                     ),
                   ],
                 ),
@@ -537,10 +467,7 @@ class _MuhendisBasvurulariEkraniState
           const SizedBox(height: 16),
 
           Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 7,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
 
             decoration: BoxDecoration(
               color: durumRengi.withValues(alpha: 0.12),
@@ -561,17 +488,9 @@ class _MuhendisBasvurulariEkraniState
 
           const Divider(),
 
-          _bilgiSatiri(
-            Icons.email_outlined,
-            'E-posta',
-            basvuru.eposta,
-          ),
+          _bilgiSatiri(Icons.email_outlined, 'E-posta', basvuru.eposta),
 
-          _bilgiSatiri(
-            Icons.phone_outlined,
-            'Telefon',
-            basvuru.telefon,
-          ),
+          _bilgiSatiri(Icons.phone_outlined, 'Telefon', basvuru.telefon),
 
           _bilgiSatiri(
             Icons.agriculture_outlined,
@@ -588,26 +507,18 @@ class _MuhendisBasvurulariEkraniState
           _bilgiSatiri(
             Icons.calendar_today_outlined,
             'Başvuru Tarihi',
-            _tarihBicimlendir(
-              basvuru.olusturmaTarihi,
-            ),
+            _tarihBicimlendir(basvuru.olusturmaTarihi),
           ),
 
           if (basvuru.onayTarihi != null)
             _bilgiSatiri(
               Icons.event_available_outlined,
               'Değerlendirme Tarihi',
-              _tarihBicimlendir(
-                basvuru.onayTarihi!,
-              ),
+              _tarihBicimlendir(basvuru.onayTarihi!),
             ),
 
           if (basvuru.redNedeni != null)
-            _bilgiSatiri(
-              Icons.info_outline,
-              'Ret Nedeni',
-              basvuru.redNedeni!,
-            ),
+            _bilgiSatiri(Icons.info_outline, 'Ret Nedeni', basvuru.redNedeni!),
 
           if (basvuru.bekliyorMu) ...[
             const SizedBox(height: 14),
@@ -620,22 +531,15 @@ class _MuhendisBasvurulariEkraniState
               children: [
                 Expanded(
                   child: OutlinedButton.icon(
-                    onPressed: _islemYapiliyor
-                        ? null
-                        : () => _reddet(basvuru),
+                    onPressed: _islemYapiliyor ? null : () => _reddet(basvuru),
 
-                    icon: const Icon(
-                      Icons.close_rounded,
-                      size: 18,
-                    ),
+                    icon: const Icon(Icons.close_rounded, size: 18),
 
                     label: const Text('Reddet'),
 
                     style: OutlinedButton.styleFrom(
                       foregroundColor: _hataRengi,
-                      side: const BorderSide(
-                        color: _hataRengi,
-                      ),
+                      side: const BorderSide(color: _hataRengi),
                       minimumSize: const Size(0, 48),
                     ),
                   ),
@@ -645,21 +549,15 @@ class _MuhendisBasvurulariEkraniState
 
                 Expanded(
                   child: ElevatedButton.icon(
-                    onPressed: _islemYapiliyor
-                        ? null
-                        : () => _onayla(basvuru),
+                    onPressed: _islemYapiliyor ? null : () => _onayla(basvuru),
 
-                    icon: const Icon(
-                      Icons.check_rounded,
-                      size: 18,
-                    ),
+                    icon: const Icon(Icons.check_rounded, size: 18),
 
                     label: const Text('Onayla'),
 
                     style: ElevatedButton.styleFrom(
                       minimumSize: const Size(0, 48),
-                      backgroundColor:
-                          UygulamaRenkleri.anaRenk,
+                      backgroundColor: UygulamaRenkleri.anaRenk,
                       foregroundColor: Colors.white,
                     ),
                   ),
@@ -676,11 +574,7 @@ class _MuhendisBasvurulariEkraniState
   // BILGI SATIRI
   // ============================================
 
-  Widget _bilgiSatiri(
-    IconData ikon,
-    String baslik,
-    String deger,
-  ) {
+  Widget _bilgiSatiri(IconData ikon, String baslik, String deger) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 7),
 
@@ -688,18 +582,13 @@ class _MuhendisBasvurulariEkraniState
         crossAxisAlignment: CrossAxisAlignment.start,
 
         children: [
-          Icon(
-            ikon,
-            size: 20,
-            color: UygulamaRenkleri.anaRenk,
-          ),
+          Icon(ikon, size: 20, color: UygulamaRenkleri.anaRenk),
 
           const SizedBox(width: 12),
 
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
 
               children: [
                 Text(
@@ -773,10 +662,7 @@ class _MuhendisBasvurulariEkraniState
 
             const Text(
               'Başvuru Bulunamadı',
-              style: TextStyle(
-                fontSize: 21,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 8),
@@ -785,9 +671,7 @@ class _MuhendisBasvurulariEkraniState
               'Seçilen filtreye uygun mühendis '
               'başvurusu bulunmuyor.',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Color(0xFF68766A),
-              ),
+              style: TextStyle(color: Color(0xFF68766A)),
             ),
 
             const SizedBox(height: 20),
@@ -816,18 +700,11 @@ class _MuhendisBasvurulariEkraniState
           mainAxisSize: MainAxisSize.min,
 
           children: [
-            const Icon(
-              Icons.error_outline,
-              color: _hataRengi,
-              size: 70,
-            ),
+            const Icon(Icons.error_outline, color: _hataRengi, size: 70),
 
             const SizedBox(height: 16),
 
-            Text(
-              _hataMesaji!,
-              textAlign: TextAlign.center,
-            ),
+            Text(_hataMesaji!, textAlign: TextAlign.center),
 
             const SizedBox(height: 20),
 
@@ -850,18 +727,13 @@ class _MuhendisBasvurulariEkraniState
 class _RetNedeniPenceresi extends StatefulWidget {
   final String muhendisAdi;
 
-  const _RetNedeniPenceresi({
-    required this.muhendisAdi,
-  });
+  const _RetNedeniPenceresi({required this.muhendisAdi});
 
   @override
-  State<_RetNedeniPenceresi> createState() =>
-      _RetNedeniPenceresiState();
+  State<_RetNedeniPenceresi> createState() => _RetNedeniPenceresiState();
 }
 
-class _RetNedeniPenceresiState
-    extends State<_RetNedeniPenceresi> {
-
+class _RetNedeniPenceresiState extends State<_RetNedeniPenceresi> {
   final _formKey = GlobalKey<FormState>();
 
   final _controller = TextEditingController();
@@ -914,8 +786,7 @@ class _RetNedeniPenceresiState
               validator: (deger) {
                 final metin = deger?.trim() ?? '';
 
-                if (metin.length < 5 ||
-                    metin.length > 500) {
+                if (metin.length < 5 || metin.length > 500) {
                   return 'Ret nedeni 5-500 karakter olmalıdır.';
                 }
 
@@ -937,10 +808,7 @@ class _RetNedeniPenceresiState
         ElevatedButton(
           onPressed: () {
             if (_formKey.currentState!.validate()) {
-              Navigator.pop(
-                context,
-                _controller.text.trim(),
-              );
+              Navigator.pop(context, _controller.text.trim());
             }
           },
 

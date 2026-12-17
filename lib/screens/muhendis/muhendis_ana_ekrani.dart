@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
 
+import '../profil/profil_navigasyonu.dart';
+
 import '../../models/kimlik/kullanici.dart';
 
 class MuhendisAnaEkrani extends StatelessWidget {
   final Kullanici kullanici;
-  final VoidCallback cikisYap;
+  final Future<void> Function() cikisYap;
+  final Future<void> Function() profilYenile;
+  final Future<void> Function() yenidenGiris;
 
   const MuhendisAnaEkrani({
     super.key,
     required this.kullanici,
     required this.cikisYap,
+    required this.profilYenile,
+    required this.yenidenGiris,
   });
 
   static const _anaRenk = Color(0xFF205B39);
@@ -49,8 +55,7 @@ class MuhendisAnaEkrani extends StatelessWidget {
             const SizedBox(height: 16),
             LayoutBuilder(
               builder: (context, constraints) {
-                final sutunSayisi =
-                    constraints.maxWidth >= 700 ? 3 : 2;
+                final sutunSayisi = constraints.maxWidth >= 700 ? 3 : 2;
 
                 return GridView.count(
                   crossAxisCount: sutunSayisi,
@@ -95,6 +100,12 @@ class MuhendisAnaEkrani extends StatelessWidget {
                       'Profilim',
                       Icons.person_outline,
                       const Color(0xFF205B39),
+                      onTap: () => profilNavigasyonu(
+                        context,
+                        cikisYap: cikisYap,
+                        profilYenile: profilYenile,
+                        yenidenGiris: yenidenGiris,
+                      ),
                     ),
                   ],
                 );
@@ -111,10 +122,7 @@ class MuhendisAnaEkrani extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [
-            Color(0xFF205B39),
-            Color(0xFF4F8758),
-          ],
+          colors: [Color(0xFF205B39), Color(0xFF4F8758)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -123,11 +131,7 @@ class MuhendisAnaEkrani extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
-            Icons.agriculture_rounded,
-            color: Colors.white,
-            size: 46,
-          ),
+          const Icon(Icons.agriculture_rounded, color: Colors.white, size: 46),
           const SizedBox(height: 16),
           Text(
             'Hoş geldiniz, ${kullanici.ad}',
@@ -140,19 +144,13 @@ class MuhendisAnaEkrani extends StatelessWidget {
           const SizedBox(height: 8),
           const Text(
             'Ziraat Mühendisi',
-            style: TextStyle(
-              color: Colors.white70,
-              fontSize: 16,
-            ),
+            style: TextStyle(color: Colors.white70, fontSize: 16),
           ),
           const SizedBox(height: 16),
           const Text(
             'Bilginizle çiftçilere rehberlik edin, '
             'daha verimli bir tarıma katkı sağlayın.',
-            style: TextStyle(
-              color: Colors.white,
-              height: 1.5,
-            ),
+            style: TextStyle(color: Colors.white, height: 1.5),
           ),
         ],
       ),
@@ -163,20 +161,21 @@ class MuhendisAnaEkrani extends StatelessWidget {
     BuildContext context,
     String baslik,
     IconData ikon,
-    Color renk,
-  ) {
+    Color renk, {
+    VoidCallback? onTap,
+  }) {
     return Material(
       color: Colors.white,
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
-        onTap: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('$baslik modülü henüz hazır değil.'),
-            ),
-          );
-        },
+        onTap:
+            onTap ??
+            () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text('$baslik modülü henüz hazır değil.')),
+              );
+            },
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(
@@ -188,11 +187,7 @@ class MuhendisAnaEkrani extends StatelessWidget {
                   color: renk.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: Icon(
-                  ikon,
-                  color: renk,
-                  size: 30,
-                ),
+                child: Icon(ikon, color: renk, size: 30),
               ),
               const SizedBox(height: 12),
               Flexible(

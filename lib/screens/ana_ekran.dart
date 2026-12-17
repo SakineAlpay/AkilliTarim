@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'profil/profil_navigasyonu.dart';
+
 import '../models/kimlik/kullanici.dart';
 import '../utils/renkler.dart';
 import '../widgets/navigation/alt_menu.dart';
@@ -7,12 +9,16 @@ import 'ana_sayfa.dart';
 
 class AnaEkran extends StatefulWidget {
   final Kullanici kullanici;
-  final VoidCallback cikisYap;
+  final Future<void> Function() cikisYap;
+  final Future<void> Function() profilYenile;
+  final Future<void> Function() yenidenGiris;
 
   const AnaEkran({
     super.key,
     required this.kullanici,
     required this.cikisYap,
+    required this.profilYenile,
+    required this.yenidenGiris,
   });
 
   @override
@@ -31,9 +37,7 @@ class _AnaEkranState extends State<AnaEkran> {
   @override
   Widget build(BuildContext context) {
     final List<Widget> ekranlar = [
-      AnaSayfa(
-        kullanici: widget.kullanici,
-      ),
+      AnaSayfa(kullanici: widget.kullanici),
 
       geciciEkran(
         'Tarlalarım',
@@ -53,10 +57,7 @@ class _AnaEkranState extends State<AnaEkran> {
     return Scaffold(
       backgroundColor: UygulamaRenkleri.arkaPlan,
 
-      body: IndexedStack(
-        index: seciliIndex,
-        children: ekranlar,
-      ),
+      body: IndexedStack(index: seciliIndex, children: ekranlar),
 
       bottomNavigationBar: AltMenu(
         seciliIndex: seciliIndex,
@@ -73,9 +74,7 @@ class _AnaEkranState extends State<AnaEkran> {
     return Scaffold(
       backgroundColor: UygulamaRenkleri.arkaPlan,
 
-      appBar: AppBar(
-        title: const Text('Ayarlar'),
-      ),
+      appBar: AppBar(title: const Text('Ayarlar')),
 
       body: SafeArea(
         top: false,
@@ -98,22 +97,25 @@ class _AnaEkranState extends State<AnaEkran> {
             const SizedBox(height: 14),
 
             _ayarKarti(
-              'Profil Bilgilerim',
-              'Kişisel bilgilerinizi görüntüleyin.',
-              Icons.person_outline,
-            ),
+  'Profil Bilgilerim',
+  'Kişisel bilgilerinizi görüntüleyin.',
+  Icons.person_outline,
+  onTap: () => _profilAc(ProfilHedefi.profil),
+),
 
-            _ayarKarti(
-              'Şifre Değiştir',
-              'Hesabınızın güvenliğini yönetin.',
-              Icons.lock_outline,
-            ),
+_ayarKarti(
+  'Şifre Değiştir',
+  'Hesabınızın güvenliğini yönetin.',
+  Icons.lock_outline,
+  onTap: () => _profilAc(ProfilHedefi.sifre),
+),
 
-            _ayarKarti(
-              'Bildirim Ayarları',
-              'Bildirim tercihlerinizi düzenleyin.',
-              Icons.notifications_outlined,
-            ),
+_ayarKarti(
+  'Bildirim Ayarları',
+  'Bildirim tercihlerinizi düzenleyin.',
+  Icons.notifications_outlined,
+  onTap: () => _profilAc(ProfilHedefi.bildirim),
+),
 
             const SizedBox(height: 24),
 
@@ -149,10 +151,7 @@ class _AnaEkranState extends State<AnaEkran> {
             const Text(
               'Akıllı Tarım • Sürüm 1.0.0',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 12,
-                color: Color(0xFF68766A),
-              ),
+              style: TextStyle(fontSize: 12, color: Color(0xFF68766A)),
             ),
           ],
         ),
@@ -170,10 +169,7 @@ class _AnaEkranState extends State<AnaEkran> {
 
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [
-            Color(0xFF205B39),
-            Color(0xFF4F8758),
-          ],
+          colors: [Color(0xFF205B39), Color(0xFF4F8758)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -215,10 +211,7 @@ class _AnaEkranState extends State<AnaEkran> {
 
                 Text(
                   widget.kullanici.eposta,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: Colors.white70,
-                  ),
+                  style: const TextStyle(fontSize: 13, color: Colors.white70),
                 ),
 
                 const SizedBox(height: 10),
@@ -253,11 +246,20 @@ class _AnaEkranState extends State<AnaEkran> {
   // AYAR KARTLARI
   // ============================================
 
+  Future<void> _profilAc(ProfilHedefi hedef) => profilNavigasyonu(
+    context,
+    cikisYap: widget.cikisYap,
+    profilYenile: widget.profilYenile,
+    yenidenGiris: widget.yenidenGiris,
+    hedef: hedef,
+  );
+
   Widget _ayarKarti(
     String baslik,
     String aciklama,
-    IconData ikon,
-  ) {
+    IconData ikon, {
+    VoidCallback? onTap,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
 
@@ -268,15 +270,15 @@ class _AnaEkranState extends State<AnaEkran> {
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
 
-          onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  '$baslik ekranı geliştirme aşamasında.',
-                ),
-              ),
-            );
-          },
+          onTap:
+              onTap ??
+              () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('$baslik ekranı geliştirme aşamasında.'),
+                  ),
+                );
+              },
 
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -292,11 +294,7 @@ class _AnaEkranState extends State<AnaEkran> {
                     borderRadius: BorderRadius.circular(14),
                   ),
 
-                  child: Icon(
-                    ikon,
-                    color: UygulamaRenkleri.anaRenk,
-                    size: 25,
-                  ),
+                  child: Icon(ikon, color: UygulamaRenkleri.anaRenk, size: 25),
                 ),
 
                 const SizedBox(width: 14),
@@ -355,18 +353,13 @@ class _AnaEkranState extends State<AnaEkran> {
 
         label: const Text(
           'Çıkış Yap',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
 
         style: OutlinedButton.styleFrom(
           foregroundColor: const Color(0xFFC94C4C),
 
-          side: const BorderSide(
-            color: Color(0xFFC94C4C),
-          ),
+          side: const BorderSide(color: Color(0xFFC94C4C)),
 
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
@@ -430,17 +423,11 @@ class _AnaEkranState extends State<AnaEkran> {
   // GECICI MODUL EKRANLARI
   // ============================================
 
-  Widget geciciEkran(
-    String baslik,
-    String aciklama,
-    IconData ikon,
-  ) {
+  Widget geciciEkran(String baslik, String aciklama, IconData ikon) {
     return Scaffold(
       backgroundColor: UygulamaRenkleri.arkaPlan,
 
-      appBar: AppBar(
-        title: Text(baslik),
-      ),
+      appBar: AppBar(title: Text(baslik)),
 
       body: SafeArea(
         top: false,
@@ -464,11 +451,7 @@ class _AnaEkranState extends State<AnaEkran> {
                     borderRadius: BorderRadius.circular(28),
                   ),
 
-                  child: Icon(
-                    ikon,
-                    size: 50,
-                    color: UygulamaRenkleri.anaRenk,
-                  ),
+                  child: Icon(ikon, size: 50, color: UygulamaRenkleri.anaRenk),
                 ),
 
                 const SizedBox(height: 24),

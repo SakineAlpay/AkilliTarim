@@ -13,8 +13,7 @@ class KullaniciYonetimiEkrani extends StatefulWidget {
       _KullaniciYonetimiEkraniState();
 }
 
-class _KullaniciYonetimiEkraniState
-    extends State<KullaniciYonetimiEkrani> {
+class _KullaniciYonetimiEkraniState extends State<KullaniciYonetimiEkrani> {
   final _apiServisi = AdminApiServisi();
   final _aramaController = TextEditingController();
 
@@ -92,9 +91,7 @@ class _KullaniciYonetimiEkraniState
   // HESAP DURUMUNU DEGISTIR
   // ============================================
 
-  Future<void> _hesapDurumunuDegistir(
-    KullaniciKaydi kullanici,
-  ) async {
+  Future<void> _hesapDurumunuDegistir(KullaniciKaydi kullanici) async {
     if (_islemYapiliyor || _yukleniyor) return;
 
     final yeniDurum = !kullanici.aktif;
@@ -104,31 +101,23 @@ class _KullaniciYonetimiEkraniState
       builder: (dialogContext) {
         return AlertDialog(
           icon: Icon(
-            yeniDurum
-                ? Icons.check_circle_outline
-                : Icons.block_rounded,
+            yeniDurum ? Icons.check_circle_outline : Icons.block_rounded,
             size: 48,
-            color: yeniDurum
-                ? UygulamaRenkleri.anaRenk
-                : _hataRengi,
+            color: yeniDurum ? UygulamaRenkleri.anaRenk : _hataRengi,
           ),
 
-          title: Text(
-            yeniDurum
-                ? 'Hesabı Aktifleştir'
-                : 'Hesabı Pasifleştir',
-          ),
+          title: Text(yeniDurum ? 'Hesabı Aktifleştir' : 'Hesabı Pasifleştir'),
 
           content: Text(
             yeniDurum
                 ? '${kullanici.tamAd} isimli kullanıcının '
-                    'hesabını aktifleştirmek istiyor musunuz? '
-                    'Diğer giriş koşulları sağlanıyorsa '
-                    'kullanıcı tekrar giriş yapabilecektir.'
+                      'hesabını aktifleştirmek istiyor musunuz? '
+                      'Diğer giriş koşulları sağlanıyorsa '
+                      'kullanıcı tekrar giriş yapabilecektir.'
                 : '${kullanici.tamAd} isimli kullanıcının '
-                    'hesabını pasifleştirmek istiyor musunuz?\n\n'
-                    'Mevcut oturumları geçersiz kılınacak '
-                    've sisteme erişimi engellenecektir.',
+                      'hesabını pasifleştirmek istiyor musunuz?\n\n'
+                      'Mevcut oturumları geçersiz kılınacak '
+                      've sisteme erişimi engellenecektir.',
           ),
 
           actions: [
@@ -151,11 +140,7 @@ class _KullaniciYonetimiEkraniState
                 foregroundColor: Colors.white,
               ),
 
-              child: Text(
-                yeniDurum
-                    ? 'Aktifleştir'
-                    : 'Pasifleştir',
-              ),
+              child: Text(yeniDurum ? 'Aktifleştir' : 'Pasifleştir'),
             ),
           ],
         );
@@ -169,8 +154,7 @@ class _KullaniciYonetimiEkraniState
     });
 
     try {
-      final mesaj =
-          await _apiServisi.kullaniciDurumunuGuncelle(
+      final mesaj = await _apiServisi.kullaniciDurumunuGuncelle(
         kullaniciId: kullanici.kullaniciId,
         aktif: yeniDurum,
       );
@@ -183,17 +167,11 @@ class _KullaniciYonetimiEkraniState
     } on KimlikApiHatasi catch (hata) {
       if (!mounted) return;
 
-      _mesajGoster(
-        hata.mesaj,
-        hataMi: true,
-      );
+      _mesajGoster(hata.mesaj, hataMi: true);
     } catch (_) {
       if (!mounted) return;
 
-      _mesajGoster(
-        'Hesap durumu güncellenemedi.',
-        hataMi: true,
-      );
+      _mesajGoster('Hesap durumu güncellenemedi.', hataMi: true);
     } finally {
       if (mounted) {
         setState(() {
@@ -203,16 +181,11 @@ class _KullaniciYonetimiEkraniState
     }
   }
 
-  void _mesajGoster(
-    String mesaj, {
-    bool hataMi = false,
-  }) {
+  void _mesajGoster(String mesaj, {bool hataMi = false}) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(mesaj),
-        backgroundColor: hataMi
-            ? _hataRengi
-            : UygulamaRenkleri.anaRenk,
+        backgroundColor: hataMi ? _hataRengi : UygulamaRenkleri.anaRenk,
       ),
     );
   }
@@ -271,55 +244,32 @@ class _KullaniciYonetimiEkraniState
             physics: const AlwaysScrollableScrollPhysics(),
 
             slivers: [
-              SliverToBoxAdapter(
-                child: _baslikKarti(),
-              ),
+              SliverToBoxAdapter(child: _baslikKarti()),
 
-              SliverToBoxAdapter(
-                child: _aramaAlani(),
-              ),
+              SliverToBoxAdapter(child: _aramaAlani()),
 
-              SliverToBoxAdapter(
-                child: _filtreAlani(),
-              ),
+              SliverToBoxAdapter(child: _filtreAlani()),
 
               if (_islemYapiliyor)
-                const SliverToBoxAdapter(
-                  child: LinearProgressIndicator(),
-                ),
+                const SliverToBoxAdapter(child: LinearProgressIndicator()),
 
               if (_yukleniyor)
                 const SliverFillRemaining(
                   hasScrollBody: false,
-                  child: Center(
-                    child: CircularProgressIndicator(),
-                  ),
+                  child: Center(child: CircularProgressIndicator()),
                 )
               else if (_hataMesaji != null)
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: _hataEkrani(),
-                )
+                SliverFillRemaining(hasScrollBody: false, child: _hataEkrani())
               else if (_kullanicilar.isEmpty)
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: _bosEkran(),
-                )
+                SliverFillRemaining(hasScrollBody: false, child: _bosEkran())
               else
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(
-                    16, 0, 16, 24,
-                  ),
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
 
                   sliver: SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) {
-                        return _kullaniciKarti(
-                          _kullanicilar[index],
-                        );
-                      },
-                      childCount: _kullanicilar.length,
-                    ),
+                    delegate: SliverChildBuilderDelegate((context, index) {
+                      return _kullaniciKarti(_kullanicilar[index]);
+                    }, childCount: _kullanicilar.length),
                   ),
                 ),
             ],
@@ -341,10 +291,7 @@ class _KullaniciYonetimiEkraniState
 
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [
-            Color(0xFF205B39),
-            Color(0xFF4F8758),
-          ],
+          colors: [Color(0xFF205B39), Color(0xFF4F8758)],
         ),
         borderRadius: BorderRadius.circular(22),
       ),
@@ -353,11 +300,7 @@ class _KullaniciYonetimiEkraniState
         crossAxisAlignment: CrossAxisAlignment.start,
 
         children: [
-          Icon(
-            Icons.manage_accounts_outlined,
-            size: 44,
-            color: Colors.white,
-          ),
+          Icon(Icons.manage_accounts_outlined, size: 44, color: Colors.white),
 
           SizedBox(height: 12),
 
@@ -375,11 +318,7 @@ class _KullaniciYonetimiEkraniState
           Text(
             'Çiftçi ve mühendis hesaplarını inceleyin, '
             'arayın ve erişim durumlarını yönetin.',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 13,
-              height: 1.5,
-            ),
+            style: TextStyle(color: Colors.white, fontSize: 13, height: 1.5),
           ),
         ],
       ),
@@ -436,9 +375,7 @@ class _KullaniciYonetimiEkraniState
           filled: true,
           fillColor: Colors.white,
 
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
         ),
       ),
     );
@@ -476,25 +413,19 @@ class _KullaniciYonetimiEkraniState
               _filtreButonu(
                 'Tümü',
                 _secilenRol == null,
-                pasif
-                    ? null
-                    : () => _rolSec(null),
+                pasif ? null : () => _rolSec(null),
               ),
 
               _filtreButonu(
                 'Çiftçi',
                 _secilenRol == 'CIFTCI',
-                pasif
-                    ? null
-                    : () => _rolSec('CIFTCI'),
+                pasif ? null : () => _rolSec('CIFTCI'),
               ),
 
               _filtreButonu(
                 'Mühendis',
                 _secilenRol == 'MUHENDIS',
-                pasif
-                    ? null
-                    : () => _rolSec('MUHENDIS'),
+                pasif ? null : () => _rolSec('MUHENDIS'),
               ),
             ],
           ),
@@ -519,25 +450,19 @@ class _KullaniciYonetimiEkraniState
               _filtreButonu(
                 'Tümü',
                 _secilenAktiflik == null,
-                pasif
-                    ? null
-                    : () => _aktiflikSec(null),
+                pasif ? null : () => _aktiflikSec(null),
               ),
 
               _filtreButonu(
                 'Aktif',
                 _secilenAktiflik == true,
-                pasif
-                    ? null
-                    : () => _aktiflikSec(true),
+                pasif ? null : () => _aktiflikSec(true),
               ),
 
               _filtreButonu(
                 'Pasif',
                 _secilenAktiflik == false,
-                pasif
-                    ? null
-                    : () => _aktiflikSec(false),
+                pasif ? null : () => _aktiflikSec(false),
               ),
             ],
           ),
@@ -552,17 +477,12 @@ class _KullaniciYonetimiEkraniState
                       ? 'Kullanıcı listesi'
                       : '${_kullanicilar.length} kullanıcı bulundu',
 
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: _griRenk,
-                  ),
+                  style: const TextStyle(fontSize: 13, color: _griRenk),
                 ),
               ),
 
               TextButton(
-                onPressed: pasif
-                    ? null
-                    : _filtreleriTemizle,
+                onPressed: pasif ? null : _filtreleriTemizle,
                 child: const Text('Filtreleri Temizle'),
               ),
             ],
@@ -572,11 +492,7 @@ class _KullaniciYonetimiEkraniState
     );
   }
 
-  Widget _filtreButonu(
-    String baslik,
-    bool secili,
-    VoidCallback? tikla,
-  ) {
+  Widget _filtreButonu(String baslik, bool secili, VoidCallback? tikla) {
     return ChoiceChip(
       label: Text(baslik),
 
@@ -585,9 +501,7 @@ class _KullaniciYonetimiEkraniState
       selectedColor: const Color(0xFFE5EFDE),
       backgroundColor: Colors.white,
 
-      onSelected: tikla == null
-          ? null
-          : (_) => tikla(),
+      onSelected: tikla == null ? null : (_) => tikla(),
     );
   }
 
@@ -611,12 +525,8 @@ class _KullaniciYonetimiEkraniState
   // KULLANICI KARTI
   // ============================================
 
-  Widget _kullaniciKarti(
-    KullaniciKaydi kullanici,
-  ) {
-    final rolRengi = kullanici.ciftciMi
-        ? UygulamaRenkleri.anaRenk
-        : _maviRenk;
+  Widget _kullaniciKarti(KullaniciKaydi kullanici) {
+    final rolRengi = kullanici.ciftciMi ? UygulamaRenkleri.anaRenk : _maviRenk;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
@@ -663,8 +573,7 @@ class _KullaniciYonetimiEkraniState
 
               Expanded(
                 child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
 
                   children: [
                     Text(
@@ -703,9 +612,7 @@ class _KullaniciYonetimiEkraniState
             children: [
               _durumEtiketi(
                 kullanici.durumMetni,
-                kullanici.aktif
-                    ? UygulamaRenkleri.anaRenk
-                    : _hataRengi,
+                kullanici.aktif ? UygulamaRenkleri.anaRenk : _hataRengi,
               ),
 
               if (kullanici.muhendisMi)
@@ -720,24 +627,12 @@ class _KullaniciYonetimiEkraniState
 
           const Divider(),
 
-          _bilgiSatiri(
-            Icons.email_outlined,
-            'E-posta',
-            kullanici.eposta,
-          ),
+          _bilgiSatiri(Icons.email_outlined, 'E-posta', kullanici.eposta),
 
-          _bilgiSatiri(
-            Icons.phone_outlined,
-            'Telefon',
-            kullanici.telefon,
-          ),
+          _bilgiSatiri(Icons.phone_outlined, 'Telefon', kullanici.telefon),
 
           if (kullanici.ciftciMi)
-            _bilgiSatiri(
-              Icons.location_on_outlined,
-              'Konum',
-              kullanici.konum,
-            ),
+            _bilgiSatiri(Icons.location_on_outlined, 'Konum', kullanici.konum),
 
           _bilgiSatiri(
             Icons.badge_outlined,
@@ -758,9 +653,7 @@ class _KullaniciYonetimiEkraniState
             child: OutlinedButton.icon(
               onPressed: _islemYapiliyor || _yukleniyor
                   ? null
-                  : () => _hesapDurumunuDegistir(
-                        kullanici,
-                      ),
+                  : () => _hesapDurumunuDegistir(kullanici),
 
               icon: Icon(
                 kullanici.aktif
@@ -770,9 +663,7 @@ class _KullaniciYonetimiEkraniState
               ),
 
               label: Text(
-                kullanici.aktif
-                    ? 'Hesabı Pasifleştir'
-                    : 'Hesabı Aktifleştir',
+                kullanici.aktif ? 'Hesabı Pasifleştir' : 'Hesabı Aktifleştir',
               ),
 
               style: OutlinedButton.styleFrom(
@@ -801,15 +692,9 @@ class _KullaniciYonetimiEkraniState
   // DURUM ETIKETLERI
   // ============================================
 
-  Widget _durumEtiketi(
-    String metin,
-    Color renk,
-  ) {
+  Widget _durumEtiketi(String metin, Color renk) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 12,
-        vertical: 7,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
 
       decoration: BoxDecoration(
         color: renk.withValues(alpha: 0.12),
@@ -844,11 +729,7 @@ class _KullaniciYonetimiEkraniState
   // BILGI SATIRI
   // ============================================
 
-  Widget _bilgiSatiri(
-    IconData ikon,
-    String baslik,
-    String deger,
-  ) {
+  Widget _bilgiSatiri(IconData ikon, String baslik, String deger) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 7),
 
@@ -856,26 +737,18 @@ class _KullaniciYonetimiEkraniState
         crossAxisAlignment: CrossAxisAlignment.start,
 
         children: [
-          Icon(
-            ikon,
-            color: UygulamaRenkleri.anaRenk,
-            size: 20,
-          ),
+          Icon(ikon, color: UygulamaRenkleri.anaRenk, size: 20),
 
           const SizedBox(width: 12),
 
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
 
               children: [
                 Text(
                   baslik,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: _griRenk,
-                  ),
+                  style: const TextStyle(fontSize: 11, color: _griRenk),
                 ),
 
                 const SizedBox(height: 4),
@@ -919,10 +792,7 @@ class _KullaniciYonetimiEkraniState
 
             const Text(
               'Kullanıcı Bulunamadı',
-              style: TextStyle(
-                fontSize: 21,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 8),
@@ -960,18 +830,11 @@ class _KullaniciYonetimiEkraniState
           mainAxisSize: MainAxisSize.min,
 
           children: [
-            const Icon(
-              Icons.error_outline,
-              size: 70,
-              color: _hataRengi,
-            ),
+            const Icon(Icons.error_outline, size: 70, color: _hataRengi),
 
             const SizedBox(height: 16),
 
-            Text(
-              _hataMesaji!,
-              textAlign: TextAlign.center,
-            ),
+            Text(_hataMesaji!, textAlign: TextAlign.center),
 
             const SizedBox(height: 20),
 

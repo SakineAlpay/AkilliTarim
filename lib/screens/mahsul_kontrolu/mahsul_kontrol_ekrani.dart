@@ -11,13 +11,10 @@ class MahsulKontrolEkrani extends StatefulWidget {
   const MahsulKontrolEkrani({super.key});
 
   @override
-  State<MahsulKontrolEkrani> createState() =>
-      _MahsulKontrolEkraniState();
+  State<MahsulKontrolEkrani> createState() => _MahsulKontrolEkraniState();
 }
 
-class _MahsulKontrolEkraniState
-    extends State<MahsulKontrolEkrani> {
-
+class _MahsulKontrolEkraniState extends State<MahsulKontrolEkrani> {
   final _formAnahtari = GlobalKey<FormState>();
 
   final _azot = TextEditingController();
@@ -71,19 +68,12 @@ class _MahsulKontrolEkraniState
   }
 
   // Girilen metni sayiya donusturur.
-  double sayiyaDonustur(
-    TextEditingController kontrolcu,
-  ) {
-    return double.parse(
-      kontrolcu.text.trim().replaceAll(',', '.'),
-    );
+  double sayiyaDonustur(TextEditingController kontrolcu) {
+    return double.parse(kontrolcu.text.trim().replaceAll(',', '.'));
   }
 
   // Mahsul gorselini getirir.
-  Widget mahsulGorseli(
-    String mahsulAdi, {
-    double boyut = 55,
-  }) {
+  Widget mahsulGorseli(String mahsulAdi, {double boyut = 55}) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(10),
       child: SizedBox(
@@ -119,14 +109,11 @@ class _MahsulKontrolEkraniState
       backgroundColor: const Color(0xFFF5F7F2),
 
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(24),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
 
       builder: (sheetContext) {
-        final mahsuller =
-            MahsulBilgileri.mahsulIsimleri.entries.toList();
+        final mahsuller = MahsulBilgileri.mahsulIsimleri.entries.toList();
 
         return SafeArea(
           child: FractionallySizedBox(
@@ -134,7 +121,6 @@ class _MahsulKontrolEkraniState
 
             child: Column(
               children: [
-
                 const SizedBox(height: 12),
 
                 Container(
@@ -161,10 +147,7 @@ class _MahsulKontrolEkraniState
 
                 const Text(
                   'Eklemek istediğiniz mahsulü seçin.',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Color(0xFF68766A),
-                  ),
+                  style: TextStyle(fontSize: 13, color: Color(0xFF68766A)),
                 ),
 
                 const SizedBox(height: 16),
@@ -185,47 +168,33 @@ class _MahsulKontrolEkraniState
                     itemBuilder: (context, index) {
                       final mahsul = mahsuller[index];
 
-                      final secili =
-                          _secilenMahsul == mahsul.key;
+                      final secili = _secilenMahsul == mahsul.key;
 
                       return Material(
-                        color: secili
-                            ? const Color(0xFFE5EFDE)
-                            : Colors.white,
+                        color: secili ? const Color(0xFFE5EFDE) : Colors.white,
 
-                        borderRadius:
-                            BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(14),
 
                         clipBehavior: Clip.antiAlias,
 
                         child: ListTile(
-                          contentPadding:
-                              const EdgeInsets.all(10),
+                          contentPadding: const EdgeInsets.all(10),
 
-                          leading: mahsulGorseli(
-                            mahsul.key,
-                          ),
+                          leading: mahsulGorseli(mahsul.key),
 
                           title: Text(
                             mahsul.value,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w600,
-                            ),
+                            style: const TextStyle(fontWeight: FontWeight.w600),
                           ),
 
                           trailing: Icon(
-                            secili
-                                ? Icons.check_circle
-                                : Icons.chevron_right,
+                            secili ? Icons.check_circle : Icons.chevron_right,
 
                             color: UygulamaRenkleri.anaRenk,
                           ),
 
                           onTap: () {
-                            Navigator.pop(
-                              sheetContext,
-                              mahsul.key,
-                            );
+                            Navigator.pop(sheetContext, mahsul.key);
                           },
                         ),
                       );
@@ -255,9 +224,7 @@ class _MahsulKontrolEkraniState
     if (secilenMahsul == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text(
-            'Lütfen eklemek istediğiniz mahsulü seçiniz.',
-          ),
+          content: Text('Lütfen eklemek istediğiniz mahsulü seçiniz.'),
         ),
       );
       return;
@@ -284,8 +251,7 @@ class _MahsulKontrolEkraniState
         yagis: sayiyaDonustur(_yagis),
       );
 
-      final sonuc =
-          await _mahsulServisi.mahsulDegerlendir(
+      final sonuc = await _mahsulServisi.mahsulDegerlendir(
         toprakVerisi,
         secilenMahsul,
       );
@@ -297,7 +263,6 @@ class _MahsulKontrolEkraniState
       });
 
       sonucGoster(sonuc);
-
     } catch (hata) {
       if (!mounted) return;
 
@@ -305,15 +270,9 @@ class _MahsulKontrolEkraniState
         SnackBar(
           backgroundColor: Colors.red.shade700,
 
-          content: Text(
-            hata.toString().replaceFirst(
-              'Exception: ',
-              '',
-            ),
-          ),
+          content: Text(hata.toString().replaceFirst('Exception: ', '')),
         ),
       );
-
     } finally {
       if (mounted) {
         setState(() {
@@ -323,19 +282,15 @@ class _MahsulKontrolEkraniState
     }
   }
 
-// Mahsul degerlendirme sonuc ekranina gecis
-void sonucGoster(
-  MahsulDegerlendirmeSonucu sonuc,
-) {
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => MahsulKontrolSonucEkrani(
-        sonuc: sonuc,
+  // Mahsul degerlendirme sonuc ekranina gecis
+  void sonucGoster(MahsulDegerlendirmeSonucu sonuc) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => MahsulKontrolSonucEkrani(sonuc: sonuc),
       ),
-    ),
-  );
-}
+    );
+  }
 
   // Ortak veri giris alani
   Widget veriAlani({
@@ -362,11 +317,7 @@ void sonucGoster(
           labelText: baslik,
           hintText: ipucu,
 
-          prefixIcon: Icon(
-            ikon,
-            color: UygulamaRenkleri.anaRenk,
-            size: 22,
-          ),
+          prefixIcon: Icon(ikon, color: UygulamaRenkleri.anaRenk, size: 22),
 
           filled: true,
           fillColor: Colors.white,
@@ -376,15 +327,11 @@ void sonucGoster(
             vertical: 18,
           ),
 
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
 
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(
-              color: Color(0xFFDCE5D9),
-            ),
+            borderSide: const BorderSide(color: Color(0xFFDCE5D9)),
           ),
 
           focusedBorder: OutlineInputBorder(
@@ -401,9 +348,7 @@ void sonucGoster(
             return 'Bu alan zorunludur.';
           }
 
-          final sayi = double.tryParse(
-            deger.trim().replaceAll(',', '.'),
-          );
+          final sayi = double.tryParse(deger.trim().replaceAll(',', '.'));
 
           if (sayi == null || !sayi.isFinite) {
             return 'Geçersiz değer.';
@@ -438,19 +383,13 @@ void sonucGoster(
 
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: const Color(0xFFDCE5D9),
-            ),
+            border: Border.all(color: const Color(0xFFDCE5D9)),
           ),
 
           child: Row(
             children: [
-
               if (_secilenMahsul != null)
-                mahsulGorseli(
-                  _secilenMahsul!,
-                  boyut: 65,
-                )
+                mahsulGorseli(_secilenMahsul!, boyut: 65)
               else
                 Container(
                   width: 65,
@@ -458,8 +397,7 @@ void sonucGoster(
 
                   decoration: BoxDecoration(
                     color: const Color(0xFFE5EFDE),
-                    borderRadius:
-                        BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(12),
                   ),
 
                   child: const Icon(
@@ -473,16 +411,12 @@ void sonucGoster(
 
               Expanded(
                 child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
 
                   children: [
                     const Text(
                       'Ekilecek mahsul',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Color(0xFF68766A),
-                      ),
+                      style: TextStyle(fontSize: 12, color: Color(0xFF68766A)),
                     ),
 
                     const SizedBox(height: 6),
@@ -490,9 +424,7 @@ void sonucGoster(
                     Text(
                       _secilenMahsul == null
                           ? 'Mahsul seçiniz'
-                          : MahsulBilgileri.turkceIsim(
-                              _secilenMahsul!,
-                            ),
+                          : MahsulBilgileri.turkceIsim(_secilenMahsul!),
 
                       style: const TextStyle(
                         fontSize: 17,
@@ -520,14 +452,14 @@ void sonucGoster(
     final renk = _baglantiKontrolEdiliyor
         ? Colors.orange
         : _sunucuBagli
-            ? UygulamaRenkleri.anaRenk
-            : Colors.red.shade700;
+        ? UygulamaRenkleri.anaRenk
+        : Colors.red.shade700;
 
     final baslik = _baglantiKontrolEdiliyor
         ? 'Bağlantı kontrol ediliyor...'
         : _sunucuBagli
-            ? 'Analiz sistemi hazır'
-            : 'Sunucuya bağlanılamadı';
+        ? 'Analiz sistemi hazır'
+        : 'Sunucuya bağlanılamadı';
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -535,9 +467,7 @@ void sonucGoster(
       decoration: BoxDecoration(
         color: renk.withValues(alpha: 0.09),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: renk.withValues(alpha: 0.20),
-        ),
+        border: Border.all(color: renk.withValues(alpha: 0.20)),
       ),
 
       child: Row(
@@ -546,8 +476,8 @@ void sonucGoster(
             _baglantiKontrolEdiliyor
                 ? Icons.sync
                 : _sunucuBagli
-                    ? Icons.check_circle_outline
-                    : Icons.wifi_off_rounded,
+                ? Icons.check_circle_outline
+                : Icons.wifi_off_rounded,
 
             color: renk,
             size: 28,
@@ -557,16 +487,12 @@ void sonucGoster(
 
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
 
               children: [
                 Text(
                   baslik,
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: renk,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.bold, color: renk),
                 ),
 
                 const SizedBox(height: 5),
@@ -575,8 +501,8 @@ void sonucGoster(
                   _baglantiKontrolEdiliyor
                       ? 'Lütfen bekleyiniz.'
                       : _sunucuBagli
-                          ? 'Sunucu bağlantısı başarılı.'
-                          : 'Python sunucusunu kontrol ediniz.',
+                      ? 'Sunucu bağlantısı başarılı.'
+                      : 'Python sunucusunu kontrol ediniz.',
 
                   style: const TextStyle(
                     fontSize: 12,
@@ -590,11 +516,9 @@ void sonucGoster(
           IconButton(
             tooltip: 'Bağlantıyı yenile',
 
-            onPressed:
-                _baglantiKontrolEdiliyor ||
-                        _analizYapiliyor
-                    ? null
-                    : sunucuBaglantisiniKontrolEt,
+            onPressed: _baglantiKontrolEdiliyor || _analizYapiliyor
+                ? null
+                : sunucuBaglantisiniKontrolEt,
 
             icon: Icon(Icons.refresh, color: renk),
           ),
@@ -603,17 +527,10 @@ void sonucGoster(
     );
   }
 
-  Widget bolumBasligi(
-    String baslik,
-    IconData ikon,
-  ) {
+  Widget bolumBasligi(String baslik, IconData ikon) {
     return Row(
       children: [
-        Icon(
-          ikon,
-          color: UygulamaRenkleri.anaRenk,
-          size: 24,
-        ),
+        Icon(ikon, color: UygulamaRenkleri.anaRenk, size: 24),
 
         const SizedBox(width: 8),
 
@@ -636,10 +553,7 @@ void sonucGoster(
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7F2),
 
-      appBar: AppBar(
-        title: const Text('Mahsul Kontrolü'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Mahsul Kontrolü'), centerTitle: true),
 
       body: SafeArea(
         child: SingleChildScrollView(
@@ -649,11 +563,9 @@ void sonucGoster(
             key: _formAnahtari,
 
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
 
               children: [
-
                 // Bilgilendirme karti
                 Container(
                   width: double.infinity,
@@ -661,13 +573,11 @@ void sonucGoster(
 
                   decoration: BoxDecoration(
                     color: anaRenk,
-                    borderRadius:
-                        BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(20),
                   ),
 
                   child: const Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
 
                     children: [
                       Icon(
@@ -706,10 +616,7 @@ void sonucGoster(
 
                       Text(
                         'Random Forest destekli değerlendirme',
-                        style: TextStyle(
-                          color: Colors.white70,
-                          fontSize: 12,
-                        ),
+                        style: TextStyle(color: Colors.white70, fontSize: 12),
                       ),
                     ],
                   ),
@@ -721,10 +628,7 @@ void sonucGoster(
 
                 const SizedBox(height: 26),
 
-                bolumBasligi(
-                  'Ekilecek Mahsul',
-                  Icons.eco_outlined,
-                ),
+                bolumBasligi('Ekilecek Mahsul', Icons.eco_outlined),
 
                 const SizedBox(height: 14),
 
@@ -732,16 +636,12 @@ void sonucGoster(
 
                 const SizedBox(height: 26),
 
-                bolumBasligi(
-                  'Toprak Bilgileri',
-                  Icons.science_outlined,
-                ),
+                bolumBasligi('Toprak Bilgileri', Icons.science_outlined),
 
                 const SizedBox(height: 16),
 
                 Row(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
 
                   children: [
                     Expanded(
@@ -767,8 +667,7 @@ void sonucGoster(
                 ),
 
                 Row(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
 
                   children: [
                     Expanded(
@@ -796,10 +695,7 @@ void sonucGoster(
 
                 const SizedBox(height: 12),
 
-                bolumBasligi(
-                  'İklim Bilgileri',
-                  Icons.cloud_outlined,
-                ),
+                bolumBasligi('İklim Bilgileri', Icons.cloud_outlined),
 
                 const SizedBox(height: 16),
 
@@ -833,11 +729,9 @@ void sonucGoster(
                   height: 56,
 
                   child: ElevatedButton.icon(
-                    onPressed:
-                        _analizYapiliyor ||
-                                _baglantiKontrolEdiliyor
-                            ? null
-                            : mahsuluDegerlendir,
+                    onPressed: _analizYapiliyor || _baglantiKontrolEdiliyor
+                        ? null
+                        : mahsuluDegerlendir,
 
                     icon: _analizYapiliyor
                         ? const SizedBox(
@@ -849,10 +743,7 @@ void sonucGoster(
                               strokeWidth: 2.5,
                             ),
                           )
-
-                        : const Icon(
-                            Icons.verified_user_outlined,
-                          ),
+                        : const Icon(Icons.verified_user_outlined),
 
                     label: Text(
                       _analizYapiliyor
@@ -869,14 +760,12 @@ void sonucGoster(
                       backgroundColor: anaRenk,
                       foregroundColor: Colors.white,
 
-                      disabledBackgroundColor:
-                          anaRenk.withValues(alpha: 0.60),
+                      disabledBackgroundColor: anaRenk.withValues(alpha: 0.60),
 
                       disabledForegroundColor: Colors.white,
 
                       shape: RoundedRectangleBorder(
-                        borderRadius:
-                            BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                     ),
                   ),
@@ -887,10 +776,7 @@ void sonucGoster(
                 const Center(
                   child: Text(
                     '7 özellik • 22 mahsul sınıfı',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Color(0xFF68766A),
-                    ),
+                    style: TextStyle(fontSize: 12, color: Color(0xFF68766A)),
                   ),
                 ),
 

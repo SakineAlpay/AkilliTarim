@@ -10,10 +10,7 @@ import '../widgets/tarimsal_uyarilar.dart';
 class AnaSayfa extends StatelessWidget {
   final Kullanici kullanici;
 
-  const AnaSayfa({
-    super.key,
-    required this.kullanici,
-  });
+  const AnaSayfa({super.key, required this.kullanici});
 
   @override
   Widget build(BuildContext context) {
@@ -23,11 +20,7 @@ class AnaSayfa extends StatelessWidget {
       appBar: AppBar(
         title: const Row(
           children: [
-            Icon(
-              Icons.eco,
-              color: UygulamaRenkleri.anaRenk,
-              size: 28,
-            ),
+            Icon(Icons.eco, color: UygulamaRenkleri.anaRenk, size: 28),
 
             SizedBox(width: 8),
 
@@ -38,10 +31,7 @@ class AnaSayfa extends StatelessWidget {
         actions: [
           IconButton(
             onPressed: () {},
-            icon: const Icon(
-              Icons.notifications_none,
-              size: 26,
-            ),
+            icon: const Icon(Icons.notifications_none, size: 26),
           ),
         ],
       ),
@@ -71,10 +61,7 @@ class AnaSayfa extends StatelessWidget {
 
               const Text(
                 'Bugün toprağınız için ne yapalım?',
-                style: TextStyle(
-                  fontSize: 13,
-                  color: Color(0xFF68766A),
-                ),
+                style: TextStyle(fontSize: 13, color: Color(0xFF68766A)),
               ),
 
               const SizedBox(height: 14),

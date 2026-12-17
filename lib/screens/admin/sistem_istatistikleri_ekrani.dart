@@ -15,7 +15,6 @@ class SistemIstatistikleriEkrani extends StatefulWidget {
 
 class _SistemIstatistikleriEkraniState
     extends State<SistemIstatistikleriEkrani> {
-
   final _apiServisi = AdminApiServisi();
 
   SistemIstatistikleri? _istatistikler;
@@ -58,25 +57,19 @@ class _SistemIstatistikleriEkraniState
         _istatistikler = sonuc;
         _sonGuncelleme = DateTime.now();
       });
-
     } on KimlikApiHatasi catch (hata) {
-
       if (!mounted) return;
 
       setState(() {
         _hataMesaji = hata.mesaj;
       });
-
     } catch (_) {
-
       if (!mounted) return;
 
       setState(() {
         _hataMesaji = 'Sistem istatistikleri yüklenemedi.';
       });
-
     } finally {
-
       if (mounted) {
         setState(() {
           _yukleniyor = false;
@@ -99,28 +92,21 @@ class _SistemIstatistikleriEkraniState
 
         actions: [
           IconButton(
-            onPressed: _yukleniyor
-                ? null
-                : _istatistikleriGetir,
+            onPressed: _yukleniyor ? null : _istatistikleriGetir,
             tooltip: 'Yenile',
             icon: const Icon(Icons.refresh_rounded),
           ),
         ],
       ),
 
-      body: SafeArea(
-        top: false,
-        child: _icerigiGetir(),
-      ),
+      body: SafeArea(top: false, child: _icerigiGetir()),
     );
   }
 
   Widget _icerigiGetir() {
     if (_yukleniyor) {
       return const Center(
-        child: CircularProgressIndicator(
-          color: UygulamaRenkleri.anaRenk,
-        ),
+        child: CircularProgressIndicator(color: UygulamaRenkleri.anaRenk),
       );
     }
 
@@ -129,9 +115,7 @@ class _SistemIstatistikleriEkraniState
     }
 
     if (_istatistikler == null) {
-      return const Center(
-        child: Text('İstatistik bilgisi bulunamadı.'),
-      );
+      return const Center(child: Text('İstatistik bilgisi bulunamadı.'));
     }
 
     final veri = _istatistikler!;
@@ -149,10 +133,7 @@ class _SistemIstatistikleriEkraniState
 
           const SizedBox(height: 24),
 
-          _bolumBasligi(
-            'Kullanıcı İstatistikleri',
-            Icons.groups_outlined,
-          ),
+          _bolumBasligi('Kullanıcı İstatistikleri', Icons.groups_outlined),
 
           const SizedBox(height: 14),
 
@@ -195,10 +176,7 @@ class _SistemIstatistikleriEkraniState
 
           const SizedBox(height: 26),
 
-          _bolumBasligi(
-            'Mühendis Başvuruları',
-            Icons.fact_check_outlined,
-          ),
+          _bolumBasligi('Mühendis Başvuruları', Icons.fact_check_outlined),
 
           const SizedBox(height: 14),
 
@@ -231,10 +209,7 @@ class _SistemIstatistikleriEkraniState
 
           const SizedBox(height: 26),
 
-          _bolumBasligi(
-            'Tarımsal Faaliyetler',
-            Icons.eco_outlined,
-          ),
+          _bolumBasligi('Tarımsal Faaliyetler', Icons.eco_outlined),
 
           const SizedBox(height: 14),
 
@@ -282,19 +257,14 @@ class _SistemIstatistikleriEkraniState
   // GENEL DURUM KARTI
   // ============================================
 
-  Widget _genelDurumKarti(
-    SistemIstatistikleri veri,
-  ) {
+  Widget _genelDurumKarti(SistemIstatistikleri veri) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(24),
 
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [
-            Color(0xFF163D29),
-            Color(0xFF4F8758),
-          ],
+          colors: [Color(0xFF163D29), Color(0xFF4F8758)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -306,11 +276,7 @@ class _SistemIstatistikleriEkraniState
         crossAxisAlignment: CrossAxisAlignment.start,
 
         children: [
-          const Icon(
-            Icons.analytics_outlined,
-            size: 46,
-            color: Colors.white,
-          ),
+          const Icon(Icons.analytics_outlined, size: 46, color: Colors.white),
 
           const SizedBox(height: 16),
 
@@ -328,11 +294,7 @@ class _SistemIstatistikleriEkraniState
           const Text(
             'Akıllı Tarım platformunun güncel '
             'kullanıcı ve faaliyet istatistikleri.',
-            style: TextStyle(
-              color: Colors.white70,
-              fontSize: 14,
-              height: 1.5,
-            ),
+            style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
           ),
 
           const SizedBox(height: 24),
@@ -348,10 +310,7 @@ class _SistemIstatistikleriEkraniState
 
           const Text(
             'Toplam kayıtlı kullanıcı',
-            style: TextStyle(
-              color: Colors.white70,
-              fontSize: 13,
-            ),
+            style: TextStyle(color: Colors.white70, fontSize: 13),
           ),
 
           const SizedBox(height: 20),
@@ -361,10 +320,7 @@ class _SistemIstatistikleriEkraniState
               const Expanded(
                 child: Text(
                   'Aktif hesap oranı',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(color: Colors.white, fontSize: 13),
                 ),
               ),
 
@@ -402,17 +358,10 @@ class _SistemIstatistikleriEkraniState
   // BOLUM BASLIGI
   // ============================================
 
-  Widget _bolumBasligi(
-    String baslik,
-    IconData ikon,
-  ) {
+  Widget _bolumBasligi(String baslik, IconData ikon) {
     return Row(
       children: [
-        Icon(
-          ikon,
-          color: UygulamaRenkleri.anaRenk,
-          size: 26,
-        ),
+        Icon(ikon, color: UygulamaRenkleri.anaRenk, size: 26),
 
         const SizedBox(width: 10),
 
@@ -437,7 +386,6 @@ class _SistemIstatistikleriEkraniState
   Widget _kartIzgarasi(List<Widget> kartlar) {
     return LayoutBuilder(
       builder: (context, constraints) {
-
         final genislik = constraints.maxWidth;
 
         final int sutunSayisi;
@@ -474,12 +422,7 @@ class _SistemIstatistikleriEkraniState
   // ISTATISTIK KARTI
   // ============================================
 
-  Widget _istatistikKarti(
-    String baslik,
-    int deger,
-    IconData ikon,
-    Color renk,
-  ) {
+  Widget _istatistikKarti(String baslik, int deger, IconData ikon, Color renk) {
     return Container(
       padding: const EdgeInsets.all(16),
 
@@ -510,11 +453,7 @@ class _SistemIstatistikleriEkraniState
               borderRadius: BorderRadius.circular(14),
             ),
 
-            child: Icon(
-              ikon,
-              color: renk,
-              size: 26,
-            ),
+            child: Icon(ikon, color: renk, size: 26),
           ),
 
           const Spacer(),
@@ -556,9 +495,7 @@ class _SistemIstatistikleriEkraniState
   // BASVURU DAGILIMI
   // ============================================
 
-  Widget _basvuruDagilimi(
-    SistemIstatistikleri veri,
-  ) {
+  Widget _basvuruDagilimi(SistemIstatistikleri veri) {
     return Container(
       padding: const EdgeInsets.all(20),
 
@@ -622,15 +559,8 @@ class _SistemIstatistikleriEkraniState
     );
   }
 
-  Widget _oranSatiri(
-    String baslik,
-    int deger,
-    int toplam,
-    Color renk,
-  ) {
-    final double oran = toplam == 0
-        ? 0.0
-        : deger / toplam;
+  Widget _oranSatiri(String baslik, int deger, int toplam, Color renk) {
+    final double oran = toplam == 0 ? 0.0 : deger / toplam;
 
     return Column(
       children: [
@@ -640,10 +570,7 @@ class _SistemIstatistikleriEkraniState
               width: 10,
               height: 10,
 
-              decoration: BoxDecoration(
-                color: renk,
-                shape: BoxShape.circle,
-              ),
+              decoration: BoxDecoration(color: renk, shape: BoxShape.circle),
             ),
 
             const SizedBox(width: 8),
@@ -651,19 +578,14 @@ class _SistemIstatistikleriEkraniState
             Expanded(
               child: Text(
                 baslik,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w500,
-                ),
+                style: const TextStyle(fontWeight: FontWeight.w500),
               ),
             ),
 
             Text(
               '$deger • %${(oran * 100).toStringAsFixed(1)}',
 
-              style: TextStyle(
-                color: renk,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(color: renk, fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -704,11 +626,7 @@ class _SistemIstatistikleriEkraniState
       mainAxisAlignment: MainAxisAlignment.center,
 
       children: [
-        const Icon(
-          Icons.update_rounded,
-          size: 18,
-          color: _griRenk,
-        ),
+        const Icon(Icons.update_rounded, size: 18, color: _griRenk),
 
         const SizedBox(width: 6),
 
@@ -717,10 +635,7 @@ class _SistemIstatistikleriEkraniState
             'Son güncelleme: '
             '$gun.$ay.${tarih.year} - $saat:$dakika',
 
-            style: const TextStyle(
-              fontSize: 12,
-              color: _griRenk,
-            ),
+            style: const TextStyle(fontSize: 12, color: _griRenk),
           ),
         ),
       ],
@@ -740,11 +655,7 @@ class _SistemIstatistikleriEkraniState
           mainAxisSize: MainAxisSize.min,
 
           children: [
-            const Icon(
-              Icons.error_outline,
-              size: 72,
-              color: _hataRengi,
-            ),
+            const Icon(Icons.error_outline, size: 72, color: _hataRengi),
 
             const SizedBox(height: 18),
 
@@ -753,18 +664,12 @@ class _SistemIstatistikleriEkraniState
 
               textAlign: TextAlign.center,
 
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 10),
 
-            Text(
-              _hataMesaji!,
-              textAlign: TextAlign.center,
-            ),
+            Text(_hataMesaji!, textAlign: TextAlign.center),
 
             const SizedBox(height: 22),
 

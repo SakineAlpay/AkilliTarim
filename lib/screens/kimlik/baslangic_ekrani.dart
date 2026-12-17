@@ -14,14 +14,10 @@ import 'kayit_ekrani.dart';
 class BaslangicEkrani extends StatefulWidget {
   final String baseUrl;
 
-  const BaslangicEkrani({
-    super.key,
-    required this.baseUrl,
-  });
+  const BaslangicEkrani({super.key, required this.baseUrl});
 
   @override
-  State<BaslangicEkrani> createState() =>
-      _BaslangicEkraniState();
+  State<BaslangicEkrani> createState() => _BaslangicEkraniState();
 }
 
 class _BaslangicEkraniState extends State<BaslangicEkrani> {
@@ -43,9 +39,7 @@ class _BaslangicEkraniState extends State<BaslangicEkrani> {
   void initState() {
     super.initState();
 
-    _apiServisi = KimlikApiServisi(
-      baseUrl: widget.baseUrl,
-    );
+    _apiServisi = KimlikApiServisi(baseUrl: widget.baseUrl);
 
     _oturumuKontrolEt();
   }
@@ -69,8 +63,7 @@ class _BaslangicEkraniState extends State<BaslangicEkrani> {
         return;
       }
 
-      final kullanici =
-          await _apiServisi.oturumuKontrolEt(token);
+      final kullanici = await _apiServisi.oturumuKontrolEt(token);
 
       if (!mounted) return;
 
@@ -78,8 +71,7 @@ class _BaslangicEkraniState extends State<BaslangicEkrani> {
         _kullanici = kullanici;
       });
     } on KimlikApiHatasi catch (hata) {
-      if (hata.durumKodu == 401 ||
-          hata.durumKodu == 403) {
+      if (hata.durumKodu == 401 || hata.durumKodu == 403) {
         await _oturumServisi.oturumuTemizle();
 
         if (!mounted) return;
@@ -129,6 +121,43 @@ class _BaslangicEkraniState extends State<BaslangicEkrani> {
     });
   }
 
+  Future<void> _profilYenile() async {
+    final token = await _oturumServisi.tokenGetir();
+
+    if (token == null || token.isEmpty) return;
+
+    final kullanici = await _apiServisi.oturumuKontrolEt(token);
+
+    if (!mounted) return;
+
+    setState(() {
+      _kullanici = kullanici;
+    });
+  }
+
+  Future<void> _yenidenGiris() async {
+    try {
+      await _oturumServisi.oturumuTemizle();
+
+      if (!mounted) return;
+
+      setState(() {
+        _kullanici = null;
+        _kayitEkraniAcik = false;
+        _yukleniyor = false;
+        _hataMesaji = null;
+      });
+    } catch (_) {
+      if (!mounted) return;
+
+      setState(() {
+        _kullanici = null;
+        _yukleniyor = false;
+        _hataMesaji = 'Yerel oturum temizlenemedi.';
+      });
+    }
+  }
+
   Future<void> _cikisYap() async {
     if (_yukleniyor) return;
 
@@ -144,19 +173,15 @@ class _BaslangicEkraniState extends State<BaslangicEkrani> {
         await _apiServisi.cikisYap(token);
       }
     } on KimlikApiHatasi catch (hata) {
-      if (hata.durumKodu != 401 &&
-          hata.durumKodu != 403) {
+      if (hata.durumKodu != 401 && hata.durumKodu != 403) {
         if (!mounted) return;
 
         setState(() {
           _yukleniyor = false;
         });
 
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(hata.mesaj),
-          ),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(hata.mesaj)));
 
         return;
       }
@@ -168,9 +193,7 @@ class _BaslangicEkraniState extends State<BaslangicEkrani> {
       });
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Çıkış işlemi tamamlanamadı.'),
-        ),
+        const SnackBar(content: Text('Çıkış işlemi tamamlanamadı.')),
       );
 
       return;
@@ -207,6 +230,8 @@ class _BaslangicEkraniState extends State<BaslangicEkrani> {
       return AnaEkran(
         kullanici: kullanici,
         cikisYap: _cikisYap,
+        profilYenile: _profilYenile,
+        yenidenGiris: _yenidenGiris,
       );
     }
 
@@ -214,6 +239,8 @@ class _BaslangicEkraniState extends State<BaslangicEkrani> {
       return MuhendisAnaEkrani(
         kullanici: kullanici,
         cikisYap: _cikisYap,
+        profilYenile: _profilYenile,
+        yenidenGiris: _yenidenGiris,
       );
     }
 
@@ -221,6 +248,8 @@ class _BaslangicEkraniState extends State<BaslangicEkrani> {
       return AdminAnaEkrani(
         kullanici: kullanici,
         cikisYap: _cikisYap,
+        profilYenile: _profilYenile,
+        yenidenGiris: _yenidenGiris,
       );
     }
 
@@ -230,9 +259,7 @@ class _BaslangicEkraniState extends State<BaslangicEkrani> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Text('Geçersiz kullanıcı rolü.'),
-
             const SizedBox(height: 16),
-
             ElevatedButton(
               onPressed: _cikisYap,
               child: const Text('Çıkış Yap'),
@@ -252,11 +279,7 @@ class _BaslangicEkraniState extends State<BaslangicEkrani> {
           mainAxisSize: MainAxisSize.min,
 
           children: [
-            Icon(
-              Icons.eco_rounded,
-              size: 90,
-              color: _anaRenk,
-            ),
+            Icon(Icons.eco_rounded, size: 90, color: _anaRenk),
 
             SizedBox(height: 20),
 
@@ -271,9 +294,7 @@ class _BaslangicEkraniState extends State<BaslangicEkrani> {
 
             SizedBox(height: 30),
 
-            CircularProgressIndicator(
-              color: _anaRenk,
-            ),
+            CircularProgressIndicator(color: _anaRenk),
 
             SizedBox(height: 16),
 
@@ -317,10 +338,7 @@ class _BaslangicEkraniState extends State<BaslangicEkrani> {
 
                 const SizedBox(height: 12),
 
-                Text(
-                  _hataMesaji!,
-                  textAlign: TextAlign.center,
-                ),
+                Text(_hataMesaji!, textAlign: TextAlign.center),
 
                 const SizedBox(height: 24),
 

@@ -8,10 +8,7 @@ import '../../utils/mahsul_bilgileri.dart';
 class MahsulKontrolSonucEkrani extends StatelessWidget {
   final MahsulDegerlendirmeSonucu sonuc;
 
-  const MahsulKontrolSonucEkrani({
-    super.key,
-    required this.sonuc,
-  });
+  const MahsulKontrolSonucEkrani({super.key, required this.sonuc});
 
   // Skorun yazim bicimi
   String skorMetni(double skor) {
@@ -77,9 +74,7 @@ class MahsulKontrolSonucEkrani extends StatelessWidget {
 
         backgroundColor: const Color(0xFFE5EFDE),
 
-        valueColor: AlwaysStoppedAnimation<Color>(
-          skorRengi(skor),
-        ),
+        valueColor: AlwaysStoppedAnimation<Color>(skorRengi(skor)),
       ),
     );
   }
@@ -89,18 +84,15 @@ class MahsulKontrolSonucEkrani extends StatelessWidget {
     final renk = sonuc.durum == 'orta'
         ? Colors.orange.shade800
         : sonuc.uyari
-            ? Colors.red.shade700
-            : UygulamaRenkleri.anaRenk;
+        ? Colors.red.shade700
+        : UygulamaRenkleri.anaRenk;
 
-    final baslik = sonuc.uyari
-        ? 'Mahsul Uyarısı'
-        : 'Olumlu Değerlendirme';
+    final baslik = sonuc.uyari ? 'Mahsul Uyarısı' : 'Olumlu Değerlendirme';
 
     final String aciklama;
 
     if (sonuc.durum == 'yuksek') {
-      aciklama =
-          'Seçilen mahsul yüksek model skoruna sahiptir.';
+      aciklama = 'Seçilen mahsul yüksek model skoruna sahiptir.';
     } else if (sonuc.durum == 'orta') {
       aciklama =
           'Seçilen mahsul orta düzey model skoruna sahiptir. '
@@ -118,9 +110,7 @@ class MahsulKontrolSonucEkrani extends StatelessWidget {
         color: renk.withValues(alpha: 0.09),
         borderRadius: BorderRadius.circular(16),
 
-        border: Border.all(
-          color: renk.withValues(alpha: 0.20),
-        ),
+        border: Border.all(color: renk.withValues(alpha: 0.20)),
       ),
 
       child: Row(
@@ -140,8 +130,7 @@ class MahsulKontrolSonucEkrani extends StatelessWidget {
 
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
 
               children: [
                 Text(
@@ -157,11 +146,7 @@ class MahsulKontrolSonucEkrani extends StatelessWidget {
 
                 Text(
                   aciklama,
-                  style: TextStyle(
-                    fontSize: 13,
-                    height: 1.5,
-                    color: renk,
-                  ),
+                  style: TextStyle(fontSize: 13, height: 1.5, color: renk),
                 ),
               ],
             ),
@@ -184,30 +169,24 @@ class MahsulKontrolSonucEkrani extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
 
-        border: Border.all(
-          color: const Color(0xFFDCE5D9),
-        ),
+        border: Border.all(color: const Color(0xFFDCE5D9)),
       ),
 
       child: Column(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
 
         children: [
           SizedBox(
             height: 200,
             width: double.infinity,
-            child: mahsulGorseli(
-              sonuc.secilenMahsul,
-            ),
+            child: mahsulGorseli(sonuc.secilenMahsul),
           ),
 
           Padding(
             padding: const EdgeInsets.all(20),
 
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
 
               children: [
                 const Text(
@@ -227,9 +206,7 @@ class MahsulKontrolSonucEkrani extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        MahsulBilgileri.turkceIsim(
-                          sonuc.secilenMahsul,
-                        ),
+                        MahsulBilgileri.turkceIsim(sonuc.secilenMahsul),
 
                         style: const TextStyle(
                           fontSize: 25,
@@ -263,8 +240,7 @@ class MahsulKontrolSonucEkrani extends StatelessWidget {
 
                   decoration: BoxDecoration(
                     color: renk.withValues(alpha: 0.10),
-                    borderRadius:
-                        BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(20),
                   ),
 
                   child: Text(
@@ -290,24 +266,17 @@ class MahsulKontrolSonucEkrani extends StatelessWidget {
   }
 
   // Mahsul oneri karti
-  Widget oneriKarti(
-    MahsulOnerisi oneri, {
-    bool enIyi = false,
-  }) {
+  Widget oneriKarti(MahsulOnerisi oneri, {bool enIyi = false}) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
 
       decoration: BoxDecoration(
-        color: enIyi
-            ? const Color(0xFFE5EFDE)
-            : Colors.white,
+        color: enIyi ? const Color(0xFFE5EFDE) : Colors.white,
 
         borderRadius: BorderRadius.circular(16),
 
-        border: Border.all(
-          color: const Color(0xFFDCE5D9),
-        ),
+        border: Border.all(color: const Color(0xFFDCE5D9)),
       ),
 
       child: Row(
@@ -319,9 +288,7 @@ class MahsulKontrolSonucEkrani extends StatelessWidget {
               width: 80,
               height: 80,
 
-              child: mahsulGorseli(
-                oneri.mahsulAdi,
-              ),
+              child: mahsulGorseli(oneri.mahsulAdi),
             ),
           ),
 
@@ -329,14 +296,11 @@ class MahsulKontrolSonucEkrani extends StatelessWidget {
 
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
 
               children: [
                 Text(
-                  MahsulBilgileri.turkceIsim(
-                    oneri.mahsulAdi,
-                  ),
+                  MahsulBilgileri.turkceIsim(oneri.mahsulAdi),
 
                   style: const TextStyle(
                     fontSize: 16,
@@ -348,9 +312,7 @@ class MahsulKontrolSonucEkrani extends StatelessWidget {
                 const SizedBox(height: 5),
 
                 Text(
-                  enIyi
-                      ? 'Modelin ilk önerisi'
-                      : 'Alternatif mahsul',
+                  enIyi ? 'Modelin ilk önerisi' : 'Alternatif mahsul',
 
                   style: const TextStyle(
                     fontSize: 11,
@@ -392,14 +354,10 @@ class MahsulKontrolSonucEkrani extends StatelessWidget {
       ),
 
       child: const Row(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
 
         children: [
-          Icon(
-            Icons.info_outline,
-            color: Color(0xFF99753B),
-          ),
+          Icon(Icons.info_outline, color: Color(0xFF99753B)),
 
           SizedBox(width: 10),
 
@@ -460,8 +418,7 @@ class MahsulKontrolSonucEkrani extends StatelessWidget {
           padding: const EdgeInsets.all(18),
 
           child: Column(
-            crossAxisAlignment:
-                CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
 
             children: [
               uyariKarti(),
@@ -470,34 +427,24 @@ class MahsulKontrolSonucEkrani extends StatelessWidget {
 
               secilenMahsulKarti(),
 
-              if (enIyiMahsul.mahsulAdi !=
-                  sonuc.secilenMahsul) ...[
-
+              if (enIyiMahsul.mahsulAdi != sonuc.secilenMahsul) ...[
                 const SizedBox(height: 26),
 
-                bolumBasligi(
-                  'En Yüksek Skorlu Mahsul',
-                ),
+                bolumBasligi('En Yüksek Skorlu Mahsul'),
 
                 const SizedBox(height: 14),
 
-                oneriKarti(
-                  enIyiMahsul,
-                  enIyi: true,
-                ),
+                oneriKarti(enIyiMahsul, enIyi: true),
               ],
 
               if (alternatifler.isNotEmpty) ...[
                 const SizedBox(height: 18),
 
-                bolumBasligi(
-                  'Alternatif Mahsuller',
-                ),
+                bolumBasligi('Alternatif Mahsuller'),
 
                 const SizedBox(height: 14),
 
-                for (final oneri in alternatifler)
-                  oneriKarti(oneri),
+                for (final oneri in alternatifler) oneriKarti(oneri),
               ],
 
               const SizedBox(height: 20),
@@ -532,21 +479,16 @@ class MahsulKontrolSonucEkrani extends StatelessWidget {
 
                   label: const Text(
                     'Yeni Değerlendirme Yap',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                   ),
 
                   style: ElevatedButton.styleFrom(
-                    backgroundColor:
-                        UygulamaRenkleri.anaRenk,
+                    backgroundColor: UygulamaRenkleri.anaRenk,
 
                     foregroundColor: Colors.white,
 
                     shape: RoundedRectangleBorder(
-                      borderRadius:
-                          BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                   ),
                 ),

@@ -8,10 +8,7 @@ import '../../utils/mahsul_bilgileri.dart';
 class ToprakAnaliziSonucEkrani extends StatelessWidget {
   final MahsulTahminSonucu sonuc;
 
-  const ToprakAnaliziSonucEkrani({
-    super.key,
-    required this.sonuc,
-  });
+  const ToprakAnaliziSonucEkrani({super.key, required this.sonuc});
 
   String skorMetni(double skor) {
     return '%${skor.toStringAsFixed(2).replaceAll('.', ',')}';
@@ -72,9 +69,7 @@ class ToprakAnaliziSonucEkrani extends StatelessWidget {
         value: (skor / 100).clamp(0.0, 1.0).toDouble(),
         minHeight: 8,
         backgroundColor: const Color(0xFFE5EFDE),
-        valueColor: AlwaysStoppedAnimation<Color>(
-          skorRengi(skor),
-        ),
+        valueColor: AlwaysStoppedAnimation<Color>(skorRengi(skor)),
       ),
     );
   }
@@ -141,9 +136,7 @@ class ToprakAnaliziSonucEkrani extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: const Color(0xFFDCE5D9),
-        ),
+        border: Border.all(color: const Color(0xFFDCE5D9)),
       ),
 
       child: Column(
@@ -179,9 +172,7 @@ class ToprakAnaliziSonucEkrani extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        MahsulBilgileri.turkceIsim(
-                          oneri.mahsulAdi,
-                        ),
+                        MahsulBilgileri.turkceIsim(oneri.mahsulAdi),
 
                         style: const TextStyle(
                           fontSize: 25,
@@ -239,10 +230,7 @@ class ToprakAnaliziSonucEkrani extends StatelessWidget {
   }
 
   // Alternatif mahsul kartları
-  Widget alternatifMahsulKarti(
-    MahsulOnerisi oneri,
-    int sira,
-  ) {
+  Widget alternatifMahsulKarti(MahsulOnerisi oneri, int sira) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(10),
@@ -250,9 +238,7 @@ class ToprakAnaliziSonucEkrani extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: const Color(0xFFDCE5D9),
-        ),
+        border: Border.all(color: const Color(0xFFDCE5D9)),
       ),
 
       child: Row(
@@ -275,9 +261,7 @@ class ToprakAnaliziSonucEkrani extends StatelessWidget {
 
               children: [
                 Text(
-                  MahsulBilgileri.turkceIsim(
-                    oneri.mahsulAdi,
-                  ),
+                  MahsulBilgileri.turkceIsim(oneri.mahsulAdi),
 
                   style: const TextStyle(
                     fontSize: 15,
@@ -319,10 +303,7 @@ class ToprakAnaliziSonucEkrani extends StatelessWidget {
   }
 
   // Girilen değerleri biçimlendirir.
-  String degerGetir(
-    String anahtar, {
-    String birim = '',
-  }) {
+  String degerGetir(String anahtar, {String birim = ''}) {
     final deger = sonuc.girilenVeriler[anahtar];
 
     if (deger is! num) {
@@ -336,11 +317,7 @@ class ToprakAnaliziSonucEkrani extends StatelessWidget {
     return birim.isEmpty ? metin : '$metin $birim';
   }
 
-  Widget degerKarti(
-    String baslik,
-    String deger,
-    IconData ikon,
-  ) {
+  Widget degerKarti(String baslik, String deger, IconData ikon) {
     return Container(
       padding: const EdgeInsets.all(10),
 
@@ -352,20 +329,13 @@ class ToprakAnaliziSonucEkrani extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            ikon,
-            size: 22,
-            color: UygulamaRenkleri.anaRenk,
-          ),
+          Icon(ikon, size: 22, color: UygulamaRenkleri.anaRenk),
 
           const SizedBox(height: 6),
 
           Text(
             baslik,
-            style: const TextStyle(
-              fontSize: 11,
-              color: Color(0xFF68766A),
-            ),
+            style: const TextStyle(fontSize: 11, color: Color(0xFF68766A)),
           ),
 
           const SizedBox(height: 4),
@@ -405,29 +375,13 @@ class ToprakAnaliziSonucEkrani extends StatelessWidget {
         childAspectRatio: 1.05,
 
         children: [
-          degerKarti(
-            'Azot',
-            degerGetir('N'),
-            Icons.science_outlined,
-          ),
+          degerKarti('Azot', degerGetir('N'), Icons.science_outlined),
 
-          degerKarti(
-            'Fosfor',
-            degerGetir('P'),
-            Icons.science_outlined,
-          ),
+          degerKarti('Fosfor', degerGetir('P'), Icons.science_outlined),
 
-          degerKarti(
-            'Potasyum',
-            degerGetir('K'),
-            Icons.science_outlined,
-          ),
+          degerKarti('Potasyum', degerGetir('K'), Icons.science_outlined),
 
-          degerKarti(
-            'Toprak pH',
-            degerGetir('ph'),
-            Icons.biotech_outlined,
-          ),
+          degerKarti('Toprak pH', degerGetir('ph'), Icons.biotech_outlined),
 
           degerKarti(
             'Sıcaklık',
@@ -441,11 +395,7 @@ class ToprakAnaliziSonucEkrani extends StatelessWidget {
             Icons.water_drop_outlined,
           ),
 
-          degerKarti(
-            'Yağış',
-            degerGetir('rainfall', birim: 'mm'),
-            Icons.grain,
-          ),
+          degerKarti('Yağış', degerGetir('rainfall', birim: 'mm'), Icons.grain),
         ],
       ),
     );
@@ -465,10 +415,7 @@ class ToprakAnaliziSonucEkrani extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
 
         children: [
-          Icon(
-            Icons.info_outline,
-            color: Color(0xFF99753B),
-          ),
+          Icon(Icons.info_outline, color: Color(0xFF99753B)),
 
           SizedBox(width: 10),
 
@@ -509,10 +456,7 @@ class ToprakAnaliziSonucEkrani extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7F2),
 
-      appBar: AppBar(
-        title: const Text('Analiz Sonucu'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Analiz Sonucu'), centerTitle: true),
 
       body: SafeArea(
         child: SingleChildScrollView(
@@ -526,13 +470,10 @@ class ToprakAnaliziSonucEkrani extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              if (oneriler.isNotEmpty)
-                anaMahsulKarti(oneriler.first),
+              if (oneriler.isNotEmpty) anaMahsulKarti(oneriler.first),
 
               if (oneriler.isEmpty)
-                const Text(
-                  'Gösterilecek mahsul önerisi bulunamadı.',
-                ),
+                const Text('Gösterilecek mahsul önerisi bulunamadı.'),
 
               if (oneriler.length > 1) ...[
                 const SizedBox(height: 26),
@@ -542,10 +483,7 @@ class ToprakAnaliziSonucEkrani extends StatelessWidget {
                 const SizedBox(height: 14),
 
                 for (int i = 1; i < oneriler.length; i++)
-                  alternatifMahsulKarti(
-                    oneriler[i],
-                    i + 1,
-                  ),
+                  alternatifMahsulKarti(oneriler[i], i + 1),
               ],
 
               const SizedBox(height: 24),
@@ -575,10 +513,7 @@ class ToprakAnaliziSonucEkrani extends StatelessWidget {
 
                   label: const Text(
                     'Yeni Analiz Yap',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                   ),
 
                   style: ElevatedButton.styleFrom(

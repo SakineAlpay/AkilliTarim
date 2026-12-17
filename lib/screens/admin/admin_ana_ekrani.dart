@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../profil/profil_navigasyonu.dart';
+
 import '../../models/kimlik/kullanici.dart';
 
 import 'muhendis_basvurulari_ekrani.dart';
@@ -8,12 +10,16 @@ import 'sistem_istatistikleri_ekrani.dart';
 
 class AdminAnaEkrani extends StatelessWidget {
   final Kullanici kullanici;
-  final VoidCallback cikisYap;
+  final Future<void> Function() cikisYap;
+  final Future<void> Function() profilYenile;
+  final Future<void> Function() yenidenGiris;
 
   const AdminAnaEkrani({
     super.key,
     required this.kullanici,
     required this.cikisYap,
+    required this.profilYenile,
+    required this.yenidenGiris,
   });
 
   static const _anaRenk = Color(0xFF205B39);
@@ -24,16 +30,8 @@ class AdminAnaEkrani extends StatelessWidget {
   // EKRAN GECISI
   // ============================================
 
-  void _ekranAc(
-    BuildContext context,
-    Widget ekran,
-  ) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => ekran,
-      ),
-    );
+  void _ekranAc(BuildContext context, Widget ekran) {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => ekran));
   }
 
   // ============================================
@@ -191,6 +189,12 @@ class AdminAnaEkrani extends StatelessWidget {
               'Hesap bilgilerinizi düzenleyin.',
               Icons.person_outline,
               _anaRenk,
+              onTap: () => profilNavigasyonu(
+                context,
+                cikisYap: cikisYap,
+                profilYenile: profilYenile,
+                yenidenGiris: yenidenGiris,
+              ),
             ),
           ],
         ),
@@ -208,10 +212,7 @@ class AdminAnaEkrani extends StatelessWidget {
 
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [
-            Color(0xFF163D29),
-            Color(0xFF205B39),
-          ],
+          colors: [Color(0xFF163D29), Color(0xFF205B39)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -244,10 +245,7 @@ class AdminAnaEkrani extends StatelessWidget {
 
           const Text(
             'Sistem Yöneticisi',
-            style: TextStyle(
-              color: Colors.white70,
-              fontSize: 16,
-            ),
+            style: TextStyle(color: Colors.white70, fontSize: 16),
           ),
 
           const SizedBox(height: 16),
@@ -255,10 +253,7 @@ class AdminAnaEkrani extends StatelessWidget {
           const Text(
             'Akıllı Tarım platformunun kullanıcılarını '
             've içeriklerini tek merkezden yönetin.',
-            style: TextStyle(
-              color: Colors.white,
-              height: 1.5,
-            ),
+            style: TextStyle(color: Colors.white, height: 1.5),
           ),
         ],
       ),
@@ -276,6 +271,7 @@ class AdminAnaEkrani extends StatelessWidget {
     IconData ikon,
     Color renk, {
     Widget? hedefEkran,
+    VoidCallback? onTap,
   }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
@@ -287,19 +283,19 @@ class AdminAnaEkrani extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(18),
 
-          onTap: () {
-            if (hedefEkran != null) {
-              _ekranAc(context, hedefEkran);
-            } else {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    '$baslik modülü geliştirme aşamasında.',
-                  ),
-                ),
-              );
-            }
-          },
+          onTap:
+              onTap ??
+              () {
+                if (hedefEkran != null) {
+                  _ekranAc(context, hedefEkran);
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('$baslik modülü geliştirme aşamasında.'),
+                    ),
+                  );
+                }
+              },
 
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -315,19 +311,14 @@ class AdminAnaEkrani extends StatelessWidget {
                     borderRadius: BorderRadius.circular(15),
                   ),
 
-                  child: Icon(
-                    ikon,
-                    color: renk,
-                    size: 28,
-                  ),
+                  child: Icon(ikon, color: renk, size: 28),
                 ),
 
                 const SizedBox(width: 14),
 
                 Expanded(
                   child: Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
 
                     children: [
                       Text(
@@ -354,10 +345,7 @@ class AdminAnaEkrani extends StatelessWidget {
 
                 const SizedBox(width: 8),
 
-                const Icon(
-                  Icons.chevron_right_rounded,
-                  color: _anaRenk,
-                ),
+                const Icon(Icons.chevron_right_rounded, color: _anaRenk),
               ],
             ),
           ),

@@ -10,13 +10,10 @@ class ToprakAnaliziEkrani extends StatefulWidget {
   const ToprakAnaliziEkrani({super.key});
 
   @override
-  State<ToprakAnaliziEkrani> createState() =>
-      _ToprakAnaliziEkraniState();
+  State<ToprakAnaliziEkrani> createState() => _ToprakAnaliziEkraniState();
 }
 
-class _ToprakAnaliziEkraniState
-    extends State<ToprakAnaliziEkrani> {
-
+class _ToprakAnaliziEkraniState extends State<ToprakAnaliziEkrani> {
   final _formAnahtari = GlobalKey<FormState>();
 
   final _azot = TextEditingController();
@@ -55,7 +52,6 @@ class _ToprakAnaliziEkraniState
 
   // Backend sunucusunun durumunu kontrol eder.
   Future<void> sunucuBaglantisiniKontrolEt() async {
-
     setState(() {
       _baglantiKontrolEdiliyor = true;
     });
@@ -71,17 +67,12 @@ class _ToprakAnaliziEkraniState
   }
 
   // Girilen metni sayisal degere donusturur.
-  double sayiyaDonustur(
-    TextEditingController kontrolcu,
-  ) {
-    return double.parse(
-      kontrolcu.text.trim().replaceAll(',', '.'),
-    );
+  double sayiyaDonustur(TextEditingController kontrolcu) {
+    return double.parse(kontrolcu.text.trim().replaceAll(',', '.'));
   }
 
   // Toprak ve iklim verilerini analiz eder.
   Future<void> analizEt() async {
-
     if (_analizYapiliyor) return;
 
     if (!_formAnahtari.currentState!.validate()) {
@@ -95,7 +86,6 @@ class _ToprakAnaliziEkraniState
     });
 
     try {
-
       final toprakVerisi = ToprakVerisi(
         azot: sayiyaDonustur(_azot),
         fosfor: sayiyaDonustur(_fosfor),
@@ -106,10 +96,7 @@ class _ToprakAnaliziEkraniState
         yagis: sayiyaDonustur(_yagis),
       );
 
-      final sonuc =
-          await _mahsulServisi.mahsulTahminiYap(
-        toprakVerisi,
-      );
+      final sonuc = await _mahsulServisi.mahsulTahminiYap(toprakVerisi);
 
       if (!mounted) return;
 
@@ -118,27 +105,17 @@ class _ToprakAnaliziEkraniState
       });
 
       analizSonucunuGoster(sonuc);
-
     } catch (hata) {
-
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            hata.toString().replaceFirst(
-              'Exception: ',
-              '',
-            ),
-          ),
+          content: Text(hata.toString().replaceFirst('Exception: ', '')),
           backgroundColor: Colors.red.shade700,
         ),
       );
-
     } finally {
-
       if (mounted) {
-
         setState(() {
           _analizYapiliyor = false;
         });
@@ -147,18 +124,14 @@ class _ToprakAnaliziEkraniState
   }
 
   // Analiz sonuc ekranina gecis
-void analizSonucunuGoster(
-  MahsulTahminSonucu sonuc,
-) {
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => ToprakAnaliziSonucEkrani(
-        sonuc: sonuc,
+  void analizSonucunuGoster(MahsulTahminSonucu sonuc) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ToprakAnaliziSonucEkrani(sonuc: sonuc),
       ),
-    ),
-  );
-}
+    );
+  }
 
   // Ortak veri giris alani
   Widget veriAlani({
@@ -169,7 +142,6 @@ void analizSonucunuGoster(
     double? maksimum,
     bool negatifOlabilir = false,
   }) {
-
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
 
@@ -186,11 +158,7 @@ void analizSonucunuGoster(
           labelText: baslik,
           hintText: ipucu,
 
-          prefixIcon: Icon(
-            ikon,
-            color: UygulamaRenkleri.anaRenk,
-            size: 22,
-          ),
+          prefixIcon: Icon(ikon, color: UygulamaRenkleri.anaRenk, size: 22),
 
           filled: true,
           fillColor: Colors.white,
@@ -200,15 +168,11 @@ void analizSonucunuGoster(
             vertical: 18,
           ),
 
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
 
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(
-              color: Color(0xFFDCE5D9),
-            ),
+            borderSide: const BorderSide(color: Color(0xFFDCE5D9)),
           ),
 
           focusedBorder: OutlineInputBorder(
@@ -221,14 +185,11 @@ void analizSonucunuGoster(
         ),
 
         validator: (deger) {
-
           if (deger == null || deger.trim().isEmpty) {
             return 'Bu alan zorunludur.';
           }
 
-          final sayi = double.tryParse(
-            deger.trim().replaceAll(',', '.'),
-          );
+          final sayi = double.tryParse(deger.trim().replaceAll(',', '.'));
 
           if (sayi == null || !sayi.isFinite) {
             return 'Geçersiz değer.';
@@ -250,24 +211,23 @@ void analizSonucunuGoster(
 
   // Sunucu baglanti durumu karti
   Widget baglantiDurumuKarti() {
-
     final Color durumRengi = _baglantiKontrolEdiliyor
         ? Colors.orange
         : _sunucuBagli
-            ? UygulamaRenkleri.anaRenk
-            : Colors.red.shade700;
+        ? UygulamaRenkleri.anaRenk
+        : Colors.red.shade700;
 
     final String baslik = _baglantiKontrolEdiliyor
         ? 'Bağlantı kontrol ediliyor...'
         : _sunucuBagli
-            ? 'Analiz sistemi hazır'
-            : 'Sunucuya bağlanılamadı';
+        ? 'Analiz sistemi hazır'
+        : 'Sunucuya bağlanılamadı';
 
     final String aciklama = _baglantiKontrolEdiliyor
         ? 'Lütfen bekleyiniz.'
         : _sunucuBagli
-            ? 'Sunucu bağlantısı başarılı.'
-            : 'Python sunucusunu kontrol ediniz.';
+        ? 'Sunucu bağlantısı başarılı.'
+        : 'Python sunucusunu kontrol ediniz.';
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -275,20 +235,17 @@ void analizSonucunuGoster(
       decoration: BoxDecoration(
         color: durumRengi.withValues(alpha: 0.09),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: durumRengi.withValues(alpha: 0.20),
-        ),
+        border: Border.all(color: durumRengi.withValues(alpha: 0.20)),
       ),
 
       child: Row(
         children: [
-
           Icon(
             _baglantiKontrolEdiliyor
                 ? Icons.sync
                 : _sunucuBagli
-                    ? Icons.check_circle_outline
-                    : Icons.wifi_off_rounded,
+                ? Icons.check_circle_outline
+                : Icons.wifi_off_rounded,
 
             color: durumRengi,
             size: 28,
@@ -298,11 +255,9 @@ void analizSonucunuGoster(
 
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
 
               children: [
-
                 Text(
                   baslik,
                   style: TextStyle(
@@ -328,15 +283,11 @@ void analizSonucunuGoster(
           IconButton(
             tooltip: 'Bağlantıyı yenile',
 
-            onPressed: _baglantiKontrolEdiliyor ||
-                    _analizYapiliyor
+            onPressed: _baglantiKontrolEdiliyor || _analizYapiliyor
                 ? null
                 : sunucuBaglantisiniKontrolEt,
 
-            icon: Icon(
-              Icons.refresh,
-              color: durumRengi,
-            ),
+            icon: Icon(Icons.refresh, color: durumRengi),
           ),
         ],
       ),
@@ -344,19 +295,10 @@ void analizSonucunuGoster(
   }
 
   // Bolum basliklari
-  Widget bolumBasligi(
-    String baslik,
-    IconData ikon,
-  ) {
-
+  Widget bolumBasligi(String baslik, IconData ikon) {
     return Row(
       children: [
-
-        Icon(
-          ikon,
-          color: UygulamaRenkleri.anaRenk,
-          size: 24,
-        ),
+        Icon(ikon, color: UygulamaRenkleri.anaRenk, size: 24),
 
         const SizedBox(width: 8),
 
@@ -374,16 +316,12 @@ void analizSonucunuGoster(
 
   @override
   Widget build(BuildContext context) {
-
     const anaRenk = UygulamaRenkleri.anaRenk;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7F2),
 
-      appBar: AppBar(
-        title: const Text('Toprak Analizi'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Toprak Analizi'), centerTitle: true),
 
       body: SafeArea(
         child: SingleChildScrollView(
@@ -393,11 +331,9 @@ void analizSonucunuGoster(
             key: _formAnahtari,
 
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
 
               children: [
-
                 // Bilgilendirme karti
                 Container(
                   width: double.infinity,
@@ -405,21 +341,14 @@ void analizSonucunuGoster(
 
                   decoration: BoxDecoration(
                     color: anaRenk,
-                    borderRadius:
-                        BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(20),
                   ),
 
                   child: const Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
 
                     children: [
-
-                      Icon(
-                        Icons.eco_outlined,
-                        color: Colors.white,
-                        size: 38,
-                      ),
+                      Icon(Icons.eco_outlined, color: Colors.white, size: 38),
 
                       SizedBox(height: 12),
 
@@ -450,7 +379,6 @@ void analizSonucunuGoster(
 
                       Row(
                         children: [
-
                           Icon(
                             Icons.psychology_outlined,
                             color: Colors.white70,
@@ -481,19 +409,14 @@ void analizSonucunuGoster(
                 const SizedBox(height: 26),
 
                 // Toprak bilgileri
-                bolumBasligi(
-                  'Toprak Bilgileri',
-                  Icons.science_outlined,
-                ),
+                bolumBasligi('Toprak Bilgileri', Icons.science_outlined),
 
                 const SizedBox(height: 16),
 
                 Row(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
 
                   children: [
-
                     Expanded(
                       child: veriAlani(
                         baslik: 'Azot (N)',
@@ -517,11 +440,9 @@ void analizSonucunuGoster(
                 ),
 
                 Row(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
 
                   children: [
-
                     Expanded(
                       child: veriAlani(
                         baslik: 'Potasyum (K)',
@@ -548,10 +469,7 @@ void analizSonucunuGoster(
                 const SizedBox(height: 12),
 
                 // Iklim bilgileri
-                bolumBasligi(
-                  'İklim Bilgileri',
-                  Icons.cloud_outlined,
-                ),
+                bolumBasligi('İklim Bilgileri', Icons.cloud_outlined),
 
                 const SizedBox(height: 16),
 
@@ -586,9 +504,7 @@ void analizSonucunuGoster(
                   height: 56,
 
                   child: ElevatedButton.icon(
-
-                    onPressed: _analizYapiliyor ||
-                            _baglantiKontrolEdiliyor
+                    onPressed: _analizYapiliyor || _baglantiKontrolEdiliyor
                         ? null
                         : analizEt,
 
@@ -601,9 +517,7 @@ void analizSonucunuGoster(
                               color: Colors.white,
                             ),
                           )
-                        : const Icon(
-                            Icons.analytics_outlined,
-                          ),
+                        : const Icon(Icons.analytics_outlined),
 
                     label: Text(
                       _analizYapiliyor
@@ -619,14 +533,11 @@ void analizSonucunuGoster(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: anaRenk,
                       foregroundColor: Colors.white,
-                      disabledBackgroundColor: anaRenk
-                          .withValues(alpha: 0.60),
-                      disabledForegroundColor:
-                          Colors.white,
+                      disabledBackgroundColor: anaRenk.withValues(alpha: 0.60),
+                      disabledForegroundColor: Colors.white,
 
                       shape: RoundedRectangleBorder(
-                        borderRadius:
-                            BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                     ),
                   ),
@@ -637,10 +548,7 @@ void analizSonucunuGoster(
                 const Center(
                   child: Text(
                     '7 özellik • 22 mahsul sınıfı',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Color(0xFF68766A),
-                    ),
+                    style: TextStyle(fontSize: 12, color: Color(0xFF68766A)),
                   ),
                 ),
 

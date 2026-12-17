@@ -153,9 +153,7 @@ class _KayitEkraniState extends State<KayitEkrani> {
             size: 64,
           ),
           title: Text(
-            muhendisMi
-                ? 'Başvurunuz Alındı'
-                : 'Kayıt Başarılı',
+            muhendisMi ? 'Başvurunuz Alındı' : 'Kayıt Başarılı',
             textAlign: TextAlign.center,
           ),
           content: Text(
@@ -195,9 +193,7 @@ class _KayitEkraniState extends State<KayitEkrani> {
         foregroundColor: _anaRenk,
         elevation: 0,
         leading: IconButton(
-          onPressed: _yukleniyor
-              ? null
-              : widget.girisEkraniniAc,
+          onPressed: _yukleniyor ? null : widget.girisEkraniniAc,
           icon: const Icon(Icons.arrow_back_rounded),
         ),
         title: const Text('Hesap Oluştur'),
@@ -207,9 +203,7 @@ class _KayitEkraniState extends State<KayitEkrani> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: 500,
-              ),
+              constraints: const BoxConstraints(maxWidth: 500),
               child: Column(
                 children: [
                   _baslikAlani(),
@@ -240,11 +234,7 @@ class _KayitEkraniState extends State<KayitEkrani> {
             color: _anaRenk,
             borderRadius: BorderRadius.circular(25),
           ),
-          child: const Icon(
-            Icons.eco_rounded,
-            color: Colors.white,
-            size: 48,
-          ),
+          child: const Icon(Icons.eco_rounded, color: Colors.white, size: 48),
         ),
 
         const SizedBox(height: 18),
@@ -264,10 +254,7 @@ class _KayitEkraniState extends State<KayitEkrani> {
         const Text(
           'Daha bilinçli ve verimli tarım için ilk adımı atın.',
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 14,
-            color: _metinRengi,
-          ),
+          style: TextStyle(fontSize: 14, color: _metinRengi),
         ),
       ],
     );
@@ -296,10 +283,7 @@ class _KayitEkraniState extends State<KayitEkrani> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _bolumBasligi(
-              'Hesap Türü',
-              Icons.manage_accounts_outlined,
-            ),
+            _bolumBasligi('Hesap Türü', Icons.manage_accounts_outlined),
 
             const SizedBox(height: 16),
 
@@ -307,10 +291,7 @@ class _KayitEkraniState extends State<KayitEkrani> {
 
             const SizedBox(height: 24),
 
-            _bolumBasligi(
-              'Kişisel Bilgiler',
-              Icons.person_outline,
-            ),
+            _bolumBasligi('Kişisel Bilgiler', Icons.person_outline),
 
             const SizedBox(height: 16),
 
@@ -349,10 +330,7 @@ class _KayitEkraniState extends State<KayitEkrani> {
 
             const SizedBox(height: 28),
 
-            _bolumBasligi(
-              'Hesap Güvenliği',
-              Icons.security_outlined,
-            ),
+            _bolumBasligi('Hesap Güvenliği', Icons.security_outlined),
 
             const SizedBox(height: 16),
 
@@ -412,20 +390,11 @@ class _KayitEkraniState extends State<KayitEkrani> {
     return DropdownButtonFormField<String>(
       initialValue: _secilenRol,
       isExpanded: true,
-      decoration: _inputDecoration(
-        'Kullanıcı Rolü',
-        Icons.badge_outlined,
-      ),
+      decoration: _inputDecoration('Kullanıcı Rolü', Icons.badge_outlined),
       dropdownColor: Colors.white,
       items: const [
-        DropdownMenuItem(
-          value: 'CIFTCI',
-          child: Text('Çiftçi'),
-        ),
-        DropdownMenuItem(
-          value: 'MUHENDIS',
-          child: Text('Ziraat Mühendisi'),
-        ),
+        DropdownMenuItem(value: 'CIFTCI', child: Text('Çiftçi')),
+        DropdownMenuItem(value: 'MUHENDIS', child: Text('Ziraat Mühendisi')),
       ],
       onChanged: _yukleniyor
           ? null
@@ -446,10 +415,7 @@ class _KayitEkraniState extends State<KayitEkrani> {
 
   List<Widget> _ciftciAlanlari() {
     return [
-      _bolumBasligi(
-        'Konum Bilgileri',
-        Icons.location_on_outlined,
-      ),
+      _bolumBasligi('Konum Bilgileri', Icons.location_on_outlined),
 
       const SizedBox(height: 16),
 
@@ -479,10 +445,7 @@ class _KayitEkraniState extends State<KayitEkrani> {
 
   List<Widget> _muhendisAlanlari() {
     return [
-      _bolumBasligi(
-        'Mesleki Bilgiler',
-        Icons.school_outlined,
-      ),
+      _bolumBasligi('Mesleki Bilgiler', Icons.school_outlined),
 
       const SizedBox(height: 16),
 
@@ -511,24 +474,16 @@ class _KayitEkraniState extends State<KayitEkrani> {
         decoration: BoxDecoration(
           color: _uyariRengi.withValues(alpha: 0.10),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: _uyariRengi.withValues(alpha: 0.40),
-          ),
+          border: Border.all(color: _uyariRengi.withValues(alpha: 0.40)),
         ),
         child: const Row(
           children: [
-            Icon(
-              Icons.info_outline,
-              color: _uyariRengi,
-            ),
+            Icon(Icons.info_outline, color: _uyariRengi),
             SizedBox(width: 10),
             Expanded(
               child: Text(
                 'Mühendis hesapları yönetici onayından sonra aktif olarak kullanılabilir.',
-                style: TextStyle(
-                  fontSize: 13,
-                  color: _metinRengi,
-                ),
+                style: TextStyle(fontSize: 13, color: _metinRengi),
               ),
             ),
           ],
@@ -556,8 +511,7 @@ class _KayitEkraniState extends State<KayitEkrani> {
       validator: (deger) {
         final metin = deger?.trim() ?? '';
 
-        if (metin.length < minimum ||
-            metin.length > maksimum) {
+        if (metin.length < minimum || metin.length > maksimum) {
           return '$baslik $minimum-$maksimum karakter olmalıdır.';
         }
 
@@ -576,16 +530,12 @@ class _KayitEkraniState extends State<KayitEkrani> {
       enabled: !_yukleniyor,
       keyboardType: TextInputType.emailAddress,
       textInputAction: TextInputAction.next,
-      decoration: _inputDecoration(
-        'E-posta',
-        Icons.email_outlined,
-      ),
+      decoration: _inputDecoration('E-posta', Icons.email_outlined),
       validator: (deger) {
         final eposta = deger?.trim() ?? '';
 
         if (eposta.length > 150 ||
-            !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
-                .hasMatch(eposta)) {
+            !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(eposta)) {
           return 'Geçerli bir e-posta adresi giriniz.';
         }
 
@@ -604,13 +554,9 @@ class _KayitEkraniState extends State<KayitEkrani> {
       enabled: !_yukleniyor,
       keyboardType: TextInputType.phone,
       textInputAction: TextInputAction.next,
-      decoration: _inputDecoration(
-        'Telefon',
-        Icons.phone_outlined,
-      ),
+      decoration: _inputDecoration('Telefon', Icons.phone_outlined),
       validator: (deger) {
-        if (!RegExp(r'^[0-9]{10,15}$')
-            .hasMatch(deger?.trim() ?? '')) {
+        if (!RegExp(r'^[0-9]{10,15}$').hasMatch(deger?.trim() ?? '')) {
           return 'Telefon 10-15 rakam olmalıdır.';
         }
 
@@ -629,10 +575,7 @@ class _KayitEkraniState extends State<KayitEkrani> {
       enabled: !_yukleniyor,
       obscureText: _sifreGizli,
       textInputAction: TextInputAction.next,
-      decoration: _inputDecoration(
-        'Şifre',
-        Icons.lock_outline,
-      ).copyWith(
+      decoration: _inputDecoration('Şifre', Icons.lock_outline).copyWith(
         suffixIcon: IconButton(
           onPressed: () {
             setState(() {
@@ -648,9 +591,7 @@ class _KayitEkraniState extends State<KayitEkrani> {
         ),
       ),
       validator: (deger) {
-        if (deger == null ||
-            deger.length < 8 ||
-            deger.length > 128) {
+        if (deger == null || deger.length < 8 || deger.length > 128) {
           return 'Şifre 8-128 karakter olmalıdır.';
         }
 
@@ -670,10 +611,7 @@ class _KayitEkraniState extends State<KayitEkrani> {
       obscureText: _sifreTekrarGizli,
       textInputAction: TextInputAction.done,
       onFieldSubmitted: (_) => _kayitOl(),
-      decoration: _inputDecoration(
-        'Şifre Tekrar',
-        Icons.lock_outline,
-      ).copyWith(
+      decoration: _inputDecoration('Şifre Tekrar', Icons.lock_outline).copyWith(
         suffixIcon: IconButton(
           onPressed: () {
             setState(() {
@@ -702,17 +640,10 @@ class _KayitEkraniState extends State<KayitEkrani> {
   // BOLUM BASLIGI
   // ============================================
 
-  Widget _bolumBasligi(
-    String baslik,
-    IconData ikon,
-  ) {
+  Widget _bolumBasligi(String baslik, IconData ikon) {
     return Row(
       children: [
-        Icon(
-          ikon,
-          color: _anaRenk,
-          size: 23,
-        ),
+        Icon(ikon, color: _anaRenk, size: 23),
         const SizedBox(width: 10),
         Expanded(
           child: Text(
@@ -732,34 +663,21 @@ class _KayitEkraniState extends State<KayitEkrani> {
   // ORTAK INPUT TASARIMI
   // ============================================
 
-  InputDecoration _inputDecoration(
-    String baslik,
-    IconData ikon,
-  ) {
+  InputDecoration _inputDecoration(String baslik, IconData ikon) {
     return InputDecoration(
       labelText: baslik,
-      prefixIcon: Icon(
-        ikon,
-        color: _anaRenk,
-      ),
+      prefixIcon: Icon(ikon, color: _anaRenk),
       filled: true,
       fillColor: _arkaPlan,
       contentPadding: const EdgeInsets.all(16),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: _ikincilRenk,
-        ),
+        borderSide: const BorderSide(color: _ikincilRenk),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: _anaRenk,
-          width: 2,
-        ),
+        borderSide: const BorderSide(color: _anaRenk, width: 2),
       ),
     );
   }
@@ -777,17 +695,12 @@ class _KayitEkraniState extends State<KayitEkrani> {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.error_outline,
-            color: _hataRengi,
-          ),
+          const Icon(Icons.error_outline, color: _hataRengi),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               _hataMesaji!,
-              style: const TextStyle(
-                color: _hataRengi,
-              ),
+              style: const TextStyle(color: _hataRengi),
             ),
           ),
         ],
@@ -806,15 +719,10 @@ class _KayitEkraniState extends State<KayitEkrani> {
       children: [
         const Text('Zaten hesabınız var mı?'),
         TextButton(
-          onPressed: _yukleniyor
-              ? null
-              : widget.girisEkraniniAc,
+          onPressed: _yukleniyor ? null : widget.girisEkraniniAc,
           child: const Text(
             'Giriş Yap',
-            style: TextStyle(
-              color: _anaRenk,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(color: _anaRenk, fontWeight: FontWeight.bold),
           ),
         ),
       ],

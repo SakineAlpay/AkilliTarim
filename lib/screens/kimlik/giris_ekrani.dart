@@ -66,9 +66,7 @@ class _GirisEkraniState extends State<GirisEkrani> {
         sifre: _sifreController.text,
       );
 
-      await _oturumServisi.tokenKaydet(
-        oturum.accessToken,
-      );
+      await _oturumServisi.tokenKaydet(oturum.accessToken);
 
       if (!mounted) return;
 
@@ -103,9 +101,7 @@ class _GirisEkraniState extends State<GirisEkrani> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: 440,
-              ),
+              constraints: const BoxConstraints(maxWidth: 440),
               child: Column(
                 children: [
                   _logoAlani(),
@@ -119,10 +115,7 @@ class _GirisEkraniState extends State<GirisEkrani> {
                   const Text(
                     'Sürdürülebilir tarım, verimli gelecek.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: _anaRenk,
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: _anaRenk, fontSize: 13),
                   ),
                 ],
               ),
@@ -150,11 +143,7 @@ class _GirisEkraniState extends State<GirisEkrani> {
               ),
             ],
           ),
-          child: const Icon(
-            Icons.eco_rounded,
-            size: 54,
-            color: Colors.white,
-          ),
+          child: const Icon(Icons.eco_rounded, size: 54, color: Colors.white),
         ),
 
         const SizedBox(height: 20),
@@ -173,10 +162,7 @@ class _GirisEkraniState extends State<GirisEkrani> {
         const Text(
           'Toprağınızı tanıyın, geleceğinizi yetiştirin.',
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 14,
-            color: _metinRengi,
-          ),
+          style: TextStyle(fontSize: 14, color: _metinRengi),
         ),
       ],
     );
@@ -214,10 +200,7 @@ class _GirisEkraniState extends State<GirisEkrani> {
 
             const Text(
               'Devam etmek için hesabınıza giriş yapın.',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.black54,
-              ),
+              style: TextStyle(fontSize: 14, color: Colors.black54),
             ),
 
             const SizedBox(height: 28),
@@ -283,9 +266,7 @@ class _GirisEkraniState extends State<GirisEkrani> {
             const Text(
               'Henüz bir hesabınız yok mu?',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.black54,
-              ),
+              style: TextStyle(color: Colors.black54),
             ),
 
             const SizedBox(height: 10),
@@ -293,25 +274,17 @@ class _GirisEkraniState extends State<GirisEkrani> {
             SizedBox(
               height: 52,
               child: OutlinedButton(
-                onPressed: _yukleniyor
-                    ? null
-                    : widget.kayitEkraniniAc,
+                onPressed: _yukleniyor ? null : widget.kayitEkraniniAc,
                 style: OutlinedButton.styleFrom(
                   foregroundColor: _anaRenk,
-                  side: const BorderSide(
-                    color: _ikincilRenk,
-                    width: 1.5,
-                  ),
+                  side: const BorderSide(color: _ikincilRenk, width: 1.5),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
                 child: const Text(
                   'Hesap Oluştur',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                 ),
               ),
             ),
@@ -327,10 +300,7 @@ class _GirisEkraniState extends State<GirisEkrani> {
       enabled: !_yukleniyor,
       keyboardType: TextInputType.emailAddress,
       textInputAction: TextInputAction.next,
-      decoration: _inputDecoration(
-        'E-posta',
-        Icons.email_outlined,
-      ),
+      decoration: _inputDecoration('E-posta', Icons.email_outlined),
       validator: (deger) {
         final eposta = deger?.trim() ?? '';
 
@@ -339,8 +309,7 @@ class _GirisEkraniState extends State<GirisEkrani> {
         }
 
         if (eposta.length > 150 ||
-            !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
-                .hasMatch(eposta)) {
+            !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(eposta)) {
           return 'Geçerli bir e-posta adresi giriniz.';
         }
 
@@ -358,10 +327,7 @@ class _GirisEkraniState extends State<GirisEkrani> {
       onFieldSubmitted: (_) {
         _girisYap();
       },
-      decoration: _inputDecoration(
-        'Şifre',
-        Icons.lock_outline,
-      ).copyWith(
+      decoration: _inputDecoration('Şifre', Icons.lock_outline).copyWith(
         suffixIcon: IconButton(
           onPressed: () {
             setState(() {
@@ -390,34 +356,21 @@ class _GirisEkraniState extends State<GirisEkrani> {
     );
   }
 
-  InputDecoration _inputDecoration(
-    String baslik,
-    IconData ikon,
-  ) {
+  InputDecoration _inputDecoration(String baslik, IconData ikon) {
     return InputDecoration(
       labelText: baslik,
-      prefixIcon: Icon(
-        ikon,
-        color: _anaRenk,
-      ),
+      prefixIcon: Icon(ikon, color: _anaRenk),
       filled: true,
       fillColor: _arkaPlan,
       contentPadding: const EdgeInsets.all(16),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: _ikincilRenk,
-        ),
+        borderSide: const BorderSide(color: _ikincilRenk),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: _anaRenk,
-          width: 2,
-        ),
+        borderSide: const BorderSide(color: _anaRenk, width: 2),
       ),
     );
   }
@@ -428,24 +381,16 @@ class _GirisEkraniState extends State<GirisEkrani> {
       decoration: BoxDecoration(
         color: _hataRengi.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: _hataRengi.withValues(alpha: 0.30),
-        ),
+        border: Border.all(color: _hataRengi.withValues(alpha: 0.30)),
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.error_outline,
-            color: _hataRengi,
-          ),
+          const Icon(Icons.error_outline, color: _hataRengi),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               _hataMesaji!,
-              style: const TextStyle(
-                color: _hataRengi,
-                fontSize: 13,
-              ),
+              style: const TextStyle(color: _hataRengi, fontSize: 13),
             ),
           ),
         ],
