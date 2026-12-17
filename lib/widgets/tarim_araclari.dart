@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+
 import '../utils/renkler.dart';
 import '../screens/toprak_analizi/toprak_analizi_ekrani.dart';
 import '../screens/mahsul_kontrolu/mahsul_kontrol_ekrani.dart';
+import '../screens/analiz/analiz_gecmisi_ekrani.dart';
 
 class TarimAraclari extends StatelessWidget {
   const TarimAraclari({super.key});
@@ -12,8 +14,6 @@ class TarimAraclari extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
 
       children: [
-
-        // Menü başlığı
         const Text(
           'Tarım Araçları',
           style: TextStyle(
@@ -35,23 +35,16 @@ class TarimAraclari extends StatelessWidget {
 
         const SizedBox(height: 14),
 
-        // Üç sütunlu araç menüsü
         GridView.count(
           crossAxisCount: 3,
-
           shrinkWrap: true,
-
           physics: const NeverScrollableScrollPhysics(),
-
           padding: EdgeInsets.zero,
-
           crossAxisSpacing: 10,
           mainAxisSpacing: 10,
-
           childAspectRatio: 0.95,
 
           children: [
-
             aracKarti(
               'Toprak Analizi',
               Icons.science_outlined,
@@ -61,8 +54,9 @@ class TarimAraclari extends StatelessWidget {
               onTap: () {
                 Navigator.push(
                   context,
+
                   MaterialPageRoute(
-                    builder: (context) =>
+                    builder: (_) =>
                         const ToprakAnaliziEkrani(),
                   ),
                 );
@@ -78,8 +72,9 @@ class TarimAraclari extends StatelessWidget {
               onTap: () {
                 Navigator.push(
                   context,
+
                   MaterialPageRoute(
-                    builder: (context) =>
+                    builder: (_) =>
                         const MahsulKontrolEkrani(),
                   ),
                 );
@@ -98,6 +93,17 @@ class TarimAraclari extends StatelessWidget {
               Icons.history,
               const Color(0xFF527DA8),
               const Color(0xFFE6EFF8),
+
+              onTap: () {
+                Navigator.push(
+                  context,
+
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        const AnalizGecmisiEkrani(),
+                  ),
+                );
+              },
             ),
 
             aracKarti(
@@ -140,7 +146,6 @@ class TarimAraclari extends StatelessWidget {
     );
   }
 
-  // Ortak araç kartı tasarımı
   Widget aracKarti(
     String baslik,
     IconData ikon,
@@ -150,9 +155,7 @@ class TarimAraclari extends StatelessWidget {
   }) {
     return Material(
       color: UygulamaRenkleri.beyaz,
-
       borderRadius: BorderRadius.circular(14),
-
       clipBehavior: Clip.antiAlias,
 
       child: InkWell(
@@ -165,8 +168,6 @@ class TarimAraclari extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
 
             children: [
-
-              // İkonun arka planı
               Container(
                 width: 42,
                 height: 42,
@@ -185,11 +186,9 @@ class TarimAraclari extends StatelessWidget {
 
               const SizedBox(height: 8),
 
-              // Araç adı
               Flexible(
                 child: Text(
                   baslik,
-
                   textAlign: TextAlign.center,
 
                   style: const TextStyle(

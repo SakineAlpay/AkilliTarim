@@ -4,19 +4,23 @@ import 'dart:async';
 import 'package:http/http.dart' as http;
 
 import '../../config/api_config.dart';
-
 import '../../models/toprak_analizi/toprak_verisi.dart';
 import '../../models/toprak_analizi/mahsul_tahmin_sonucu.dart';
 import '../../models/toprak_analizi/mahsul_degerlendirme_sonucu.dart';
 
+import '../kimlik/oturum_servisi.dart';
 
 class MahsulApiServisi {
+  final OturumServisi _oturumServisi = OturumServisi();
 
-  // Toprak verilerini JSON formatina hazirlar.
+  // ============================================
+  // TOPRAK VERILERINI HAZIRLA
+  // ============================================
+
   Map<String, dynamic> _verileriHazirla(
-    ToprakVerisi toprakVerisi,
-  ) {
-
+    ToprakVerisi toprakVerisi, {
+    int? tarlaId,
+  }) {
     return {
       'N': toprakVerisi.azot,
       'P': toprakVerisi.fosfor,
@@ -25,149 +29,139 @@ class MahsulApiServisi {
       'humidity': toprakVerisi.nem,
       'ph': toprakVerisi.ph,
       'rainfall': toprakVerisi.yagis,
+      'tarla_id': tarlaId,
     };
   }
 
+  // ============================================
+  // JWT BASLIKLARI
+  // ============================================
 
-  // Backend sunucusunun durumunu kontrol eder.
+  Future<Map<String, String>> _basliklariGetir() async {
+    final token = await _oturumServisi.tokenGetir();
+
+    if (token == null || token.isEmpty) {
+      throw Exception('Analiz yapabilmek için oturum açmalısınız.');
+    }
+
+    return {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      'Authorization': 'Bearer $token',
+    };
+  }
+
+  // ============================================
+  // SUNUCU KONTROLU
+  // ============================================
+
   Future<bool> sunucuKontrolu() async {
-
     try {
-
-      final yanit = await http.get(
-        Uri.parse(ApiConfig.saglikAdresi),
-      ).timeout(ApiConfig.zamanAsimi);
+      final yanit = await http
+          .get(Uri.parse(ApiConfig.saglikAdresi))
+          .timeout(ApiConfig.zamanAsimi);
 
       if (yanit.statusCode != 200) {
         return false;
       }
 
-      final sonuc = jsonDecode(
-        utf8.decode(yanit.bodyBytes),
-      );
+      final sonuc = jsonDecode(utf8.decode(yanit.bodyBytes));
 
       return sonuc is Map<String, dynamic> &&
           sonuc['basarili'] == true &&
           sonuc['model_durumu'] == 'hazir';
-
     } catch (_) {
-
       return false;
     }
   }
 
+  // ============================================
+  // TOPRAK ANALIZI VE KAYIT
+  // ============================================
 
-  // En uygun mahsulleri tahmin eder.
   Future<MahsulTahminSonucu> mahsulTahminiYap(
-    ToprakVerisi toprakVerisi,
-  ) async {
-
-    final veriler = _verileriHazirla(toprakVerisi);
+    ToprakVerisi toprakVerisi, {
+    int? tarlaId,
+  }) async {
+    final veriler = _verileriHazirla(toprakVerisi, tarlaId: tarlaId);
 
     final sonuc = await _postIstegiGonder(
-      ApiConfig.mahsulTahminAdresi,
+      '${ApiConfig.temelAdres}/api/analizler/toprak',
       veriler,
     );
 
     try {
-
       return MahsulTahminSonucu.fromJson(sonuc);
-
     } on TypeError {
-
-      throw Exception(
-        'Mahsul tahmin sonucu okunamadı.',
-      );
+      throw Exception('Mahsul tahmin sonucu okunamadı.');
     }
   }
 
+  // ============================================
+  // MAHSUL KONTROLU VE KAYIT
+  // ============================================
 
-  // Kullanicinin sectigi mahsulu degerlendirir.
   Future<MahsulDegerlendirmeSonucu> mahsulDegerlendir(
     ToprakVerisi toprakVerisi,
-    String secilenMahsul,
-  ) async {
-
-    final veriler = _verileriHazirla(toprakVerisi);
+    String secilenMahsul, {
+    int? tarlaId,
+  }) async {
+    final veriler = _verileriHazirla(toprakVerisi, tarlaId: tarlaId);
 
     veriler['secilen_mahsul'] = secilenMahsul;
 
     final sonuc = await _postIstegiGonder(
-      ApiConfig.mahsulDegerlendirmeAdresi,
+      '${ApiConfig.temelAdres}/api/analizler/mahsul-kontrolu',
       veriler,
     );
 
     try {
-
       return MahsulDegerlendirmeSonucu.fromJson(sonuc);
-
     } on TypeError {
-
-      throw Exception(
-        'Mahsul değerlendirme sonucu okunamadı.',
-      );
+      throw Exception('Mahsul değerlendirme sonucu okunamadı.');
     }
   }
 
+  // ============================================
+  // ORTAK HTTP POST ISTEGI
+  // ============================================
 
-  // Ortak HTTP POST istegi
   Future<Map<String, dynamic>> _postIstegiGonder(
     String adres,
     Map<String, dynamic> veriler,
   ) async {
-
     try {
+      final basliklar = await _basliklariGetir();
 
-      final yanit = await http.post(
-        Uri.parse(adres),
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: jsonEncode(veriler),
-      ).timeout(ApiConfig.zamanAsimi);
+      final yanit = await http
+          .post(Uri.parse(adres), headers: basliklar, body: jsonEncode(veriler))
+          .timeout(ApiConfig.zamanAsimi);
 
-      final sonuc = jsonDecode(
-        utf8.decode(yanit.bodyBytes),
-      );
+      final sonuc = jsonDecode(utf8.decode(yanit.bodyBytes));
 
       if (sonuc is! Map<String, dynamic>) {
-
-        throw Exception(
-          'Sunucudan geçersiz bir yanıt alındı.',
-        );
+        throw Exception('Sunucudan geçersiz bir yanıt alındı.');
       }
 
-      if (yanit.statusCode == 200 &&
+      if (yanit.statusCode >= 200 &&
+          yanit.statusCode < 300 &&
           sonuc['basarili'] == true) {
-
         return sonuc;
       }
 
-      throw Exception(
-        sonuc['mesaj'] ??
-            'Analiz sırasında bir hata oluştu.',
-      );
-
+      throw Exception(sonuc['mesaj'] ?? 'Analiz sırasında bir hata oluştu.');
     } on TimeoutException {
-
       throw Exception(
         'Sunucu zamanında yanıt vermedi. '
         'Lütfen tekrar deneyiniz.',
       );
-
     } on http.ClientException {
-
       throw Exception(
         'Sunucuya bağlanılamadı. '
         'Lütfen bağlantınızı kontrol ediniz.',
       );
-
     } on FormatException {
-
-      throw Exception(
-        'Sunucudan gelen yanıt okunamadı.',
-      );
+      throw Exception('Sunucudan gelen yanıt okunamadı.');
     }
   }
 }

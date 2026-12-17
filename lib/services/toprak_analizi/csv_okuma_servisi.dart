@@ -4,9 +4,7 @@ import '../../models/toprak_analizi/toprak_verisi.dart';
 import '../../models/toprak_analizi/mahsul_kaydi.dart';
 
 class CsvOkumaServisi {
-
   Future<List<MahsulKaydi>> verileriOku() async {
-
     // CSV dosyasını assets klasöründen oku.
     final String csvIcerigi = await rootBundle.loadString(
       'assets/Crop_recommendation.csv',
@@ -19,7 +17,6 @@ class CsvOkumaServisi {
 
     // İlk satır sütun başlıkları olduğu için 1'den başla.
     for (int i = 1; i < satirlar.length; i++) {
-
       final String satir = satirlar[i].trim();
 
       // Boş satırları atla.
@@ -31,9 +28,7 @@ class CsvOkumaServisi {
 
       // Sütun sayısını kontrol et.
       if (sutunlar.length != 8) {
-        throw FormatException(
-          '${i + 1}. satırda sütun sayısı hatalı.',
-        );
+        throw FormatException('${i + 1}. satırda sütun sayısı hatalı.');
       }
 
       // Toprak ve iklim verilerini oluştur.

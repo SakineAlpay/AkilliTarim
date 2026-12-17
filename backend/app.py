@@ -41,6 +41,9 @@ from repositories.token_repository import (
 from routes.tarla_routes import (
     tarla_routes_olustur
 )
+from routes.analiz_routes import (
+    analiz_routes_olustur
+)
 
 
 # Ortam degiskenlerini yukle
@@ -227,6 +230,13 @@ def uygulama_olustur():
     app.register_blueprint(
         admin_routes_olustur()
     )
+    # Analiz yönetimi API'leri
+    app.register_blueprint(
+    analiz_routes_olustur(
+        tahmin_servisi,
+        uyari_servisi
+    )
+)
     
 
     # ============================================

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../models/tarla/tarla.dart';
 import '../../services/tarla/tarla_api_servisi.dart';
 
+import '../analiz/analiz_gecmisi_ekrani.dart';
 import 'tarla_form_ekrani.dart';
 
 class TarlaDetayEkrani extends StatefulWidget {
@@ -16,10 +17,12 @@ class TarlaDetayEkrani extends StatefulWidget {
   });
 
   @override
-  State<TarlaDetayEkrani> createState() => _TarlaDetayEkraniState();
+  State<TarlaDetayEkrani> createState() =>
+      _TarlaDetayEkraniState();
 }
 
-class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
+class _TarlaDetayEkraniState
+    extends State<TarlaDetayEkrani> {
   static const _anaRenk = Color(0xFF205B39);
   static const _arkaPlan = Color(0xFFF5F7EE);
 
@@ -36,6 +39,10 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
     _tarlaGetir();
   }
 
+  // ============================================
+  // TARLA BILGILERINI GETIR
+  // ============================================
+
   Future<void> _tarlaGetir() async {
     setState(() {
       _yukleniyor = true;
@@ -43,7 +50,9 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
     });
 
     try {
-      final tarla = await widget.apiServisi.tarlaGetir(widget.tarlaId);
+      final tarla = await widget.apiServisi.tarlaGetir(
+        widget.tarlaId,
+      );
 
       if (!mounted) return;
 
@@ -65,12 +74,40 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
     }
   }
 
+  // ============================================
+  // TARLA ANALIZLERI
+  // ============================================
+
+  void _tarlaAnalizleriniAc() {
+    final tarla = _tarla;
+
+    if (tarla == null) return;
+
+    Navigator.push(
+      context,
+
+      MaterialPageRoute(
+        builder: (_) => AnalizGecmisiEkrani(
+          tarlaId: tarla.tarlaId,
+          tarlaAdi: tarla.tarlaAdi,
+        ),
+      ),
+    );
+  }
+
+  // ============================================
+  // TARLA DUZENLE
+  // ============================================
+
   Future<void> _duzenle() async {
     final sonuc = await Navigator.push<bool>(
       context,
+
       MaterialPageRoute(
-        builder: (_) =>
-            TarlaFormEkrani(apiServisi: widget.apiServisi, tarla: _tarla!),
+        builder: (_) => TarlaFormEkrani(
+          apiServisi: widget.apiServisi,
+          tarla: _tarla!,
+        ),
       ),
     );
 
@@ -82,7 +119,9 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
       if (_hata == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Tarla başarıyla güncellendi.'),
+            content: Text(
+              'Tarla başarıyla güncellendi.',
+            ),
             backgroundColor: _anaRenk,
           ),
         );
@@ -90,29 +129,42 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
     }
   }
 
+  // ============================================
+  // TARLA SIL
+  // ============================================
+
   Future<void> _sil() async {
     if (_siliniyor) return;
 
     final onay = await showDialog<bool>(
       context: context,
+
       builder: (dialogContext) => AlertDialog(
         title: const Text('Tarlayı Sil'),
+
         content: Text(
           '${_tarla!.tarlaAdi} adlı tarlayı '
           'silmek istediğinizden emin misiniz?',
         ),
+
         actions: [
           TextButton(
             onPressed: () {
               Navigator.pop(dialogContext, false);
             },
+
             child: const Text('Vazgeç'),
           ),
+
           TextButton(
             onPressed: () {
               Navigator.pop(dialogContext, true);
             },
-            child: const Text('Sil', style: TextStyle(color: Colors.red)),
+
+            child: const Text(
+              'Sil',
+              style: TextStyle(color: Colors.red),
+            ),
           ),
         ],
       ),
@@ -125,7 +177,9 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
     });
 
     try {
-      await widget.apiServisi.tarlaSil(widget.tarlaId);
+      await widget.apiServisi.tarlaSil(
+        widget.tarlaId,
+      );
 
       if (!mounted) return;
 
@@ -134,7 +188,10 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(hata.toString()), backgroundColor: Colors.red),
+        SnackBar(
+          content: Text(hata.toString()),
+          backgroundColor: Colors.red,
+        ),
       );
     } finally {
       if (mounted) {
@@ -145,29 +202,51 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
     }
   }
 
-  Widget _bilgi(IconData ikon, String baslik, String deger) {
+  // ============================================
+  // BILGI SATIRI
+  // ============================================
+
+  Widget _bilgi(
+    IconData ikon,
+    String baslik,
+    String deger,
+  ) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
+      padding: const EdgeInsets.symmetric(
+        vertical: 12,
+      ),
+
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
+
         children: [
-          Icon(ikon, color: _anaRenk),
+          Icon(
+            ikon,
+            color: _anaRenk,
+          ),
 
           const SizedBox(width: 16),
 
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment:
+                  CrossAxisAlignment.start,
+
               children: [
                 Text(
                   baslik,
-                  style: const TextStyle(color: Colors.black54, fontSize: 13),
+
+                  style: const TextStyle(
+                    color: Colors.black54,
+                    fontSize: 13,
+                  ),
                 ),
 
                 const SizedBox(height: 5),
 
                 Text(
                   deger,
+
                   style: const TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: 16,
@@ -190,14 +269,20 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
     return '$gun.$ay.${yerel.year}';
   }
 
+  // ============================================
+  // TARLA ICERIGI
+  // ============================================
+
   Widget _icerik() {
     final tarla = _tarla!;
 
     return ListView(
       padding: const EdgeInsets.all(20),
+
       children: [
         Container(
           padding: const EdgeInsets.all(24),
+
           decoration: BoxDecoration(
             color: _anaRenk,
             borderRadius: BorderRadius.circular(22),
@@ -208,7 +293,12 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
               const CircleAvatar(
                 radius: 38,
                 backgroundColor: Colors.white,
-                child: Icon(Icons.agriculture, color: _anaRenk, size: 42),
+
+                child: Icon(
+                  Icons.agriculture,
+                  color: _anaRenk,
+                  size: 42,
+                ),
               ),
 
               const SizedBox(height: 16),
@@ -216,6 +306,7 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
               Text(
                 tarla.tarlaAdi,
                 textAlign: TextAlign.center,
+
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 25,
@@ -225,7 +316,13 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
 
               const SizedBox(height: 8),
 
-              Text(tarla.konum, style: const TextStyle(color: Colors.white70)),
+              Text(
+                tarla.konum,
+
+                style: const TextStyle(
+                  color: Colors.white70,
+                ),
+              ),
             ],
           ),
         ),
@@ -234,6 +331,7 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
 
         Container(
           padding: const EdgeInsets.all(20),
+
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(20),
@@ -241,7 +339,11 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
 
           child: Column(
             children: [
-              _bilgi(Icons.location_on_outlined, 'Konum', tarla.konum),
+              _bilgi(
+                Icons.location_on_outlined,
+                'Konum',
+                tarla.konum,
+              ),
 
               const Divider(),
 
@@ -272,7 +374,9 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
               _bilgi(
                 Icons.calendar_today_outlined,
                 'Kayıt Tarihi',
-                _tarihBicimlendir(tarla.olusturmaTarihi),
+                _tarihBicimlendir(
+                  tarla.olusturmaTarihi,
+                ),
               ),
             ],
           ),
@@ -280,15 +384,42 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
 
         const SizedBox(height: 24),
 
+        // Tarla analizleri
         SizedBox(
           height: 54,
+
           child: ElevatedButton.icon(
-            onPressed: _siliniyor ? null : _duzenle,
+            onPressed:
+                _siliniyor ? null : _tarlaAnalizleriniAc,
+
             style: ElevatedButton.styleFrom(
               backgroundColor: _anaRenk,
               foregroundColor: Colors.white,
             ),
+
+            icon: const Icon(Icons.analytics_outlined),
+
+            label: const Text('Tarla Analizleri'),
+          ),
+        ),
+
+        const SizedBox(height: 12),
+
+        SizedBox(
+          height: 54,
+
+          child: OutlinedButton.icon(
+            onPressed: _siliniyor ? null : _duzenle,
+
+            style: OutlinedButton.styleFrom(
+              foregroundColor: _anaRenk,
+              side: const BorderSide(
+                color: _anaRenk,
+              ),
+            ),
+
             icon: const Icon(Icons.edit_outlined),
+
             label: const Text('Tarlayı Düzenle'),
           ),
         ),
@@ -297,14 +428,24 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
 
         SizedBox(
           height: 54,
+
           child: OutlinedButton.icon(
             onPressed: _siliniyor ? null : _sil,
+
             style: OutlinedButton.styleFrom(
               foregroundColor: Colors.red,
-              side: const BorderSide(color: Colors.red),
+              side: const BorderSide(
+                color: Colors.red,
+              ),
             ),
+
             icon: const Icon(Icons.delete_outline),
-            label: Text(_siliniyor ? 'Siliniyor...' : 'Tarlayı Sil'),
+
+            label: Text(
+              _siliniyor
+                  ? 'Siliniyor...'
+                  : 'Tarlayı Sil',
+            ),
           ),
         ),
       ],
@@ -323,25 +464,36 @@ class _TarlaDetayEkraniState extends State<TarlaDetayEkrani> {
       ),
 
       body: _yukleniyor
-          ? const Center(child: CircularProgressIndicator(color: _anaRenk))
-          : _hata != null
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(_hata!, textAlign: TextAlign.center),
-                    const SizedBox(height: 16),
-                    ElevatedButton(
-                      onPressed: _tarlaGetir,
-                      child: const Text('Tekrar Dene'),
-                    ),
-                  ],
-                ),
+          ? const Center(
+              child: CircularProgressIndicator(
+                color: _anaRenk,
               ),
             )
-          : _icerik(),
+          : _hata != null
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+
+                      children: [
+                        Text(
+                          _hata!,
+                          textAlign: TextAlign.center,
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        ElevatedButton(
+                          onPressed: _tarlaGetir,
+                          child: const Text('Tekrar Dene'),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              : _icerik(),
     );
   }
 }
