@@ -6,6 +6,7 @@ import '../models/kimlik/kullanici.dart';
 import '../utils/renkler.dart';
 import '../widgets/navigation/alt_menu.dart';
 import 'ana_sayfa.dart';
+import 'tarla/tarlalarim_ekrani.dart';
 
 class AnaEkran extends StatefulWidget {
   final Kullanici kullanici;
@@ -39,11 +40,7 @@ class _AnaEkranState extends State<AnaEkran> {
     final List<Widget> ekranlar = [
       AnaSayfa(kullanici: widget.kullanici),
 
-      geciciEkran(
-        'Tarlalarım',
-        'Tarlalarınızı buradan yönetebileceksiniz.',
-        Icons.agriculture_outlined,
-      ),
+      const TarlalarimEkrani(),
 
       geciciEkran(
         'Tarım Takvimi',
@@ -97,25 +94,25 @@ class _AnaEkranState extends State<AnaEkran> {
             const SizedBox(height: 14),
 
             _ayarKarti(
-  'Profil Bilgilerim',
-  'Kişisel bilgilerinizi görüntüleyin.',
-  Icons.person_outline,
-  onTap: () => _profilAc(ProfilHedefi.profil),
-),
+              'Profil Bilgilerim',
+              'Kişisel bilgilerinizi görüntüleyin.',
+              Icons.person_outline,
+              onTap: () => _profilAc(ProfilHedefi.profil),
+            ),
 
-_ayarKarti(
-  'Şifre Değiştir',
-  'Hesabınızın güvenliğini yönetin.',
-  Icons.lock_outline,
-  onTap: () => _profilAc(ProfilHedefi.sifre),
-),
+            _ayarKarti(
+              'Şifre Değiştir',
+              'Hesabınızın güvenliğini yönetin.',
+              Icons.lock_outline,
+              onTap: () => _profilAc(ProfilHedefi.sifre),
+            ),
 
-_ayarKarti(
-  'Bildirim Ayarları',
-  'Bildirim tercihlerinizi düzenleyin.',
-  Icons.notifications_outlined,
-  onTap: () => _profilAc(ProfilHedefi.bildirim),
-),
+            _ayarKarti(
+              'Bildirim Ayarları',
+              'Bildirim tercihlerinizi düzenleyin.',
+              Icons.notifications_outlined,
+              onTap: () => _profilAc(ProfilHedefi.bildirim),
+            ),
 
             const SizedBox(height: 24),
 

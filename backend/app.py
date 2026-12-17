@@ -38,6 +38,9 @@ from routes.admin_routes import (
 from repositories.token_repository import (
     TokenRepository
 )
+from routes.tarla_routes import (
+    tarla_routes_olustur
+)
 
 
 # Ortam degiskenlerini yukle
@@ -61,6 +64,7 @@ def uygulama_olustur():
             "JWT_SECRET_KEY eksik veya yetersiz."
         )
 
+
     app.config["JWT_SECRET_KEY"] = jwt_anahtari
 
     app.config["JWT_ACCESS_TOKEN_EXPIRES"] = timedelta(
@@ -71,6 +75,11 @@ def uygulama_olustur():
             )
         )
     )
+    # Tarla yonetimi API'leri
+    app.register_blueprint(
+             tarla_routes_olustur()
+        )
+    
 
     app.config["JWT_TOKEN_LOCATION"] = ["headers"]
 
@@ -218,6 +227,7 @@ def uygulama_olustur():
     app.register_blueprint(
         admin_routes_olustur()
     )
+    
 
     # ============================================
     # ANA API ADRESI
