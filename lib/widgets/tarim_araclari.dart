@@ -1,3 +1,4 @@
+import '../screens/gelir_gider/gelir_gider_ekrani.dart';
 import 'package:flutter/material.dart';
 
 import '../utils/renkler.dart';
@@ -139,6 +140,9 @@ class TarimAraclari extends StatelessWidget {
               Icons.account_balance_wallet_outlined,
               const Color(0xFF527B46),
               const Color(0xFFE8F0E3),
+              onTap: () => Navigator.push(context, MaterialPageRoute(
+                builder: (_) => const GelirGiderEkrani(),
+              )),
             ),
 
             aracKarti(
