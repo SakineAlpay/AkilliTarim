@@ -7,7 +7,8 @@ import '../screens/analiz/analiz_gecmisi_ekrani.dart';
 import '../screens/rehber/rehber_liste_ekrani.dart';
 
 class TarimAraclari extends StatelessWidget {
-  const TarimAraclari({super.key});
+  final VoidCallback takvimAc;
+  const TarimAraclari({super.key, required this.takvimAc});
 
   @override
   Widget build(BuildContext context) {
@@ -130,6 +131,7 @@ class TarimAraclari extends StatelessWidget {
               Icons.calendar_month_outlined,
               const Color(0xFF99753B),
               const Color(0xFFF8EFDD),
+              onTap: takvimAc,
             ),
 
             aracKarti(

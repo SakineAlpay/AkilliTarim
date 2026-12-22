@@ -1,3 +1,4 @@
+import 'takvim/takvim_ekrani.dart';
 import 'package:flutter/material.dart';
 
 import 'profil/profil_navigasyonu.dart';
@@ -38,15 +39,11 @@ class _AnaEkranState extends State<AnaEkran> {
   @override
   Widget build(BuildContext context) {
     final List<Widget> ekranlar = [
-      AnaSayfa(kullanici: widget.kullanici),
+      AnaSayfa(kullanici: widget.kullanici, takvimAc: () => ekranDegistir(2)),
 
       const TarlalarimEkrani(),
 
-      geciciEkran(
-        'Tarım Takvimi',
-        'Ekim, hasat ve hatırlatmalarınızı planlayın.',
-        Icons.calendar_month_outlined,
-      ),
+      TakvimEkrani(aktif: seciliIndex == 2),
 
       _ayarlarEkrani(),
     ];

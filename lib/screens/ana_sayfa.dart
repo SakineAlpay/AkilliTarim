@@ -5,12 +5,12 @@ import '../utils/renkler.dart';
 import '../widgets/karsilama_karti.dart';
 import '../widgets/hava_durumu_karti.dart';
 import '../widgets/tarim_araclari.dart';
-import '../widgets/tarimsal_uyarilar.dart';
 
 class AnaSayfa extends StatelessWidget {
   final Kullanici kullanici;
 
-  const AnaSayfa({super.key, required this.kullanici});
+  final VoidCallback takvimAc;
+  const AnaSayfa({super.key, required this.takvimAc, required this.kullanici});
 
   @override
   Widget build(BuildContext context) {
@@ -74,11 +74,9 @@ class AnaSayfa extends StatelessWidget {
 
               const SizedBox(height: 14),
 
-              const TarimAraclari(),
+              TarimAraclari(takvimAc: takvimAc),
 
               const SizedBox(height: 20),
-
-              const TarimsalUyarilar(),
 
               const SizedBox(height: 14),
             ],

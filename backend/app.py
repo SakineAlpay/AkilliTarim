@@ -47,6 +47,10 @@ from routes.analiz_routes import (
 from routes.rehber_routes import (
     rehber_routes_olustur
 )
+from routes.takvim_routes import takvim_routes_olustur
+from routes.hava_durumu_routes import (
+    hava_durumu_routes_olustur
+)
 
 
 # Ortam degiskenlerini yukle
@@ -244,6 +248,10 @@ def uygulama_olustur():
     app.register_blueprint(
         rehber_routes_olustur()
     )
+        # Hava durumu API'leri
+    app.register_blueprint(
+        hava_durumu_routes_olustur()
+    )
 
     # ============================================
     # ANA API ADRESI
@@ -275,6 +283,7 @@ def uygulama_olustur():
             "mesaj": "Backend baglantisi basarili."
         }), 200
 
+    app.register_blueprint(takvim_routes_olustur())
     return app
 
 
