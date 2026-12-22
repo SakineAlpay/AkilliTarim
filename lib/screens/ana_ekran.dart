@@ -1,3 +1,4 @@
+import 'uygulama_bilgileri.dart';
 import 'takvim/takvim_ekrani.dart';
 import 'package:flutter/material.dart';
 
@@ -126,14 +127,20 @@ class _AnaEkranState extends State<AnaEkran> {
 
             _ayarKarti(
               'Yardım ve Destek',
-              'Uygulama hakkında yardım alın.',
+              'Sık sorulan sorularda arama yapın.',
               Icons.help_outline,
+              onTap: () => Navigator.push(context,
+                MaterialPageRoute(builder: (_) => const YardimEkrani()),
+              ),
             ),
 
             _ayarKarti(
               'Hakkında',
               'Akıllı Tarım uygulama bilgileri.',
               Icons.info_outline,
+              onTap: () => Navigator.push(context,
+                MaterialPageRoute(builder: (_) => const HakkindaEkrani()),
+              ),
             ),
 
             const SizedBox(height: 28),
@@ -143,7 +150,7 @@ class _AnaEkranState extends State<AnaEkran> {
             const SizedBox(height: 20),
 
             const Text(
-              'Akıllı Tarım • Sürüm 1.0.0',
+              'Akıllı Tarım • Sürüm $uygulamaSurumu',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 12, color: Color(0xFF68766A)),
             ),
@@ -252,7 +259,7 @@ class _AnaEkranState extends State<AnaEkran> {
     String baslik,
     String aciklama,
     IconData ikon, {
-    VoidCallback? onTap,
+    required VoidCallback onTap,
   }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -264,15 +271,7 @@ class _AnaEkranState extends State<AnaEkran> {
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
 
-          onTap:
-              onTap ??
-              () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('$baslik ekranı geliştirme aşamasında.'),
-                  ),
-                );
-              },
+          onTap: onTap,
 
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -413,93 +412,4 @@ class _AnaEkranState extends State<AnaEkran> {
     }
   }
 
-  // ============================================
-  // GECICI MODUL EKRANLARI
-  // ============================================
-
-  Widget geciciEkran(String baslik, String aciklama, IconData ikon) {
-    return Scaffold(
-      backgroundColor: UygulamaRenkleri.arkaPlan,
-
-      appBar: AppBar(title: Text(baslik)),
-
-      body: SafeArea(
-        top: false,
-
-        child: Center(
-          child: SingleChildScrollView(
-            physics: const ClampingScrollPhysics(),
-
-            padding: const EdgeInsets.all(24),
-
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-
-              children: [
-                Container(
-                  width: 100,
-                  height: 100,
-
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFE5EFDE),
-                    borderRadius: BorderRadius.circular(28),
-                  ),
-
-                  child: Icon(ikon, size: 50, color: UygulamaRenkleri.anaRenk),
-                ),
-
-                const SizedBox(height: 24),
-
-                Text(
-                  baslik,
-                  style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: UygulamaRenkleri.anaRenk,
-                  ),
-                ),
-
-                const SizedBox(height: 10),
-
-                Text(
-                  aciklama,
-                  textAlign: TextAlign.center,
-
-                  style: const TextStyle(
-                    fontSize: 15,
-                    color: Color(0xFF68766A),
-                    height: 1.5,
-                  ),
-                ),
-
-                const SizedBox(height: 24),
-
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 10,
-                  ),
-
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFE5EFDE),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-
-                  child: const Text(
-                    'Geliştirme aşamasında',
-
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      color: UygulamaRenkleri.anaRenk,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }
