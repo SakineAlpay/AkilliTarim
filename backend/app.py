@@ -50,6 +50,7 @@ from routes.rehber_routes import (
 from routes.takvim_routes import takvim_routes_olustur
 from routes.gelir_gider_routes import gelir_gider_routes_olustur
 from routes.sulama_routes import sulama_routes_olustur
+from routes.besin_routes import besin_routes_olustur
 from routes.hava_durumu_routes import (
     hava_durumu_routes_olustur
 )
@@ -288,6 +289,7 @@ def uygulama_olustur():
     app.register_blueprint(takvim_routes_olustur())
     app.register_blueprint(gelir_gider_routes_olustur())
     app.register_blueprint(sulama_routes_olustur())
+    app.register_blueprint(besin_routes_olustur())
     return app
 
 
