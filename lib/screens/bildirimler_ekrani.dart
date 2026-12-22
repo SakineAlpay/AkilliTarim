@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../config/api_config.dart';
+import '../services/danismanlik/danismanlik_api_servisi.dart';
+import 'danismanlik/danismanlik_ekrani.dart';
 import '../models/takvim/etkinlik.dart';
 import '../models/sulama/plan.dart';
 import '../services/profil/profil_api_servisi.dart';
@@ -11,13 +13,35 @@ import 'profil/bildirim_ayarlari_ekrani.dart';
 import 'sulama/sulama_ekrani.dart';
 
 class BildirimlerEkrani extends StatefulWidget {
-  final VoidCallback takvimAc;
-  const BildirimlerEkrani({super.key, required this.takvimAc});
+  final VoidCallback? takvimAc;
+  final bool muhendis;
+  const BildirimlerEkrani({super.key, this.takvimAc, this.muhendis = false});
   @override
   State<BildirimlerEkrani> createState() => _BildirimlerState();
 }
 
 class _BildirimlerState extends State<BildirimlerEkrani> {
+  final api = DanismanlikApiServisi();
+  List<Map<String, dynamic>> haberler = [];
+  bool aciliyor = false;
+  Future<void> goster(Map<String, dynamic> h) async {
+    if (aciliyor) return;
+    aciliyor = true;
+    try {
+      if (h['okundu'] != true) await api.oku(h['bildirim_id']);
+      if (mounted) await ac(DanismanlikEkrani(muhendis: widget.muhendis));
+    } catch (_) {
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Bildirim açılamadı. Listeyi yenileyin.'),
+          ),
+        );
+    } finally {
+      aciliyor = false;
+    }
+  }
+
   final profil = ProfilApiServisi(baseUrl: ApiConfig.temelAdres);
   bool bekle = false, izin = false;
   final sorunlar = <String>[];
@@ -34,6 +58,7 @@ class _BildirimlerState extends State<BildirimlerEkrani> {
     setState(() {
       bekle = true;
       sorunlar.clear();
+      haberler = [];
       isler = [];
       planlar = [];
       izin = false;
@@ -41,6 +66,12 @@ class _BildirimlerState extends State<BildirimlerEkrani> {
     try {
       izin = (await profil.profilGetir()).bildirimIzni;
       if (!izin || !mounted) return;
+      try {
+        haberler = await api.bildirimler();
+      } catch (_) {
+        sorunlar.add('Danışmanlık bildirimleri alınamadı.');
+      }
+      if (widget.muhendis || !mounted) return;
       final simdi = DateTime.now().toUtc().add(const Duration(hours: 3));
       await Future.wait([
         () async {
@@ -139,7 +170,7 @@ class _BildirimlerState extends State<BildirimlerEkrani> {
               if (!izin && sorunlar.isEmpty) ...[
                 baslik('Bildirimler kapalı'),
                 const Text(
-                  'Görevleri ve sulama planlarını burada görmek için bildirim iznini açın.',
+                  'Bildirimleri görmek için ayarlardan bildirim iznini açın.',
                 ),
                 FilledButton(
                   onPressed: ayarlar,
@@ -148,13 +179,26 @@ class _BildirimlerState extends State<BildirimlerEkrani> {
               ],
               if (izin &&
                   sorunlar.isEmpty &&
+                  haberler.isEmpty &&
                   isler.isEmpty &&
                   planlar.isEmpty) ...[
                 baslik('Bekleyen bildirim yok'),
-                const Text(
-                  'Bu ay açık görev veya bekleyen sulama planı bulunmuyor.',
-                ),
+                const Text('Gösterilecek bildirim bulunmuyor.'),
               ],
+              if (haberler.isNotEmpty) baslik('Danışmanlık'),
+              for (final h in haberler)
+                satir(
+                  h['okundu'] == true
+                      ? Icons.drafts_outlined
+                      : Icons.mark_email_unread,
+                  h['baslik'],
+                  [
+                    if (h['okundu'] != true) 'Yeni',
+                    h['mesaj'],
+                    tarih(DateTime.parse(h['olusturma_tarihi'])),
+                  ].join(' · '),
+                  () => goster(h),
+                ),
               if (isler.isNotEmpty) baslik('Bu ayın açık görevleri'),
               for (final e in isler)
                 satir(
@@ -167,7 +211,7 @@ class _BildirimlerState extends State<BildirimlerEkrani> {
                   ].join(' · '),
                   () {
                     Navigator.pop(context);
-                    widget.takvimAc();
+                    widget.takvimAc?.call();
                   },
                   gec: e.gecikti,
                 ),

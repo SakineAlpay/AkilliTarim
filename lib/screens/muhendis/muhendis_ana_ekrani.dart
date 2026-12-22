@@ -1,6 +1,9 @@
+import '../danismanlik/danismanlik_ekrani.dart';
+
 import 'package:flutter/material.dart';
 
 import '../profil/profil_navigasyonu.dart';
+import '../bildirimler_ekrani.dart';
 
 import '../../models/kimlik/kullanici.dart';
 
@@ -72,41 +75,74 @@ class MuhendisAnaEkrani extends StatelessWidget {
                       'Danışmanlık Talepleri',
                       Icons.question_answer_outlined,
                       const Color(0xFF205B39),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const DanismanlikEkrani(
+                            muhendis: true,
+                            bolum: 'talepler',
+                          ),
+                        ),
+                      ),
                     ),
                     _modulKarti(
                       context,
                       'Toprak Analizleri',
                       Icons.science_outlined,
                       const Color(0xFF4B8FB8),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const DanismanlikEkrani(
+                            muhendis: true,
+                            bolum: 'analizler',
+                          ),
+                        ),
+                      ),
                     ),
                     _modulKarti(
                       context,
                       'Uzman Tavsiyelerim',
                       Icons.assignment_outlined,
                       const Color(0xFFD5A34F),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const DanismanlikEkrani(
+                            muhendis: true,
+                            bolum: 'tavsiyeler',
+                          ),
+                        ),
+                      ),
                     ),
                     _modulKarti(
-  context,
-  'Mahsul Rehberi',
-  Icons.grass_rounded,
-  const Color(0xFF81AD68),
+                      context,
+                      'Mahsul Rehberi',
+                      Icons.grass_rounded,
+                      const Color(0xFF81AD68),
 
-  onTap: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const RehberListeEkrani(
-          rol: 'MUHENDIS',
-        ),
-      ),
-    );
-  },
-),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                const RehberListeEkrani(rol: 'MUHENDIS'),
+                          ),
+                        );
+                      },
+                    ),
                     _modulKarti(
                       context,
                       'Bildirimler',
                       Icons.notifications_outlined,
                       const Color(0xFF8976B5),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              const BildirimlerEkrani(muhendis: true),
+                        ),
+                      ),
                     ),
                     _modulKarti(
                       context,

@@ -1,3 +1,4 @@
+import '../screens/danismanlik/danismanlik_ekrani.dart';
 import '../screens/besin/besin_ekrani.dart';
 import '../screens/sulama/sulama_ekrani.dart';
 import '../screens/gelir_gider/gelir_gider_ekrani.dart';
@@ -40,6 +41,20 @@ class TarimAraclari extends StatelessWidget {
 
         const SizedBox(height: 14),
 
+        Material(
+          color: const Color(0xFFE5EFDE),
+          borderRadius: BorderRadius.circular(16),
+          child: ListTile(
+            leading: const Icon(Icons.forum_outlined, color: UygulamaRenkleri.anaRenk),
+            title: const Text('Mühendise danış', style: TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: const Text('Talep oluştur ve yanıtlarını gör'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(context, MaterialPageRoute(
+              builder: (_) => const DanismanlikEkrani(),
+            )),
+          ),
+        ),
+        const SizedBox(height: 12),
         GridView.count(
           crossAxisCount: 3,
           shrinkWrap: true,
