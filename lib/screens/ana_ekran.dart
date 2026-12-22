@@ -39,7 +39,7 @@ class _AnaEkranState extends State<AnaEkran> {
   @override
   Widget build(BuildContext context) {
     final List<Widget> ekranlar = [
-      AnaSayfa(kullanici: widget.kullanici, takvimAc: () => ekranDegistir(2)),
+      AnaSayfa(tarlalarAc: () => ekranDegistir(1), kullanici: widget.kullanici, takvimAc: () => ekranDegistir(2)),
 
       const TarlalarimEkrani(),
 

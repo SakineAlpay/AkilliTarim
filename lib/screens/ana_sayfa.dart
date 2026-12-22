@@ -1,3 +1,4 @@
+import 'bildirimler_ekrani.dart';
 import 'package:flutter/material.dart';
 
 import '../models/kimlik/kullanici.dart';
@@ -9,8 +10,8 @@ import '../widgets/tarim_araclari.dart';
 class AnaSayfa extends StatelessWidget {
   final Kullanici kullanici;
 
-  final VoidCallback takvimAc;
-  const AnaSayfa({super.key, required this.takvimAc, required this.kullanici});
+  final VoidCallback takvimAc, tarlalarAc;
+  const AnaSayfa({super.key, required this.tarlalarAc, required this.takvimAc, required this.kullanici});
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +31,10 @@ class AnaSayfa extends StatelessWidget {
 
         actions: [
           IconButton(
-            onPressed: () {},
+            tooltip: 'Bildirimler',
+            onPressed: () => Navigator.push(context, MaterialPageRoute(
+              builder: (_) => BildirimlerEkrani(takvimAc: takvimAc),
+            )),
             icon: const Icon(Icons.notifications_none, size: 26),
           ),
         ],
@@ -74,7 +78,7 @@ class AnaSayfa extends StatelessWidget {
 
               const SizedBox(height: 14),
 
-              TarimAraclari(takvimAc: takvimAc),
+              TarimAraclari(tarlalarAc: tarlalarAc, takvimAc: takvimAc),
 
               const SizedBox(height: 20),
 

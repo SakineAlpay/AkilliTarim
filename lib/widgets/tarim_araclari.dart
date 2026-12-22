@@ -10,8 +10,8 @@ import '../screens/analiz/analiz_gecmisi_ekrani.dart';
 import '../screens/rehber/rehber_liste_ekrani.dart';
 
 class TarimAraclari extends StatelessWidget {
-  final VoidCallback takvimAc;
-  const TarimAraclari({super.key, required this.takvimAc});
+  final VoidCallback takvimAc, tarlalarAc;
+  const TarimAraclari({super.key, required this.tarlalarAc, required this.takvimAc});
 
   @override
   Widget build(BuildContext context) {
@@ -91,6 +91,7 @@ class TarimAraclari extends StatelessWidget {
               Icons.agriculture_outlined,
               const Color(0xFF547B36),
               const Color(0xFFEAF0DA),
+              onTap: tarlalarAc,
             ),
 
             aracKarti(

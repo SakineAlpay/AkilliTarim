@@ -1,3 +1,4 @@
+import '../screens/toprak_analizi/toprak_analizi_ekrani.dart';
 
 import 'package:flutter/material.dart';
 import '../utils/renkler.dart';
@@ -69,9 +70,9 @@ class KarsilamaKarti extends StatelessWidget {
                   width: double.infinity,
 
                   child: ElevatedButton(
-                    onPressed: () {
-                      // Analiz ekranı daha sonra eklenecek.
-                    },
+                    onPressed: () => Navigator.push(context, MaterialPageRoute(
+                      builder: (_) => const ToprakAnaliziEkrani(),
+                    )),
 
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,
