@@ -88,3 +88,13 @@ Mevcut veritabanı şeması korunacaktır.
 - Yetkisiz erişimin engellenmesi
 - Hatalı verilerin kaydedilmemesi
 - Transaction bütünlüğünün korunması
+
+## Üretim bağlantısı
+
+FG-008, FG-009, FG-011 · [P-05](../prompts/05-analiz-yonetimi.md) · [test_analiz_api.py](../../backend/tests/test_analiz_api.py)
+
+### AC-05.Ü • Yeniden üretim deneyi
+
+pH 14 kabul edilir, 14,1 reddedilir. Katalogdaki model dışı kayısı tahmin seçeneği olamaz. Başka kullanıcı analiz detayını göremez.
+
+**Girdi veya işlem.** {"N":90,"P":42,"K":43,"temperature":20.88,"humidity":82,"ph":6.5,"rainfall":202.9} • Uygunluk için secilen_mahsul="rice" ekle. Tahmin yanıtında algoritma, tahmin, oneriler[{mahsul,skor}], girilen_veriler ve kayıtlı istekte analiz_id ile tarla_id olsun.

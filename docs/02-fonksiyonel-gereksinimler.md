@@ -276,3 +276,45 @@ ekranlara ve işlemlere erişebilmelidir.
 - Mevcut çalışan özellikler korunmalıdır.
 - Yeni geliştirmeler mevcut mimariyle uyumlu olmalıdır.
 - Test edilmemiş özellikler tamamlandı kabul edilmemelidir.
+
+## 9. Uygulama ile gereksinim arasındaki açıklar
+
+| Kod | Kabul edilmesi gereken davranış | Mevcut sınır ve doğrulama |
+|---|---|---|
+| FG-016 | Tarih ve kategoriye göre filtreleme | API yıl, ay ve tarla alıyor. Kategori grafiği tek başına kategori filtresi kanıtı değildir. |
+| FG-018 | Mahsule özgü besin yorumu | Üç genel kriter ve beş meyve türü için ortak P ve K karşılaştırması var. Ürüne özgü azot eşikleri yok. |
+| FG-020 | Mühendis ana sayfasında bekleyen ve tamamlanan talepler | Kartlardan listeye geçiş ile ana sayfanın kendisinde özet gösterimi ayrı doğrulanmalı. |
+| FG-023 | Admin ana sayfasında toplam ve bekleyen sayıları | Ayrı istatistik ekranı var. Ana paneldeki doğrudan sayaçlar ayrıca uygulanmalı veya kanıtlanmalı. |
+| FG-026 | Mahsul ekleme ve düzenleme | Katalog dinamik. Testte başlangıç 22 ile sonraki ürün sayısı birbirinden ayrılmalı. |
+| FG-027 | Kişisel bildirim ve okuma | Danışmanlık ile bölgesel uyarı okuması ayrı. Takvim görevi tamamlamak okuma işlemi değildir. |
+
+### Ek kabul davranışları
+
+- FG-026 kapsamında galeri veya kamera fotoğrafı seçme, önizleme, iptal ve tekrar açılışta görselin görünmesini doğrula.
+- FG-027 kapsamında il ve ilçe eşleşmesi, kullanıcı izni ve sürüme bağlı okuma durumunu ayrı ayrı sına.
+- FG-029 kapsamında uygulama içi bildirim tercihini kaydet. Güvenli çıkıştan sonra geri tuşu eski hesabı açmamalı.
+- Online teslim için geliştirme bilgisayarından bağımsız bağlantı ve kalıcı veri kanıtı gereklidir. Birim testleri bunu ölçmez.
+
+## 10. İşlevlerden üretim adımlarına
+
+| Gereksinim | İstem | Modül |
+|---|---|---|
+| FG-002, FG-003, FG-005, FG-010, FG-026 | [P-01 • Proje ve veri modeli](prompts/01-veritabani-gelistirme.md) | [Kabul ölçütleri](moduller/01-veritabani.md) |
+| FG-001, FG-002, FG-003, FG-004, FG-005, FG-006 | [P-02 • Kimlik, kayıt ve oturum](prompts/02-kimlik-dogrulama.md) | [Kabul ölçütleri](moduller/02-kimlik-dogrulama.md) |
+| FG-028, FG-029 | [P-03 • Profil, parola ve tercihler](prompts/03-profil-yonetimi.md) | [Kabul ölçütleri](moduller/03-profil-yonetimi.md) |
+| FG-010 | [P-04 • Tarla yönetimi](prompts/04-tarla-yonetimi.md) | [Kabul ölçütleri](moduller/04-tarla-yonetimi.md) |
+| FG-008, FG-009, FG-011 | [P-05 • Tahmin, uygunluk ve analiz geçmişi](prompts/05-analiz-yonetimi.md) | [Kabul ölçütleri](moduller/05-analiz-yonetimi.md) |
+| FG-012, FG-022, FG-026 | [P-06 • Mahsul rehberi ve yayın onayı](prompts/06-mahsul-rehberi.md) | [Kabul ölçütleri](moduller/06-mahsul-rehberi.md) |
+| FG-013, FG-014 | [P-07 • Hava ve tarımsal risk](prompts/07-hava_durumu.md) | [Kabul ölçütleri](moduller/07-hava_durumu.md) |
+| FG-015 | [P-08 • Tarım takvimi](prompts/08-takvim.md) | [Kabul ölçütleri](moduller/08-takvim.md) |
+| FG-016 | [P-09 • Gelir ve gider](prompts/09-gelir_gider.md) | [Kabul ölçütleri](moduller/09-gelir_gider.md) |
+| FG-017 | [P-10 • Akıllı sulama](prompts/10-sulama.md) | [Kabul ölçütleri](moduller/10-sulama.md) |
+| FG-018 | [P-11 • Toprak besinleri](prompts/11-besin.md) | [Kabul ölçütleri](moduller/11-besin.md) |
+| FG-019, FG-020, FG-021 | [P-12 • Danışmanlık ve analiz paylaşımı](prompts/12-danismanlik.md) | [Kabul ölçütleri](moduller/12-danismanlik.md) |
+| FG-005, FG-024, FG-025 | [P-13 • Yönetici ve mühendis başvuruları](prompts/13-admin.md) | [Kabul ölçütleri](moduller/13-admin.md) |
+| FG-026 | [P-14 • Mahsul ve fotoğraf yönetimi](prompts/14-katalog.md) | [Kabul ölçütleri](moduller/14-katalog.md) |
+| FG-027, FG-029 | [P-15 • Bölgesel uyarılar](prompts/15-bolge.md) | [Kabul ölçütleri](moduller/15-bolge.md) |
+| FG-001, FG-004, FG-006, FG-007, FG-020, FG-023 | [P-16 • Başlangıç ve üç rolün ana ekranı](prompts/16-rol-bazli-ana-ekranlar.md) | [Kabul ölçütleri](moduller/16-rol-bazli-ana-ekranlar.md) |
+| FG-023 | [P-17 • Yönetici istatistikleri](prompts/17-sistem-istatistikleri.md) | [Kabul ölçütleri](moduller/17-sistem-istatistikleri.md) |
+| FG-006, FG-027, FG-028, FG-029 | [P-18 • Bildirimler ve tercihler](prompts/18-bildirimler-ve-ayarlar.md) | [Kabul ölçütleri](moduller/18-bildirimler-ve-ayarlar.md) |
+| FG-001, FG-006, FG-019, FG-021, FG-023, FG-027, FG-029 | [P-19 • Test, kalite ve yeniden üretim](prompts/19-test-ve-kalite.md) | [Kabul ölçütleri](moduller/19-test-ve-kalite.md) |

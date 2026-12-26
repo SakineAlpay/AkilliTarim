@@ -115,3 +115,13 @@ Tüm isteklerde JWT Bearer token kullanılacaktır.
 - Şifre değiştirme işlemi dakikada 3 istekle sınırlandırılır.
 - Şifre değiştirildikten sonra yerel oturum temizlenmeli
   ve kullanıcı giriş ekranına yönlendirilmelidir.
+
+## Üretim bağlantısı
+
+FG-028, FG-029 · [P-03](../prompts/03-profil-yonetimi.md) · [test_kimlik_api.py](../../backend/tests/test_kimlik_api.py)
+
+### AC-03.Ü • Yeniden üretim deneyi
+
+Bir hesap kendi yetkisini yükseltemez. Yanlış mevcut parola veriyi değiştirmez. Tercih tekrar girişte korunur.
+
+**Girdi veya işlem.** PATCH /api/profil gövdesi {"bildirim_izni":false}. Ayrı bir istekte {"rol":"ADMIN"} reddedilmeli.

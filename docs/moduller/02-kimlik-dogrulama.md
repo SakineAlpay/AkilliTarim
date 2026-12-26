@@ -17,16 +17,9 @@ gerçekleştirmesini sağlamak.
 
 İlgili gereksinimler: FG-001 - FG-006, FG-028, FG-029.
 
-## 3. Mevcut Sistem Durumu
+## 3. Mevcut sistem durumu
 
-- Flask backend çalışmaktadır.
-- PostgreSQL bağlantısı başarılıdır.
-- Veritabanında 19 tablo bulunmaktadır.
-- 22 mahsul kaydı bulunmaktadır.
-- CIFTCI, MUHENDIS ve ADMIN rolleri oluşturulmuştur.
-- Admin hesabı güvenli Python betiğiyle oluşturulmuştur.
-- 20 otomatik veritabanı testi başarılıdır.
-- Kimlik doğrulama API'leri henüz geliştirilmemiştir.
+Kayıt, giriş, oturum ve çıkış Flask üzerinde bulunur. PostgreSQL şeması 21 tablo içerir. Başlangıçtaki 22 mahsul sınıfı ile yönetilebilir katalog ayrı tutulur. Test başarısı ilgili sürüm ve ortamda çalıştırılan komutlarla belgelenir. ADMIN hesabı ortak kayıt ekranından oluşturulmaz.
 
 ## 4. Kullanılacak Teknolojiler
 
@@ -678,3 +671,13 @@ Hata yanıtı:
 | KD-T35 | Eski şifreyle giriş | 401 |
 | KD-T36 | Token sürümü uyuşmazlığı | 401 |
 | KD-T37 | Yeniden aktifleştirilen hesapta eski token | 401 |
+
+## Üretim bağlantısı
+
+FG-001, FG-002, FG-003, FG-004, FG-005, FG-006 · [P-02](../prompts/02-kimlik-dogrulama.md) · [test_kimlik_api.py](../../backend/tests/test_kimlik_api.py)
+
+### AC-02.Ü • Yeniden üretim deneyi
+
+İkinci e-posta kaydı engellenir. Onaysız mühendis ve pasif hesap giriş yapamaz. Çıkıştan önceki token ile oturum tekrar açılamaz.
+
+**Girdi veya işlem.** {"ad":"Deniz","soyad":"Kaya","eposta":"deniz@example.test","telefon":"5551234567","rol":"CIFTCI","il":"Malatya","ilce":"Darende","sifre":"OrnekTest47!","sifre_tekrar":"OrnekTest47!"}

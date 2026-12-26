@@ -2,9 +2,7 @@
 
 ## 1. Amaç
 
-Akıllı Tarım uygulamasının PostgreSQL veritabanını
-mevcut 6 tablodan 19 tabloya genişletmek ve çoklu
-rol mekanizmasına uygun hale getirmek.
+21 ilişkili tablo ile üç rolün verilerini ve tarım kayıtlarını saklamak. Altı tablodan 19 tabloya geçiş tarihsel bir aşamadır. Nihai şema iki bölge tablosunu da içerir.
 
 ## 2. Referans Dokümanlar
 
@@ -17,22 +15,15 @@ rol mekanizmasına uygun hale getirmek.
 Tablo ve sütun tanımlarında 04-veritabani-tasarimi.md
 temel referans olarak kullanılmalıdır.
 
-## 3. Mevcut Durum
+## 3. Mevcut durum
 
-- PostgreSQL veritabanı: akilli_tarim
-- Mevcut tablo sayısı: 6
-- Mevcut mahsul sayısı: 22
-- Veritabanı bağlantısı daha önce başarıyla test edilmiştir.
-
-Mevcut dosyalar:
-
-- backend/database/baglanti.py
-- backend/database/tablolar.sql
-- backend/database/baslangic_verileri.sql
+19 temel tablo, bolge_uyarilari ve bolge_okumalari ile toplam 21 tablo. [Kurulum eki](../ekler/01-sema-ve-baslangic.md)
 
 ## 4. Oluşturulacak Dosyalar
 
-- backend/database/migrasyonlar/001_coklu_rol_ve_moduller.sql
+- backend/database/migrasyonlar/001_coklu_rol_ve_moduller.sql (tarihsel)
+- backend/database/migrasyonlar/002_token_surumu.sql (tarihsel)
+- backend/database/migrasyonlar/003_bolge_uyarilari.sql
 - backend/database/admin_olustur.py
 - backend/tests/test_veritabani.py
 
@@ -44,9 +35,9 @@ Mevcut dosyalar:
 
 ## 6. Fonksiyonel Gereksinimler
 
-VT-001: Mevcut 6 tablo korunmalıdır.
+VT-001: Mevcut tablo ve kayıtlar korunmalıdır.
 
-VT-002: Tanımlanan 13 yeni tablo oluşturulmalıdır.
+VT-002: 19 temel tablo ve iki bölge tablosu birlikte doğrulanmalıdır.
 
 VT-003: Mevcut kullanicilar tablosu çoklu rol
 mekanizmasına uygun güncellenmelidir.
@@ -78,26 +69,16 @@ veri sahipliği backend tarafından kontrol edilmelidir.
 VT-013: Mevcut kullanıcıların eksik zorunlu bilgileri
 uydurulmamalıdır. Migrasyon öncesinde kontrol edilmelidir.
 
-## 7. Geliştirme Sırası
+## 7. Geliştirme sırası
 
-1. Mevcut SQL dosyalarını incele.
-2. Veritabanının mevcut durumunu kontrol et.
-3. Veritabanı yedeğini al.
-4. Migrasyon SQL dosyasını hazırla.
-5. Yeni kurulum SQL dosyasını güncelle.
-6. Başlangıç verilerini güncelle.
-7. Migrasyonu test veritabanında çalıştır.
-8. Tablo ve veri bütünlüğü testlerini gerçekleştir.
-9. Mevcut veritabanına migrasyonu uygula.
-10. Admin oluşturma betiğini geliştir.
-11. Veritabanı bağlantı testlerini gerçekleştir.
+Boş kurulumda şema ekini izle. Kurulu ortamlarda yalnız eksik migrasyonu yedek sonrası uygula. Yeni şemada 001 ve 002 tekrar çalıştırılmaz.
 
 ## 8. Test Senaryoları
 
 | Test kodu | Senaryo | Beklenen sonuç |
 |---|---|---|
 | VT-T01 | Veritabanı bağlantısı | Başarılı |
-| VT-T02 | Tablo sayısı | 19 |
+| VT-T02 | Tablo sayısı | 21 |
 | VT-T03 | Mahsul sayısı | Mevcut 22 kayıt korunmuş |
 | VT-T04 | Rol sayısı | 3 |
 | VT-T05 | Tekrarlanan e-posta | Reddedilir |
@@ -136,3 +117,13 @@ uydurulmamalıdır. Migrasyon öncesinde kontrol edilmelidir.
 - Dokümanda bulunmayan tabloları izinsiz eklemek.
 - Mevcut çalışan makine öğrenmesi altyapısını değiştirmek.
 - Eksik kullanıcı bilgileri için sahte veri oluşturmak.
+
+## Üretim bağlantısı
+
+FG-002, FG-003, FG-005, FG-010, FG-026 · [P-01](../prompts/01-veritabani-gelistirme.md) · [test_veritabani.py](../../backend/tests/test_veritabani.py)
+
+### AC-01.Ü • Yeniden üretim deneyi
+
+21 tablo, üç rol ve 22 temel kod bulunur. Yeni katalog satırı temel kod kontrolünü bozmaz. Geçersiz rol veya sahipsiz kayıt kabul edilmez.
+
+**Girdi veya işlem.** Boş şema → temel tablolar → bölge tabloları → başlangıç kayıtları. Test ve uygulama veritabanları farklı olmalı.

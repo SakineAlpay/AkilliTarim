@@ -1,81 +1,37 @@
-# Profil Yönetimi Modülü
+# P-03 • Profil, parola ve tercihler
 
-## 1. Modülün Amacı
+FG-028, FG-029 · Önce P-02
 
-Kullanıcıların kişisel bilgilerini görüntülemesini,
-güncellemesini ve hesap güvenliğini yönetmesini sağlamak.
+## P-03.1 • Veri ve iş kuralları
 
-## 2. Kullanıcı Rolleri
+Kimliği yalnız JWT üzerinden al. Profilde ad, soyad, eposta, telefon, rol, bildirim_izni ve role özel alanları getir. Değiştirilebilir alanları sunucuda izin listesiyle sınırla. rol, aktif, onay ve başka kullanıcı kimliğini reddet. Şifre isteğinde mevcut_sifre doğrulanmalı, yeni_sifre farklı ve yeni_sifre_tekrar ile aynı olmalı. Değişimde eski oturumu geçersiz kıl.
 
-- Çiftçi (CIFTCI)
-- Ziraat Mühendisi (MUHENDIS)
-- Sistem Yöneticisi (ADMIN)
+- `kullanicilar` — kullanici_id, ad, soyad, eposta, sifre_hash, telefon, aktif, olusturma_tarihi, rol_id, bildirim_izni, guncelleme_tarihi, token_surumu
+- `ciftciler` — kullanici_id, il, ilce
+- `ziraat_muhendisleri` — kullanici_id, uzmanlik_alani, diploma_numarasi, onay_durumu, onaylayan_id, onay_tarihi, red_nedeni
 
-Tüm roller ortak profil yönetimi altyapısını kullanacaktır.
+## P-03.2 • Servis sözleşmesi
 
-## 3. Fonksiyonel Gereksinimler
+| Yöntem | Yol | Erişim |
+|---|---|---|
+| GET | `/api/profil` | Oturum |
+| PATCH | `/api/profil` | Oturum |
+| PATCH | `/api/profil/sifre` | Oturum |
 
-- Kullanıcı profil bilgilerini görüntüleyebilmelidir.
-- Ad, soyad ve telefon bilgilerini güncelleyebilmelidir.
-- Kullanıcı şifresini değiştirebilmelidir.
-- Kullanıcı kendi rolünü görüntüleyebilmelidir.
-- Kullanıcı güvenli şekilde çıkış yapabilmelidir.
+Yalnız ad, soyad, telefon, bildirim_izni ve role göre çiftçide il, ilce veya mühendiste uzmanlik_alani güncellenebilir. Şifre değişiminde yeniden_giris_gerekli değerini işle.
 
-## 4. Veritabanı
+**Örnek kullanım.** PATCH /api/profil gövdesi {"bildirim_izni":false}. Ayrı bir istekte {"rol":"ADMIN"} reddedilmeli.
 
-Kullanılacak temel tablolar:
+## P-03.3 • Mobil davranış
 
-- kullanicilar
-- roller
+Profil özetinden düzenleme, şifre ve bildirim ayarlarına geç. Güncel alanları forma yükle, değişmeyen veriyi koru. Başarıda önceki ekranın adını yenile. Parolayı gizle, değişim sonrası tekrar girişe yönlendir.
 
-Mevcut veritabanı yapısı korunacaktır.
+## P-03.4 • Kabul ve teslim
 
-## 5. Mobil Ekranlar
+**AC-03.Ü** — Bir hesap kendi yetkisini yükseltemez. Yanlış mevcut parola veriyi değiştirmez. Tercih tekrar girişte korunur.
 
-- Profil ekranı
-- Profil düzenleme ekranı
-- Şifre değiştirme ekranı
+Şu hedefleri oluştur veya güncelle. `lib/screens/profil` · `backend/routes/profil_routes.py`
 
-## 6. İş Kuralları
+`backend/tests/test_kimlik_api.py` içinde `test_rol_degistirme_engellenmeli` senaryosunu kapsa. Kabul ölçütündeki diğer durumlar için ayrıca test yaz. İlgili Flutter akışında bir başarılı ve bir başarısız senaryo çalıştır. Gerçek çıktı, değiştirdiğin dosyalar ve doğrulanamayan maddeleri bildir.
 
-- Kullanıcı yalnızca kendi profilini düzenleyebilir.
-- Kullanıcı kendi rolünü değiştiremez.
-- E-posta adresi bu modülde değiştirilemez.
-- Şifre değiştirme işleminde mevcut şifre doğrulanmalıdır.
-- Yeni şifre en az 8 karakter olmalıdır.
-- Yeni şifre ve şifre tekrarı eşleşmelidir.
-- Güncelleme işlemleri backend üzerinden yapılmalıdır.
-
-## 7. Güvenlik
-
-- JWT tabanlı kimlik doğrulama kullanılacaktır.
-- Yetkilendirme backend tarafında doğrulanacaktır.
-- Şifreler açık metin olarak saklanmayacaktır.
-- Hassas bilgiler log kayıtlarına yazılmayacaktır.
-
-## 8. Arayüz Gereksinimleri
-
-- Mevcut Akıllı Tarım teması korunacaktır.
-- Responsive tasarım uygulanacaktır.
-- Yükleniyor, hata ve boş veri durumları yönetilecektir.
-- Başarılı ve başarısız işlemlerde kullanıcı bilgilendirilecektir.
-
-## 9. Test Senaryoları
-
-- Profil bilgilerinin görüntülenmesi
-- Başarılı profil güncelleme
-- Geçersiz telefon numarası kontrolü
-- Başarılı şifre değiştirme
-- Hatalı mevcut şifre kontrolü
-- Yeni şifrelerin eşleşmemesi
-- Yetkisiz erişimin engellenmesi
-- Rol değiştirme girişiminin engellenmesi
-- Güvenli çıkış işlemi
-
-## 10. Modül Bağımlılıkları
-
-- Kimlik doğrulama modülü
-- Oturum yönetimi
-- Kullanıcı yönetimi
-- PostgreSQL veritabanı
-- Flask REST API
+[Modül ve ek kabul ölçütleri](../moduller/03-profil-yonetimi.md) · [Üretim sırası](README.md)

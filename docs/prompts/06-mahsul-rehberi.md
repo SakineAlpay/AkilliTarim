@@ -1,44 +1,42 @@
-# Mahsul Rehberi Geliştirme Promptu
+# P-06 • Mahsul rehberi ve yayın onayı
 
-## Görev
+FG-012, FG-022, FG-026 · Önce P-02, 04
 
-Akıllı Tarım uygulaması için rol bazlı mahsul rehberi
-yönetim modülünü geliştir.
+## P-06.1 • Veri ve iş kuralları
 
-## Referans
+Çiftçi yalnız yayinda, mühendis kendi veya yayinda, admin tum veya yayinda kapsamını kullanır. durum ve arama filtreleri uygula. Mühendis kendi taslağını oluşturur, bekleyen içerik kilitlenir. Yönetici onaylar veya gerekçeyle reddeder. Onaylı içerik değişirse taslağa dönsün. Taslak ve reddedilen kayıtlar sahibi tarafından silinebilsin. Başlık en fazla 150, içerik alanları en fazla 10000 karakter. Zorunlu alanlar örnektedir. İsteğe bağlı gubreleme_bilgisi, hastalik_ve_zararlilar ve genel_aciklama destekle.
 
-docs/moduller/mahsul-rehberi.md
+- `mahsul_rehberleri` — rehber_id, mahsul_id, muhendis_id, baslik, ekim_bilgisi, hasat_bilgisi, sulama_bilgisi, toprak_gereksinimi, gubreleme_bilgisi, hastalik_ve_zararlilar, genel_aciklama, kaynaklar, onay_durumu, onaylayan_id, onay_tarihi, red_nedeni, olusturma_tarihi, guncelleme_tarihi
+- `mahsuller` — mahsul_id, mahsul_kodu, mahsul_adi, aciklama, gorsel_yolu, aktif
 
-## Teknik Gereksinimler
+## P-06.2 • Servis sözleşmesi
 
-- Flutter ve Dart kullan.
-- Flask REST API geliştir.
-- PostgreSQL veritabanını kullan.
-- Mevcut veritabanı şemasını koru.
-- Repository, Service ve Route katmanlarını kullan.
-- Mevcut JWT kimlik doğrulama mekanizmasını kullan.
-- Rol ve veri sahipliği kontrollerini backend üzerinde yap.
-- Parametreli SQL sorguları kullan.
-- Durum geçişlerinde veri bütünlüğünü koru.
-- Mevcut uygulama temasını ve klasör yapısını koru.
-- Yüklenme, hata ve boş liste durumlarını yönet.
-- Rehber içeriklerinin kaynaklarını zorunlu tut.
+| Yöntem | Yol | Erişim |
+|---|---|---|
+| GET | `/api/rehberler/mahsuller` | CIFTCI, MUHENDIS, ADMIN |
+| GET | `/api/rehberler` | CIFTCI, MUHENDIS, ADMIN |
+| GET | `/api/rehberler/{rehber_id}` | CIFTCI, MUHENDIS, ADMIN |
+| POST | `/api/rehberler` | MUHENDIS |
+| PUT | `/api/rehberler/{rehber_id}` | MUHENDIS |
+| DELETE | `/api/rehberler/{rehber_id}` | MUHENDIS |
+| PATCH | `/api/rehberler/{rehber_id}/onaya-gonder` | MUHENDIS |
+| PATCH | `/api/rehberler/{rehber_id}/onayla` | ADMIN |
+| PATCH | `/api/rehberler/{rehber_id}/reddet` | ADMIN |
 
-## Beklenen Çıktılar
+Liste için kapsam, durum, arama kullan. Durumlar taslak, bekliyor, onaylandi, reddedildi. Rette red_nedeni kaydet. Kapsam dışı sonuçları istemciye gönderme.
 
-- Backend repository sınıfı
-- Backend servis sınıfı
-- Flask API endpointleri
-- Flutter veri modelleri
-- Flutter API servisi
-- Çiftçi, mühendis ve admin ekranları
-- Navigasyon entegrasyonu
-- Backend ve Flutter testleri
+**Örnek kullanım.** {"mahsul_id":1,"baslik":"Deneme rehberi","ekim_bilgisi":"Ekim","hasat_bilgisi":"Hasat","sulama_bilgisi":"Sulama","toprak_gereksinimi":"Toprak","kaynaklar":"Test kaynağı"}
 
-## Kabul Kriterleri
+## P-06.3 • Mobil davranış
 
-- Yetkisiz işlemler engellenmelidir.
-- Mühendis başka bir mühendisin rehberini değiştirememelidir.
-- Onaylanmamış rehberler çiftçilere gösterilmemelidir.
-- Onay ve ret bilgileri veritabanına kaydedilmelidir.
-- Tüm yeni testler ve mevcut regresyon testleri geçmelidir.
+Listeyi arama ve durum filtreleriyle aç. Detayda mahsul fotoğrafı, başlık, ekim, hasat, sulama, toprak ve kaynaklar yer alsın. Mühendis düzenleme ve onaya gönderme, admin onay ve ret butonlarını görsün. Ret gerekçesini içerik sahibine göster.
+
+## P-06.4 • Kabul ve teslim
+
+**AC-06.Ü** — Çiftçi taslağı göremez. Onay sonrası görür. Bekleyen kaydı mühendis değiştiremez. Onaylı içerik değiştiğinde tekrar onay beklenir.
+
+Şu hedefleri oluştur veya güncelle. `lib/screens/rehber` · `backend/routes/rehber_routes.py`
+
+`backend/tests/test_rehber_api.py` içinde `test_ciftci_rehber_olusturamaz` senaryosunu kapsa. Kabul ölçütündeki diğer durumlar için ayrıca test yaz. İlgili Flutter akışında bir başarılı ve bir başarısız senaryo çalıştır. Gerçek çıktı, değiştirdiğin dosyalar ve doğrulanamayan maddeleri bildir.
+
+[Modül ve ek kabul ölçütleri](../moduller/06-mahsul-rehberi.md) · [Üretim sırası](README.md)

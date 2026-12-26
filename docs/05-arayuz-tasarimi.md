@@ -179,3 +179,58 @@ Veri kullanan ekranlarda aşağıdaki durumlar yönetilmelidir.
 - Yeni ekranlar mevcut tasarım diliyle uyumlu olmalıdır.
 - Yeniden üretilen ekranlar referans ekranlarla
   karşılaştırılarak değerlendirilmelidir.
+
+## 12. Navigasyon ve mobil kabul
+
+| Rol | İlk görünüm | Ana rota | Sonuç |
+|---|---|---|---|
+| Çiftçi | Kullanıcı adı, hava ve araçlar | Tarla → Analiz → Sonuç → Geçmiş | Kayıt açılır ve danışmanlıkta seçilir |
+| Mühendis | İş kartları | Gelen talep → Kabul → Analiz → Tavsiye | Tamamlananlarda görünür |
+| Admin | Yönetim paneli | Başvuru → Karar → İstatistikler | Sayaçlar güncellenir |
+
+360 ve 800 mantıksal pikselde, büyütülmüş metinle ve klavye açıkken formu sınayın. Mahsul kodunun yardım satırı açıklama etiketine taşmamalıdır. Onay öncesi iptal durumunda alanlar korunmalıdır. Başarısız yüklemede önceki fotoğraf silinmemelidir.
+
+## Ekran ve form eşleştirmesi
+
+Yollar lib/screens altındadır. Ortak form ve ekran sarmalayıcıları bağımsız işlev olarak saymayın.
+
+| Bileşen | Dosya | İstem |
+|---|---|---|
+| AdminAnaEkrani | `admin/admin_ana_ekrani.dart` | P-16 |
+| BolgeUyariEkrani | `admin/bolge_uyari_ekrani.dart` | P-15 |
+| KatalogEkrani | `admin/katalog_ekrani.dart` | P-14 |
+| KullaniciYonetimiEkrani | `admin/kullanici_yonetimi_ekrani.dart` | P-13 |
+| MuhendisBasvurulariEkrani | `admin/muhendis_basvurulari_ekrani.dart` | P-13 |
+| SistemIstatistikleriEkrani | `admin/sistem_istatistikleri_ekrani.dart` | P-17 |
+| AnaEkran | `ana_ekran.dart` | P-16 |
+| AnaSayfa | `ana_sayfa.dart` | P-16 |
+| AnalizDetayEkrani | `analiz/analiz_detay_ekrani.dart` | P-05 |
+| AnalizFormu | `analiz/analiz_formu.dart` | P-05 |
+| AnalizGecmisiEkrani | `analiz/analiz_gecmisi_ekrani.dart` | P-05 |
+| BesinEkrani | `besin/besin_ekrani.dart` | P-11 |
+| BildirimlerEkrani | `bildirimler_ekrani.dart` | P-18 |
+| DanismanlikEkrani | `danismanlik/danismanlik_ekrani.dart` | P-12 |
+| GelirGiderEkrani | `gelir_gider/gelir_gider_ekrani.dart` | P-09 |
+| HavaDurumuEkrani | `hava_durumu/hava_durumu_ekrani.dart` | P-07 |
+| BaslangicEkrani | `kimlik/baslangic_ekrani.dart` | P-02 |
+| GirisEkrani | `kimlik/giris_ekrani.dart` | P-02 |
+| KayitEkrani | `kimlik/kayit_ekrani.dart` | P-02 |
+| MahsulKontrolEkrani | `mahsul_kontrolu/mahsul_kontrol_ekrani.dart` | P-05 |
+| MahsulKontrolSonucEkrani | `mahsul_kontrolu/mahsul_kontrol_sonuc_ekrani.dart` | P-05 |
+| MuhendisAnaEkrani | `muhendis/muhendis_ana_ekrani.dart` | P-16 |
+| BildirimAyarlariEkrani | `profil/bildirim_ayarlari_ekrani.dart` | P-18 |
+| ProfilDuzenlemeEkrani | `profil/profil_duzenleme_ekrani.dart` | P-03 |
+| ProfilEkrani | `profil/profil_ekrani.dart` | P-03 |
+| SifreDegistirmeEkrani | `profil/sifre_degistirme_ekrani.dart` | P-03 |
+| RehberDetayEkrani | `rehber/rehber_detay_ekrani.dart` | P-06 |
+| RehberFormEkrani | `rehber/rehber_form_ekrani.dart` | P-06 |
+| RehberListeEkrani | `rehber/rehber_liste_ekrani.dart` | P-06 |
+| SulamaEkrani | `sulama/sulama_ekrani.dart` | P-10 |
+| TakvimEkrani | `takvim/takvim_ekrani.dart` | P-08 |
+| TarlaDetayEkrani | `tarla/tarla_detay_ekrani.dart` | P-04 |
+| TarlaFormEkrani | `tarla/tarla_form_ekrani.dart` | P-04 |
+| TarlalarimEkrani | `tarla/tarlalarim_ekrani.dart` | P-04 |
+| ToprakAnaliziEkrani | `toprak_analizi/toprak_analizi_ekrani.dart` | P-05 |
+| ToprakAnaliziSonucEkrani | `toprak_analizi/toprak_analizi_sonuc_ekrani.dart` | P-05 |
+| YardimEkrani | `uygulama_bilgileri.dart` | P-16 |
+| HakkindaEkrani | `uygulama_bilgileri.dart` | P-16 |

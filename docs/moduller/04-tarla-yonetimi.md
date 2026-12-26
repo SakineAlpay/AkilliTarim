@@ -87,3 +87,13 @@ Mevcut veritabanı şeması korunacaktır.
 - Başka kullanıcının tarlasına erişimin engellenmesi
 - Yetkisiz rollerin erişiminin engellenmesi
 - Tokensız erişimin engellenmesi
+
+## Üretim bağlantısı
+
+FG-010 · [P-04](../prompts/04-tarla-yonetimi.md) · [test_tarla_api.py](../../backend/tests/test_tarla_api.py)
+
+### AC-04.Ü • Yeniden üretim deneyi
+
+Sıfır alan reddedilir. İkinci çiftçi ilk kaydı göremez veya değiştiremez. Mahsulsüz tarla için sulama başlatılmaz.
+
+**Girdi veya işlem.** {"tarla_adi":"Bahçe","il":"Malatya","ilce":"Darende","alan_dekar":4.5,"mahsul_id":null}

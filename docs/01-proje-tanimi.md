@@ -30,23 +30,58 @@ mobil uygulama geliştirmektir.
 
 ## 5. Projenin Kapsamı
 
-- Kullanıcı kayıt, giriş ve çıkış işlemleri
+### 5.1. Ortak Özellikler
+
+- Kullanıcı girişi ve güvenli çıkış
 - Rol bazlı erişim ve yetkilendirme
-- Toprak analizi
-- Makine öğrenmesi ile mahsul önerisi
+- Profil görüntüleme ve düzenleme
+- Şifre değiştirme
+- Oturum yönetimi
+
+### 5.2. Çiftçi Özellikleri
+
+- Çiftçi kaydı oluşturma
+- Toprak analizi gerçekleştirme
+- Makine öğrenmesi ile mahsul önerisi alma
 - Mahsul uygunluk değerlendirmesi
 - Tarla yönetimi
-- Analiz geçmişi
-- Mahsul rehberi
+- Analiz geçmişini görüntüleme
+- Mahsul rehberini inceleme
 - Hava durumu takibi
-- Tarımsal risk uyarıları
-- Tarım takvimi
+- Tarımsal risk uyarılarını görüntüleme
+- Tarım takvimi yönetimi
 - Gelir ve gider yönetimi
 - Akıllı sulama planlaması
 - Toprak besin değerlendirmesi
-- Ziraat mühendisi danışmanlığı
-- Bildirim yönetimi
-- Kullanıcı ve sistem yönetimi
+- Ziraat mühendisinden danışmanlık talep etme
+- Toprak analizini mühendisle paylaşma
+- Bildirimleri ve bildirim tercihlerini yönetme
+
+### 5.3. Ziraat Mühendisi Özellikleri
+
+- Ziraat mühendisi kayıt başvurusu oluşturma
+- Danışmanlık taleplerini görüntüleme
+- Talepleri kabul veya reddetme
+- Paylaşılan toprak analizlerini inceleme
+- Tarımsal tavsiye oluşturma
+- Tamamlanan danışmanlıkları görüntüleme
+- Mahsul rehberi oluşturma ve düzenleme
+- Rehber içeriklerini yönetici onayına sunma
+- Bildirimleri ve bildirim tercihlerini yönetme
+
+### 5.4. Sistem Yöneticisi (Admin) Özellikleri
+
+- Kullanıcıları listeleme, arama ve filtreleme
+- Kullanıcı hesaplarını aktifleştirme ve pasifleştirme
+- Mühendis başvurularını inceleme
+- Başvuruları onaylama veya reddetme
+- Mahsul ekleme ve düzenleme
+- Mahsul fotoğraflarını yönetme
+- Mahsullerin yapay zekâ modeli desteğini görüntüleme
+- Mahsul rehberlerini onaylama veya reddetme
+- Bölgesel tarımsal uyarı oluşturma, düzenleme ve silme
+- Sistem istatistiklerini görüntüleme
+
 
 ## 6. Kullanılacak Teknolojiler
 
@@ -90,12 +125,12 @@ test senaryoları tanımlanacaktır.
 Hazırlanan prompt dokümanları doğrultusunda kod
 üretilecek, incelenecek ve test edilecektir.
 
-## 9. Mevcut Projenin Durumu
+## 9. Mevcut sürüm ve yeniden üretim
 
-PDD gereksinimleri açıklanmadan önce projenin mobil
-arayüzü, makine öğrenmesi modelleri, Flask API
-altyapısı ve PostgreSQL bağlantısı üzerinde
-geliştirmeler yapılmıştır.
+Proje kapsamında uygulama öncesinde ve geliştirme sırasında kaydedilen belgeler ile sonradan hazırlanan üretim istemleri birlikte yönetilir. Bu sürümdeki istemler mevcut davranışı yeniden kurmaya yönelik düzenlenmiş şartnamelerdir. Git geçmişindeki özgün geliştirme kayıtlarını ayrı değerlendirin.
 
-Mevcut çalışmalar korunacak ve dokümante edilecektir.
-Yeni modüller PDD yaklaşımına uygun geliştirilecektir.
+- [Başlangıç ve sıralama](prompts/README.md)
+- [Tek dosyada üretim metni](YENIDEN-URETIM.md)
+- [Ölçüm formu](ekler/02-yeniden-uretim-kontrolu.md)
+
+Çiftçi, mühendis ve admin iş akışları kapsam içindedir. Eğitim modeli 22 sınıflıdır. Kataloğa ürün eklemek modeli eğitmez. Uzak HTTPS kurulumu, rol geçişleri ve farklı cihazlardaki davranış ayrıca kanıtlanmalıdır. Model karar açıklaması bu sürümün teslim koşulu değildir.

@@ -149,7 +149,7 @@ Admin bilgileri kaynak kodda saklanmamalıdır.
 ## 8. JWT ve Oturum Yönetimi
 
 - JWT_SECRET_KEY ortam değişkeninden alınmalıdır.
-- Erişim tokenının geçerlilik süresi 60 dakikadır.
+- Erişim tokenının varsayılan geçerlilik süresi 60 dakikadır.
 - Token kimliği kullanici_id değerini temsil etmelidir.
 - Token içinde şifre veya kişisel bilgiler bulunmamalıdır.
 - Token flutter_secure_storage ile saklanmalıdır.
@@ -181,7 +181,8 @@ Oturum süresi dolduğunda yeniden giriş istenmelidir.
 | Toprak analizi | Evet | Hayır | Hayır |
 | Mahsul kontrolü | Evet | Hayır | Hayır |
 | Tarla yönetimi | Evet | Hayır | Hayır |
-| Analiz geçmişi | Kendi | Paylaşılan | Hayır |
+| Analiz geçmişi | Kendi | Geçmişe erişemez | Hayır |
+| Talepte paylaşılan analiz | Kendi | Atanmış, kabul edilmiş veya tamamlanmış talepte | Hayır |
 | Hava durumu | Evet | Hayır | Hayır |
 | Tarımsal uyarılar | Evet | Hayır | Hayır |
 | Tarım takvimi | Evet | Hayır | Hayır |
@@ -198,7 +199,8 @@ Oturum süresi dolduğunda yeniden giriş istenmelidir.
 | Kullanıcı yönetimi | Hayır | Hayır | Evet |
 | Mühendis onaylama | Hayır | Hayır | Evet |
 | Sistem istatistikleri | Hayır | Hayır | Evet |
-| Kendi bildirimlerini görme | Evet | Evet | Evet |
+| Danışmanlık bildirimi okuma | Kendi | Kendi | Hayır |
+| Bölgesel uyarı | Uygun olanı okur | Hayır | Yayımlar ve yönetir |
 
 ## 10. Veri Sahipliği
 
@@ -225,20 +227,84 @@ izni bulunan danışmanlık verilerini görebilmelidir.
 Admin rolü bütün kişisel tarım verilerine otomatik
 olarak erişim hakkı vermemelidir.
 
-## 11. API Endpointleri
+## 11. API yolları ve roller
 
-| Metot | Endpoint | Erişim |
+Açık kullanıcı oturumu gerektirmeyen çağrıyı, Oturum doğrulanmış her rolü ifade eder. Açık tahmin kişisel geçmişe erişim sağlamaz. Rol izni yalnız ilk denetimdir. Tarla, analiz, talep ve bildirimlerde kayıt sahibini de doğrulayın.
+
+| Yöntem | Yol | Erişim |
 |---|---|---|
-| POST | /api/kimlik/kayit | Herkes |
-| POST | /api/kimlik/giris | Herkes |
-| POST | /api/kimlik/cikis | Oturum sahibi |
-| GET | /api/kimlik/oturum | Oturum sahibi |
-| GET | /api/profil | Oturum sahibi |
-| PATCH | /api/profil | Oturum sahibi |
-| PATCH | /api/profil/sifre | Oturum sahibi |
-
-İstek ve yanıt JSON modelleri kimlik doğrulama
-modül dokümanında ayrıntılı tanımlanacaktır.
+| GET | `/api/admin/muhendis-basvurulari` | ADMIN |
+| PATCH | `/api/admin/muhendis-basvurulari/{muhendis_id}/onayla` | ADMIN |
+| PATCH | `/api/admin/muhendis-basvurulari/{muhendis_id}/reddet` | ADMIN |
+| GET | `/api/admin/kullanicilar` | ADMIN |
+| PATCH | `/api/admin/kullanicilar/{kullanici_id}/durum` | ADMIN |
+| GET | `/api/admin/istatistikler` | ADMIN |
+| POST | `/api/analizler/toprak` | CIFTCI |
+| POST | `/api/analizler/mahsul-kontrolu` | CIFTCI |
+| GET | `/api/analizler` | CIFTCI |
+| GET | `/api/analizler/{analiz_id}` | CIFTCI |
+| GET | `/api/saglik` | Açık |
+| POST | `/api/besin` | CIFTCI |
+| GET | `/api/besin` | CIFTCI |
+| GET | `/api/besin/{no}` | CIFTCI |
+| GET | `/api/bolge-uyarilari` | ADMIN, CIFTCI |
+| POST | `/api/bolge-uyarilari` | ADMIN |
+| PUT | `/api/bolge-uyarilari/{no}` | ADMIN |
+| DELETE | `/api/bolge-uyarilari/{no}/{surum}` | ADMIN |
+| PATCH | `/api/bolge-uyarilari/{no}/{surum}/oku` | CIFTCI |
+| GET | `/api/danismanlik/muhendisler` | CIFTCI |
+| POST | `/api/danismanlik` | CIFTCI |
+| GET | `/api/danismanlik` | CIFTCI, MUHENDIS |
+| GET | `/api/danismanlik/{no}` | CIFTCI, MUHENDIS |
+| GET | `/api/danismanlik/{no}/analiz` | MUHENDIS |
+| PATCH | `/api/danismanlik/{no}/karar` | MUHENDIS |
+| PATCH | `/api/danismanlik/{no}/iptal` | CIFTCI |
+| POST | `/api/danismanlik/{no}/tavsiye` | MUHENDIS |
+| GET | `/api/danismanlik/bildirimler` | CIFTCI, MUHENDIS |
+| PATCH | `/api/danismanlik/bildirimler/{no}/oku` | CIFTCI, MUHENDIS |
+| GET | `/api/gelir-gider` | CIFTCI |
+| POST | `/api/gelir-gider` | CIFTCI |
+| GET | `/api/gelir-gider/{kayit_id}` | CIFTCI |
+| PATCH | `/api/gelir-gider/{kayit_id}` | CIFTCI |
+| DELETE | `/api/gelir-gider/{kayit_id}` | CIFTCI |
+| GET | `/api/hava-durumu` | CIFTCI |
+| GET | `/api/hava-durumu/tarla/{tarla_id}` | CIFTCI |
+| GET | `/api/admin/mahsuller` | ADMIN |
+| POST | `/api/admin/mahsuller` | ADMIN |
+| PUT | `/api/admin/mahsuller/{kimlik}` | ADMIN |
+| POST | `/api/kimlik/kayit` | Açık |
+| POST | `/api/kimlik/giris` | Açık |
+| GET | `/api/kimlik/oturum` | Oturum |
+| POST | `/api/kimlik/cikis` | Oturum |
+| POST | `/api/mahsul/tahmin` | Açık |
+| POST | `/api/mahsul/degerlendir` | Açık |
+| GET | `/api/profil` | Oturum |
+| PATCH | `/api/profil` | Oturum |
+| PATCH | `/api/profil/sifre` | Oturum |
+| GET | `/api/rehberler/mahsuller` | CIFTCI, MUHENDIS, ADMIN |
+| GET | `/api/rehberler` | CIFTCI, MUHENDIS, ADMIN |
+| GET | `/api/rehberler/{rehber_id}` | CIFTCI, MUHENDIS, ADMIN |
+| POST | `/api/rehberler` | MUHENDIS |
+| PUT | `/api/rehberler/{rehber_id}` | MUHENDIS |
+| DELETE | `/api/rehberler/{rehber_id}` | MUHENDIS |
+| PATCH | `/api/rehberler/{rehber_id}/onaya-gonder` | MUHENDIS |
+| PATCH | `/api/rehberler/{rehber_id}/onayla` | ADMIN |
+| PATCH | `/api/rehberler/{rehber_id}/reddet` | ADMIN |
+| GET | `/api/sulama` | CIFTCI |
+| POST | `/api/sulama` | CIFTCI |
+| PATCH | `/api/sulama/{plan_id}/durum` | CIFTCI |
+| GET | `/api/takvim` | CIFTCI |
+| POST | `/api/takvim` | CIFTCI |
+| GET | `/api/takvim/{etkinlik_id}` | CIFTCI |
+| PATCH | `/api/takvim/{etkinlik_id}` | CIFTCI |
+| PATCH | `/api/takvim/{etkinlik_id}/durum` | CIFTCI |
+| DELETE | `/api/takvim/{etkinlik_id}` | CIFTCI |
+| GET | `/api/tarlalar` | CIFTCI |
+| GET | `/api/tarlalar/{tarla_id}` | CIFTCI |
+| POST | `/api/tarlalar` | CIFTCI |
+| PUT | `/api/tarlalar/{tarla_id}` | CIFTCI |
+| DELETE | `/api/tarlalar/{tarla_id}` | CIFTCI |
+| GET | `/api/tarlalar/mahsuller` | CIFTCI |
 
 ## 12. Oturum Kapatma
 

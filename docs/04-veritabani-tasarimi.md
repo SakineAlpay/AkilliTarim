@@ -6,12 +6,12 @@
 - Veritabanı adı: akilli_tarim
 - Veritabanı türü: İlişkisel
 - Karakter kodlaması: UTF-8
-- Toplam hedef tablo sayısı: 19
+- Toplam hedef tablo sayısı: 21
 
 ## 2. Veritabanı Tasarım Kuralları
 
-- Mevcut 6 tablo korunacaktır.
-- Sisteme 13 yeni tablo eklenecektir.
+- Önceki sürümden taşınan kayıtlar korunacaktır.
+- 19 temel tabloya 003 güncellemesiyle iki bölge tablosu eklenir.
 - Tablo ve sütun isimlerinde snake_case kullanılacaktır.
 - İsimlendirmeler Türkçe olacaktır.
 - Türkçe özel karakter kullanılmayacaktır.
@@ -64,7 +64,9 @@ role özel bilgiler ilgili profil tablolarında tutulacaktır.
 Admin için ayrı profil tablosu oluşturulmayacaktır.
 Admin, kullanicilar tablosunda ADMIN rolüyle saklanacaktır.
 
-## 5. Tablo Alanları ve Kısıtlamaları
+## 5. Tablo Alanları ve Kısıtlamalar
+
+[Kurulum eki](ekler/01-sema-ve-baslangic.md) uygulamadaki SQL tiplerini, indeksleri ve kontrolleri içerir. Örnek sayısal kimlikler sabit değildir. Rol ve mahsul seçiminde kodları kullanın.ı
 
 ### 5.1. roller
 
@@ -902,35 +904,13 @@ Mevcut altı tabloluk veritabanını yeni şemaya yükseltir.
 Yetkili sistem operatörünün güvenli admin hesabı
 oluşturmasını sağlar.
 
-## 9. Veritabanı Güncelleme Stratejisi
+## 9. Kurulum ve yükseltme
 
-Mevcut veritabanı silinmeyecek veya sıfırlanmayacaktır.
+1. Boş PostgreSQL veritabanında [şema ekini](ekler/01-sema-ve-baslangic.md) kullanın. Alternatif olarak temel tabloları, başlangıç kayıtlarını ve 003 bölge migrasyonunu sırayla uygulayın. İki yöntemi birlikte çalıştırmayın.
+2. Var olan uygulamada önce yedek alın. Altı tablodan geçiş için 001, token sürümü eksikse 002, bölge tabloları yoksa 003 geçmişini inceleyin. Her betiği yalnız gerekli sürümde çalıştırın. 003 tekrar çalıştırmaya uygun değildir.
+3. Uygulama ve test şemalarında 21 tabloyu ve temel mahsul kodlarını ayrı doğrulayın. Kullanıcı kimliklerini, analiz bağlantılarını ve görsel yollarını koruyun. Hata halinde başarısız değişikliği geri alın.
 
-Güncelleme sırası:
-
-1. Mevcut veritabanının yedeğini al.
-2. Mevcut kayıtları ve şemayı kontrol et.
-3. roller tablosunu oluştur.
-4. Başlangıç rollerini ekle.
-5. kullanicilar tablosuna yeni alanları ekle.
-6. Mevcut kullanıcıların rollerini doğrula.
-7. Eksik zorunlu profil bilgilerini tamamla.
-8. ciftciler ve ziraat_muhendisleri tablolarını oluştur.
-9. mahsuller tablosuna aktif alanını ekle.
-10. Diğer yeni tabloları bağımlılık sırasına göre oluştur.
-11. Foreign Key, CHECK ve UNIQUE kısıtlamalarını ekle.
-12. Gerekli indeksleri oluştur.
-13. Veri bütünlüğünü kontrol et.
-14. Veritabanı bağlantı testini gerçekleştir.
-
-Kurallar:
-- Mevcut kullanıcı ve mahsul kimlikleri korunmalıdır.
-- Mevcut analiz kayıtları korunmalıdır.
-- Eksik kişisel bilgiler için sahte veri üretilmemelidir.
-- DROP TABLE ve TRUNCATE kullanılmamalıdır.
-- Şema güncellemeleri transaction içinde uygulanmalıdır.
-- Başarısız güncellemelerde ROLLBACK yapılmalıdır.
-- Migrasyon tekrar çalıştırıldığında mükerrer kayıt oluşmamalıdır.
+tarimsal_uyarilar eski şemada vardır. Güncel hava riski servis içinde hesaplanır. Admin duyuruları bolge_uyarilari tablosuna, okuma bilgileri bolge_okumalari tablosuna gider. Şemada tablo bulunması o tablonun her akışta kullanıldığı anlamına gelmez.
 
 ## 10. Veritabanı Kabul Kriterleri
 

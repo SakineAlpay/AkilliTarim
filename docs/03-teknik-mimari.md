@@ -125,7 +125,7 @@ modül dokümanlarında ayrıntılı tanımlanmalıdır.
 - Şifreler güvenli hash algoritmasıyla saklanacaktır.
 - Token bilgileri flutter_secure_storage ile saklanacaktır.
 - Backend tarafında rol ve veri sahipliği kontrol edilecektir.
-- JWT erişim tokenının geçerlilik süresi 60 dakikadır.
+- JWT erişim tokenının varsayılan geçerlilik süresi 60 dakikadır.
 - İlk sürümde refresh token kullanılmayacaktır.
 - Token sürümü kontrolü uygulanacaktır.
 - Flask-Limiter ile istekler sınırlandırılacaktır.
@@ -215,3 +215,13 @@ ele alınmalıdır:
   üretmeye uygun hazırlanmalıdır.
 - Uygulamanın yeniden üretiminde %80-90 benzerlik
   hedeflenmeli ve test edilmelidir.
+
+## 14. Gerçek API yüzeyi ve kurulum
+
+[Başlangıç istemi](prompts/00-baslangic.md) bağımlılıkları ve ortam değişkenlerini içerir. [Yol ve yetki listesi](06-kimlik-dogrulama-yetkilendirme.md) servislere giriş koşulunu gösterir. Flask rol kontrolü sonrasında kaynak sahipliğini de doğrula.
+
+- Oturumlu kayıtlı analiz yolu /api/analizler altındadır. /api/mahsul yolları kişisel geçmiş tutmayan ayrı hesaplardır.
+- Genel yanıt biçimi basarili, mesaj ve veri alanlarıdır. Tahmin ve katalog sonuçlarının kök alanlarını P-05 ve P-14 belirler.
+- Kamera ve galeri için image_picker, ağ için http, token için flutter_secure_storage, sunucu görselleri için Pillow kullanılır. Yüklenen fotoğraflar backend/static/mahsuller içinde tutulur ve Git'e girmez. Uzak ortamda bu klasörün kalıcı depolama karşılığı olmalıdır.
+- Yerel geliştirme adresine ulaşılması internet üzerinden merkezi erişim kanıtı değildir. Üretim testi için HTTPS adresi ve test veritabanı ayırın.
+- [Tekrar üretim kontrolü](ekler/02-yeniden-uretim-kontrolu.md) ölçüm tasarımıdır. Henüz bağımsız üretim başarısı kaydedilmedi.
