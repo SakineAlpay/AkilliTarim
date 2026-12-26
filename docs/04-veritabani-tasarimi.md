@@ -45,6 +45,8 @@
 | 17 | tarimsal_uyarilar | Yeni |
 | 18 | mahsul_rehberleri | Yeni |
 | 19 | iptal_edilen_tokenlar | Yeni |
+| 20 | bolge_uyarilari | 003 |
+| 21 | bolge_okumalari | 003 |
 
 ## 4. Kullanıcı Rolleri
 
@@ -803,6 +805,14 @@ Kurallar:
 - İptal kayıtları sunucu yeniden başlatıldığında korunmalıdır.
 - Bu tabloya mobil uygulama doğrudan erişememelidir.
 
+### 5.20. bolge_uyarilari
+
+id birincil anahtardır. admin_id kullanicilar tablosuna bağlanır. Yönetici silinirse alan boş kalır. il, isteğe bağlı ilce, seviye, baslik, mesaj, bitis, surum ve guncelleme alanları duyurunun kapsamını belirler.
+
+### 5.21. bolge_okumalari
+
+uyari_id ve kullanici_id birlikte birincil anahtardır. surum okunan sürümü belirtir. İlgili uyarı veya kullanıcı silinince okuma kaydı da silinir. [SQL](../backend/database/migrasyonlar/003_bolge_uyarilari.sql)
+
 ## 6. Veritabanı İlişkileri
 
 | Ana tablo | İlişkili tablo | İlişki |
@@ -880,7 +890,7 @@ backend/
 PostgreSQL bağlantısını yönetir.
 
 ### tablolar.sql
-Yeni kurulumlarda 19 tablonun tamamını oluşturur.
+Temel 19 tabloyu oluşturur. Temiz kurulumda 003_bolge_uyarilari.sql ayrıca uygulanır.
 
 ### baslangic_verileri.sql
 Üç kullanıcı rolünü ve mevcut 22 mahsul kaydını oluşturur.
@@ -924,7 +934,7 @@ Kurallar:
 
 ## 10. Veritabanı Kabul Kriterleri
 
-- Toplam 19 uygulama tablosu bulunmalıdır.
+- Toplam 21 uygulama tablosu bulunmalıdır.
 - Mevcut 22 mahsul kaydı korunmalıdır.
 - CIFTCI, MUHENDIS ve ADMIN rolleri bulunmalıdır.
 - Aynı e-posta ile ikinci hesap oluşturulamamalıdır.
