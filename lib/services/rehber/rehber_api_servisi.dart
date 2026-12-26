@@ -18,10 +18,9 @@ class RehberApiServisi {
 
   RehberApiServisi({
     String? baseUrl,
-    http.Client? httpClient,
+    this._httpClient,
     Future<String?> Function()? tokenGetir,
   }) : baseUrl = baseUrl ?? ApiConfig.temelAdres,
-       _httpClient = httpClient,
        _tokenGetir = tokenGetir ?? OturumServisi().tokenGetir;
 
   // ============================================
@@ -144,8 +143,8 @@ class RehberApiServisi {
       'GET',
       '',
       sorgu: {
-        if (kapsam != null) 'kapsam': kapsam,
-        if (durum != null) 'durum': durum,
+        'kapsam': ?kapsam,
+        'durum': ?durum,
         if (arama != null && arama.trim().isNotEmpty) 'arama': arama.trim(),
       },
     );

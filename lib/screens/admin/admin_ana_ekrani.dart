@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'bolge_uyari_ekrani.dart';
 import '../profil/profil_navigasyonu.dart';

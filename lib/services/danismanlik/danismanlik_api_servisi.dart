@@ -23,8 +23,9 @@ class DanismanlikApiServisi {
     Map<String, dynamic>? veri,
   }) async {
     final token = await oturum.tokenGetir();
-    if (token == null || token.isEmpty)
+    if (token == null || token.isEmpty) {
       throw const KimlikApiHatasi('Tekrar giriş yapın.');
+    }
     final istek = http.Request(
       metot,
       Uri.parse('${ApiConfig.temelAdres}/api/danismanlik$yol'),
@@ -41,11 +42,12 @@ class DanismanlikApiServisi {
           .timeout(const Duration(seconds: 30));
       final j =
           jsonDecode(utf8.decode(yanit.bodyBytes)) as Map<String, dynamic>;
-      if (j['basarili'] != true)
+      if (j['basarili'] != true) {
         throw KimlikApiHatasi(
           j['mesaj'] ?? 'İşlem başarısız.',
           durumKodu: yanit.statusCode,
         );
+      }
       return j['veri'];
     } on TimeoutException {
       throw const KimlikApiHatasi(

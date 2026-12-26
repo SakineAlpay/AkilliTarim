@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../models/tarla/tarla.dart';
 import '../../services/tarla/tarla_api_servisi.dart';

@@ -1,6 +1,6 @@
 import 'uygulama_bilgileri.dart';
 import 'takvim/takvim_ekrani.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'profil/profil_navigasyonu.dart';
 

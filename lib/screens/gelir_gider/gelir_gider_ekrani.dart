@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../models/gelir_gider/kayit.dart';
 import '../../models/tarla/tarla.dart';
@@ -87,9 +87,10 @@ class _Ekran extends State<GelirGiderEkrani> {
     try {
       await api.sil(k.id);
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(e.toString())));
+      }
     }
     if (!mounted) return;
     bekle = false;

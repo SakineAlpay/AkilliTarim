@@ -1,6 +1,6 @@
 import '../screens/toprak_analizi/toprak_analizi_ekrani.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../utils/renkler.dart';
 
 class KarsilamaKarti extends StatelessWidget {

@@ -25,8 +25,9 @@ double? oku(String s) => double.tryParse(s.trim().replaceAll(',', '.'));
 String? kontrol(int i, String s) {
   final x = oku(s);
   if (x == null || !x.isFinite) return 'Sayısal değer girin.';
-  if (i == 3)
+  if (i == 3) {
     return x > 0 && x <= 10000 ? null : 'Geçerli bir kök derinliği girin.';
+  }
   if (i == 4) return x > 0 && x <= 1 ? null : '0’dan büyük, en fazla 1 olmalı.';
   return x >= 0 && x <= 100 ? null : '0 ile 100 arasında olmalı.';
 }

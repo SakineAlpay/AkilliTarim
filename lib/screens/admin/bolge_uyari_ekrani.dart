@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../services/bolge_api.dart';
 import '../../utils/renkler.dart';
@@ -59,14 +59,16 @@ class _Liste extends State<BolgeUyariEkrani> {
       await api.sil(u);
       if (mounted) yenile();
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(e.toString())));
+      }
     } finally {
-      if (mounted)
+      if (mounted) {
         setState(() {
           siliniyor = false;
         });
+      }
     }
   }
 
@@ -94,15 +96,17 @@ class _Liste extends State<BolgeUyariEkrani> {
       child: FutureBuilder<List<Uyari>>(
         future: veri,
         builder: (c, s) {
-          if (s.connectionState != ConnectionState.done)
+          if (s.connectionState != ConnectionState.done) {
             return const Center(child: CircularProgressIndicator());
-          if (s.hasError)
+          }
+          if (s.hasError) {
             return Center(
               child: TextButton(
                 onPressed: yenile,
                 child: Text('${s.error}\nTekrar dene'),
               ),
             );
+          }
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 110),
             children: [
@@ -233,14 +237,16 @@ class _FormState extends State<_Form> {
       }, widget.eski);
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(e.toString())));
+      }
     } finally {
-      if (mounted)
+      if (mounted) {
         setState(() {
           bekle = false;
         });
+      }
     }
   }
 
@@ -334,10 +340,11 @@ class _FormState extends State<_Form> {
                     cancelText: 'Vazgeç',
                     confirmText: 'Seç',
                   );
-                  if (mounted && d != null)
+                  if (mounted && d != null) {
                     setState(() {
                       bitis = d;
                     });
+                  }
                 },
               ),
               TextFormField(

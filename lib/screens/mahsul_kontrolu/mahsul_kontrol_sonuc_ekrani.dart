@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../models/toprak_analizi/mahsul_degerlendirme_sonucu.dart';
 import '../../models/toprak_analizi/mahsul_onerisi.dart';

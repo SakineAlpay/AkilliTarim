@@ -2,7 +2,7 @@ import '../screens/danismanlik/danismanlik_ekrani.dart';
 import '../screens/besin/besin_ekrani.dart';
 import '../screens/sulama/sulama_ekrani.dart';
 import '../screens/gelir_gider/gelir_gider_ekrani.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../utils/renkler.dart';
 import '../screens/toprak_analizi/toprak_analizi_ekrani.dart';

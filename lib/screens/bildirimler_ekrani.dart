@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../config/api_config.dart';
 import '../services/bolge_api.dart';
@@ -45,9 +45,10 @@ class _BildirimlerState extends State<BildirimlerEkrani> {
         ),
       );
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(e.toString())));
+      }
     } finally {
       aciliyor = false;
       if (mounted) await yukle();
@@ -64,12 +65,13 @@ class _BildirimlerState extends State<BildirimlerEkrani> {
       if (h['okundu'] != true) await api.oku(h['bildirim_id']);
       if (mounted) await ac(DanismanlikEkrani(muhendis: widget.muhendis));
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Bildirim açılamadı. Listeyi yenileyin.'),
           ),
         );
+      }
     } finally {
       aciliyor = false;
     }

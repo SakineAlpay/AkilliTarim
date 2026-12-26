@@ -1,6 +1,6 @@
 import 'il_ilce.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../config/api_config.dart';
 import '../../models/hava_durumu/hava_durumu.dart';
@@ -88,8 +88,9 @@ class _HavaDurumuEkraniState extends State<HavaDurumuEkrani> {
           if (eslesen != null) _havaDurumu = ilk;
         }
       });
-      if (_secilenTarla != null && _havaDurumu == null)
+      if (_secilenTarla != null && _havaDurumu == null) {
         await _havaDurumuGetir();
+      }
     } catch (e) {
       if (!mounted) return;
 

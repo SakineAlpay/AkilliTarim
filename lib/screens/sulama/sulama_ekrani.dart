@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../models/sulama/plan.dart';
 import '../../models/tarla/tarla.dart';
@@ -169,8 +169,9 @@ class _SulamaState extends State<SulamaEkrani> {
         if (hata != null) return hata;
         if (i == 2 &&
             oku(kutular[1].text) != null &&
-            oku(s!)! >= oku(kutular[1].text)!)
+            oku(s!)! >= oku(kutular[1].text)!) {
           return 'Tarla kapasitesinden küçük olmalı.';
+        }
         return null;
       },
     ),

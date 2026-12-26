@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../config/api_config.dart';
 import '../../models/analiz/analiz.dart';
@@ -125,13 +125,15 @@ class _Liste extends State<DanismanlikEkrani> {
         child: FutureBuilder<List<Talep>>(
           future: liste,
           builder: (ctx, s) {
-            if (s.connectionState != ConnectionState.done)
+            if (s.connectionState != ConnectionState.done) {
               return const Center(child: CircularProgressIndicator());
-            if (s.hasError)
+            }
+            if (s.hasError) {
               return ListView(
                 padding: const EdgeInsets.all(16),
                 children: [_hata(s.error!, yenile)],
               );
+            }
             final veriler = s.data!
                 .where(
                   (t) =>
@@ -257,11 +259,12 @@ class _YeniState extends State<_Yeni> {
       );
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           bekle = false;
           hata = e.toString();
         });
+      }
     }
   }
 
@@ -280,15 +283,16 @@ class _YeniState extends State<_Yeni> {
               FutureBuilder<List<Muhendis>>(
                 future: uzmanlar,
                 builder: (ctx, s) {
-                  if (s.hasError)
+                  if (s.hasError) {
                     return _hata(
                       s.error!,
                       () => setState(() {
                         uzmanlar = widget.api.muhendisler();
                       }),
                     );
+                  }
                   if (!s.hasData) return const LinearProgressIndicator();
-                  if (s.data!.isEmpty)
+                  if (s.data!.isEmpty) {
                     return _kart([
                       _baslik('Onaylı mühendis yok'),
                       const Text(
@@ -301,6 +305,7 @@ class _YeniState extends State<_Yeni> {
                         child: const Text('Yenile'),
                       ),
                     ]);
+                  }
                   return _kart([
                     _baslik('Ziraat mühendisi'),
                     DropdownButton<int>(
@@ -360,18 +365,20 @@ class _YeniState extends State<_Yeni> {
                   FutureBuilder<List<AnalizOzeti>>(
                     future: analizler,
                     builder: (ctx, s) {
-                      if (s.hasError)
+                      if (s.hasError) {
                         return _hata(
                           s.error!,
                           () => setState(() {
                             analizler = analizApi.analizleriGetir();
                           }),
                         );
+                      }
                       if (!s.hasData) return const LinearProgressIndicator();
-                      if (s.data!.isEmpty)
+                      if (s.data!.isEmpty) {
                         return const Text(
                           'Kayıt bulunamadı. Analiz paylaşımını kapatarak devam edebilirsiniz.',
                         );
+                      }
                       return DropdownButton<int>(
                         isExpanded: true,
                         itemHeight: null,
@@ -486,8 +493,9 @@ class _DetayState extends State<_Detay> {
     return FutureBuilder<Map<String, dynamic>>(
       future: olcumler,
       builder: (ctx, s) {
-        if (s.hasError)
+        if (s.hasError) {
           return _hata(s.error!, () => setState(() => olcumler = null));
+        }
         if (!s.hasData) return const LinearProgressIndicator();
         return _kart([
           _baslik('Paylaşılan analiz'),
@@ -540,10 +548,12 @@ class _DetayState extends State<_Detay> {
           child: FutureBuilder<Talep>(
             future: veri,
             builder: (ctx, s) {
-              if (s.connectionState != ConnectionState.done)
+              if (s.connectionState != ConnectionState.done) {
                 return const Center(child: CircularProgressIndicator());
-              if (s.hasError)
+              }
+              if (s.hasError) {
                 return ListView(children: [_hata(s.error!, yenile)]);
+              }
               final t = s.data!, m = widget.muhendis;
               return ListView(
                 padding: const EdgeInsets.all(16),

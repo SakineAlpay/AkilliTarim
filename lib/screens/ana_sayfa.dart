@@ -1,5 +1,5 @@
 import 'bildirimler_ekrani.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/kimlik/kullanici.dart';
 import '../utils/renkler.dart';

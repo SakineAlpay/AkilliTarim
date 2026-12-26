@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class UygulamaRenkleri {
   static const Color anaRenk = Color(0xFF205B39);

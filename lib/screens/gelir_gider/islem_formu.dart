@@ -50,11 +50,12 @@ class _FormState extends State<_Form> {
       });
       if (mounted) Navigator.pop(context, (zaman, tarla));
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           bekle = false;
           hata = e.toString();
         });
+      }
     }
   }
 

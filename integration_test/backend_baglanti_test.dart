@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
@@ -27,7 +28,7 @@ void main() {
 
       expect(sonuc, isTrue);
 
-      print('Python sunucusuna baglanti basarili.');
+      debugPrint('Python sunucusuna baglanti basarili.');
     },
   );
 
@@ -44,12 +45,12 @@ void main() {
       expect(sonuc.tahmin, 'rice');
       expect(sonuc.oneriler, isNotEmpty);
 
-      print('Mahsul tahmini basarili.');
-      print('Algoritma: ${sonuc.algoritma}');
-      print('Tahmin: ${sonuc.tahmin}');
+      debugPrint('Mahsul tahmini basarili.');
+      debugPrint('Algoritma: ${sonuc.algoritma}');
+      debugPrint('Tahmin: ${sonuc.tahmin}');
 
       for (final oneri in sonuc.oneriler) {
-        print(
+        debugPrint(
           '${oneri.mahsulAdi}: %${oneri.skor}',
         );
       }
@@ -70,11 +71,11 @@ void main() {
       expect(sonuc.durum, 'dusuk');
       expect(sonuc.enIyiMahsul.mahsulAdi, 'rice');
 
-      print('Akilli mahsul uyari testi basarili.');
-      print('Secilen mahsul: ${sonuc.secilenMahsul}');
-      print('Mahsul skoru: %${sonuc.secilenMahsulSkoru}');
-      print('Uyary durumu: ${sonuc.uyari}');
-      print('Mesaj: ${sonuc.mesaj}');
+      debugPrint('Akilli mahsul uyari testi basarili.');
+      debugPrint('Secilen mahsul: ${sonuc.secilenMahsul}');
+      debugPrint('Mahsul skoru: %${sonuc.secilenMahsulSkoru}');
+      debugPrint('Uyary durumu: ${sonuc.uyari}');
+      debugPrint('Mesaj: ${sonuc.mesaj}');
     },
   );
 
@@ -95,9 +96,9 @@ void main() {
         greaterThanOrEqualTo(70),
       );
 
-      print('Yuksek skorlu mahsul testi basarili.');
-      print('Secilen mahsul: ${sonuc.secilenMahsul}');
-      print('Mahsul skoru: %${sonuc.secilenMahsulSkoru}');
+      debugPrint('Yuksek skorlu mahsul testi basarili.');
+      debugPrint('Secilen mahsul: ${sonuc.secilenMahsul}');
+      debugPrint('Mahsul skoru: %${sonuc.secilenMahsulSkoru}');
     },
   );
 }

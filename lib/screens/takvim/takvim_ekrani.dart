@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../models/takvim/etkinlik.dart';
 import '../../models/tarla/tarla.dart';
@@ -71,9 +71,10 @@ class _TakvimState extends State<TakvimEkrani> {
     try {
       await fn();
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(e.toString())));
+      }
     }
     if (!mounted) return;
     bekle = false;
@@ -417,11 +418,12 @@ class _FormState extends State<_Form> {
       });
       if (mounted) Navigator.pop(context, ilk);
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           hata = e.toString();
           bekle = false;
         });
+      }
     }
   }
 
@@ -461,11 +463,12 @@ class _FormState extends State<_Form> {
                 FutureBuilder<List<Tarla>>(
                   future: tarlalar,
                   builder: (ctx, s) {
-                    if (s.hasError)
+                    if (s.hasError) {
                       return TextButton(
                         onPressed: () => setState(() => tarlalar = getir()),
                         child: const Text('Tarlalar alınamadı. Tekrar dene'),
                       );
+                    }
                     if (!s.hasData) return const LinearProgressIndicator();
                     return DropdownButtonFormField<int>(
                       initialValue: tarla,

@@ -110,8 +110,7 @@ class AdminApiServisi {
       '$_baseUrl/api/admin/muhendis-basvurulari',
     ).replace(
       queryParameters: {
-        if (onayDurumu != null)
-          'onay_durumu': onayDurumu,
+        'onay_durumu': ?onayDurumu,
       },
     );
 
@@ -199,7 +198,7 @@ class AdminApiServisi {
       '$_baseUrl/api/admin/kullanicilar',
     ).replace(
       queryParameters: {
-        if (rol != null) 'rol': rol,
+        'rol': ?rol,
 
         if (aktif != null)
           'aktif': aktif.toString(),

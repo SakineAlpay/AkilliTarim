@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../config/api_config.dart';
 import '../models/hava_durumu/hava_durumu.dart';
@@ -46,12 +46,13 @@ class _KartState extends State<HavaDurumuKarti> {
           : await api.havaDurumuGetir(il: eski.il, ilce: eski.ilce);
       if (mounted) setState(() => veri = sonuc);
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           hata = e.toString();
           veri = null;
           tarlaId = null;
         });
+      }
     } finally {
       if (mounted) setState(() => bekle = false);
     }
@@ -64,12 +65,13 @@ class _KartState extends State<HavaDurumuKarti> {
           ilkVeri: veri,
           tarlaId: tarlaId,
           secildi: (sonuc, id) {
-            if (mounted)
+            if (mounted) {
               setState(() {
                 veri = sonuc;
                 tarlaId = id;
                 hata = null;
               });
+            }
           },
         ),
       ),
