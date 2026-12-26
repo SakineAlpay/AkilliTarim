@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'bolge_uyari_ekrani.dart';
 import '../profil/profil_navigasyonu.dart';
 
 import '../../models/kimlik/kullanici.dart';
@@ -174,6 +175,7 @@ class AdminAnaEkrani extends StatelessWidget {
               'Sistem genelindeki tarımsal uyarıları yönetin.',
               Icons.warning_amber_rounded,
               const Color(0xFFC94C4C),
+              hedefEkran: const BolgeUyariEkrani(),
             ),
 
             // SISTEM ISTATISTIKLERI

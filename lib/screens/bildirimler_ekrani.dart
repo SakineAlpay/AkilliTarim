@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../config/api_config.dart';
+import '../services/bolge_api.dart';
 import '../services/danismanlik/danismanlik_api_servisi.dart';
 import 'danismanlik/danismanlik_ekrani.dart';
 import '../models/takvim/etkinlik.dart';
@@ -21,6 +22,38 @@ class BildirimlerEkrani extends StatefulWidget {
 }
 
 class _BildirimlerState extends State<BildirimlerEkrani> {
+  final bolge = BolgeApi();
+  List<Uyari> uyarilar = [];
+  Future<void> uyariAc(Uyari u) async {
+    if (aciliyor) return;
+    aciliyor = true;
+    try {
+      if (!u.okundu) await bolge.oku(u);
+      if (!mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          scrollable: true,
+          title: Text(u.baslik),
+          content: Text('${u.ozet}\n\n${u.mesaj}'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Kapat'),
+            ),
+          ],
+        ),
+      );
+    } catch (e) {
+      if (mounted)
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.toString())));
+    } finally {
+      aciliyor = false;
+      if (mounted) await yukle();
+    }
+  }
+
   final api = DanismanlikApiServisi();
   List<Map<String, dynamic>> haberler = [];
   bool aciliyor = false;
@@ -59,6 +92,7 @@ class _BildirimlerState extends State<BildirimlerEkrani> {
       bekle = true;
       sorunlar.clear();
       haberler = [];
+      uyarilar = [];
       isler = [];
       planlar = [];
       izin = false;
@@ -74,6 +108,13 @@ class _BildirimlerState extends State<BildirimlerEkrani> {
       if (widget.muhendis || !mounted) return;
       final simdi = DateTime.now().toUtc().add(const Duration(hours: 3));
       await Future.wait([
+        () async {
+          try {
+            uyarilar = await bolge.liste();
+          } catch (_) {
+            sorunlar.add('Tarımsal uyarılar alınamadı.');
+          }
+        }(),
         () async {
           try {
             isler = (await TakvimApiServisi().getir(simdi))
@@ -179,12 +220,22 @@ class _BildirimlerState extends State<BildirimlerEkrani> {
               ],
               if (izin &&
                   sorunlar.isEmpty &&
+                  uyarilar.isEmpty &&
                   haberler.isEmpty &&
                   isler.isEmpty &&
                   planlar.isEmpty) ...[
                 baslik('Bekleyen bildirim yok'),
                 const Text('Gösterilecek bildirim bulunmuyor.'),
               ],
+              if (uyarilar.isNotEmpty) baslik('Tarımsal uyarılar'),
+              for (final u in uyarilar)
+                satir(
+                  Icons.warning_amber_rounded,
+                  u.baslik,
+                  [if (!u.okundu) 'Yeni', u.ozet].join(' · '),
+                  () => uyariAc(u),
+                  gec: u.seviye == 'yuksek',
+                ),
               if (haberler.isNotEmpty) baslik('Danışmanlık'),
               for (final h in haberler)
                 satir(

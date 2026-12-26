@@ -84,7 +84,7 @@ class VeritabaniTestleri(unittest.TestCase):
             AND table_type = 'BASE TABLE';
         """)
 
-        self.assertEqual(self.imlec.fetchone()[0], 19)
+        self.assertEqual(self.imlec.fetchone()[0], 21)
 
     def test_03_mahsul_sayisi(self):
         self.imlec.execute("SELECT COUNT(*) FROM mahsuller;")

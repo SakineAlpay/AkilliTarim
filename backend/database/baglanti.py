@@ -102,7 +102,7 @@ def baglantiyi_test_et():
 
             # Test sonuclari
             test_basarili = (
-                tablo_sayisi == 19
+                tablo_sayisi == 21
                 and mahsul_sayisi == 22
                 and rol_sayisi == 3
                 and mahsul_karakter_dogru
