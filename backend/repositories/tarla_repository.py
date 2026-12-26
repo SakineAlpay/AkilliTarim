@@ -17,6 +17,7 @@ class TarlaRepository:
             t.kullanici_id,
             t.mahsul_id,
             m.mahsul_adi,
+            m.mahsul_kodu,
             t.tarla_adi,
             t.il,
             t.ilce,

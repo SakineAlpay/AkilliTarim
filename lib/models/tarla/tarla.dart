@@ -3,6 +3,7 @@ class Tarla {
   final int kullaniciId;
   final int? mahsulId;
   final String? mahsulAdi;
+  final String? mahsulKodu;
   final String tarlaAdi;
   final String il;
   final String? ilce;
@@ -17,6 +18,7 @@ class Tarla {
     required this.kullaniciId,
     this.mahsulId,
     this.mahsulAdi,
+    this.mahsulKodu,
     required this.tarlaAdi,
     required this.il,
     this.ilce,
@@ -41,6 +43,7 @@ class Tarla {
       kullaniciId: json['kullanici_id'] as int,
       mahsulId: json['mahsul_id'] as int?,
       mahsulAdi: json['mahsul_adi'] as String?,
+      mahsulKodu: json['mahsul_kodu'] as String?,
       tarlaAdi: json['tarla_adi'] as String,
       il: json['il'] as String,
       ilce: json['ilce'] as String?,

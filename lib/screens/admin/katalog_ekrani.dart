@@ -341,6 +341,7 @@ class _FormState extends State<_Form> {
                       child: const Text('Seçimi geri al'),
                     ),
                   const SizedBox(height: 16),
+                  const SizedBox(height: 14),
                   TextFormField(
                     enabled: !bekle,
                     initialValue: widget.m?['mahsul_adi'],
@@ -350,6 +351,7 @@ class _FormState extends State<_Form> {
                         s!.trim().isEmpty ? 'Mahsul adı gerekli' : null,
                     onSaved: (s) => veri['mahsul_adi'] = s!.trim(),
                   ),
+                  const SizedBox(height: 14),
                   TextFormField(
                     enabled: yeni && !bekle,
                     initialValue: widget.m?['mahsul_kodu'],
@@ -372,6 +374,7 @@ class _FormState extends State<_Form> {
                       }
                     },
                   ),
+                  const SizedBox(height: 14),
                   TextFormField(
                     enabled: !bekle,
                     initialValue: widget.m?['aciklama'],

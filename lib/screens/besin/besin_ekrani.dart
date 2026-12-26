@@ -207,8 +207,16 @@ class _Ekran extends State<BesinEkrani> {
           ),
           for (int i = 0; i < 3; i++) alan(i),
           const SizedBox(height: 14),
-          const Text(
-            'Referanslar genel toprak değerlendirmesi içindir. Mahsule özel gübre dozu hesaplanmaz.',
+          Text(
+            const {
+                  'apple',
+                  'apricot',
+                  'peach',
+                  'cherry',
+                  'pear',
+                }.contains(t.mahsulKodu)
+                ? 'Genel sonuca ek olarak meyve bahçeleri için Olsen P ve amonyum asetat K karşılaştırması gösterilir.'
+                : 'Bu mahsulde yalnızca genel toprak referansı mevcut. Gübre dozu hesaplanmaz.',
             style: TextStyle(fontSize: 13),
           ),
           const SizedBox(height: 12),
@@ -351,7 +359,13 @@ class _Sonuc extends StatelessWidget {
           _kart([
             _baslik('Genel değerlendirme'),
             const SizedBox(height: 8),
-            Text(b.metin),
+            Text(b.metin.split('\n\nMahsul karşılaştırması\n').first),
+            if (b.metin.contains('\n\nMahsul karşılaştırması\n')) ...[
+              const Divider(height: 28),
+              _baslik('Mahsul karşılaştırması'),
+              const SizedBox(height: 8),
+              Text(b.metin.split('\n\nMahsul karşılaştırması\n').last),
+            ],
           ]),
         ],
       ),

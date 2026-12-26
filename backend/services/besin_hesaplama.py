@@ -33,3 +33,26 @@ def besin_degerlendir(*, toplam_azot_yuzde, olsen_p_mg_kg, degisebilir_k_mg_kg):
                  "Gübreleme kararını mahsul ve laboratuvar raporuyla birlikte değerlendirin.")
     sonuc["oneri_metni"] = " ".join(metin)
     return sonuc
+
+
+# WSU Production Guide, Table 1. https://cpg.treefruit.wsu.edu/nutrients/applications
+def bahce_karsilastir(kod, sonuc):
+    if kod not in {"apple", "apricot", "peach", "cherry", "pear"}:
+        return "Bu mahsul için ayrıca doğrulanmış bir aralık yok. Yalnızca genel toprak sınıfları gösterildi."
+
+    def sinif(x, dusuk, alt, ust, fazla):
+        if x < dusuk:
+            return "düşük"
+        if x > fazla:
+            return "yüksek"
+        if alt <= x <= ust:
+            return "uygun aralıkta"
+        return "ara bölgede (kesin sınıf yok)"
+
+    p = sinif(sonuc["fosfor"], 10, 15, 40, 50)
+    k = sinif(sonuc["potasyum"], 120, 150, 250, 300)
+    return (f"Olsen P {p} (uygun 15–40 mg/kg). "
+            f"Potasyum yalnızca amonyum asetat yöntemi kullanıldıysa {k} "
+            "(uygun 150–250 mg/kg). Farklı yöntemde bu karşılaştırmayı kullanmayın. "
+            "Azot için yalnızca genel sınıf gösterildi. Kaynak WSU, Washington meyve bahçeleri, "
+            "Tablo 1. Yerel kalibrasyon veya gübre dozu değildir.")

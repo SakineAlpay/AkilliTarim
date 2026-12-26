@@ -1,3 +1,4 @@
+from services.besin_hesaplama import bahce_karsilastir
 from contextlib import closing, contextmanager
 from psycopg2.extras import RealDictCursor
 from database.baglanti import baglanti_olustur
@@ -26,13 +27,16 @@ class BesinRepository:
 
     def kaydet(self, kullanici_id, tarla_id, mahsul_id, sonuc):
         with self._imlec() as c:
-            c.execute("""SELECT t.tarla_id FROM tarlalar t
+            c.execute("""SELECT t.tarla_id, m.mahsul_kodu FROM tarlalar t
                 JOIN mahsuller m ON m.mahsul_id=t.mahsul_id
                 WHERE t.kullanici_id=%s AND t.tarla_id=%s AND t.mahsul_id=%s
                 AND t.aktif AND m.aktif FOR SHARE OF t,m""",
                 (kullanici_id,tarla_id,mahsul_id))
-            if c.fetchone() is None:
+            tarla = c.fetchone()
+            if tarla is None:
                 return None
+            ek = bahce_karsilastir(tarla["mahsul_kodu"], sonuc)
+            sonuc = {**sonuc, "oneri_metni": sonuc["oneri_metni"] + "\n\nMahsul karşılaştırması\n" + ek}
             c.execute("""INSERT INTO besin_degerlendirmeleri
                 (kullanici_id,tarla_id,mahsul_id,azot,fosfor,potasyum,
                  azot_durumu,fosfor_durumu,potasyum_durumu,oneri_metni)

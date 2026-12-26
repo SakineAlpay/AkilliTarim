@@ -7,6 +7,22 @@ import '../../services/tarla/tarla_api_servisi.dart';
 import '../../config/api_config.dart';
 import '../../utils/renkler.dart';
 
+// FAO 56, Table 22 https://www.fao.org/4/x0490e/x0490e0e.htm
+const sulamaOranlari = <String, double>{
+  'apple': 0.50,
+  'apricot': 0.50,
+  'peach': 0.50,
+  'pear': 0.50,
+  'cherry': 0.50,
+  'cotton': 0.65,
+  'coffee': 0.40,
+  'orange': 0.50,
+  'lentil': 0.50,
+  'mungbean': 0.45,
+  'kidneybeans': 0.45,
+  'chickpea': 0.50,
+};
+
 class SulamaEkrani extends StatefulWidget {
   const SulamaEkrani({super.key});
   @override
@@ -74,10 +90,14 @@ class _SulamaState extends State<SulamaEkrani> {
     tarla = t;
     sonuc = null;
     hata = null;
+    form.currentState?.reset();
     for (final c in kutular) {
       c.clear();
     }
-    form.currentState?.reset();
+    final oran = sulamaOranlari[t?.mahsulKodu];
+    if (oran != null) {
+      kutular[4].text = oran.toStringAsFixed(2).replaceAll('.', ',');
+    }
   }
 
   Future<void> yenile() => calis(() async {
@@ -328,6 +348,15 @@ class _SulamaState extends State<SulamaEkrani> {
                     const Text(
                       'Toprak analizi ve mahsul bilgilerinizi kullanın. Sıcaklık ve yağış otomatik alınır.',
                     ),
+                    const SizedBox(height: 12),
+                    if (sulamaOranlari.containsKey(t.mahsulKodu))
+                      Text(
+                        'FAO 56 • Tablo 22 — ${t.mahsulAdi} için başlangıç oranı %${(100 * sulamaOranlari[t.mahsulKodu]!).round()}. Günlük bitki su tüketimi yaklaşık 5 mm varsayılır. Yerel ölçümünüze göre değiştirebilirsiniz.',
+                      )
+                    else
+                      const Text(
+                        'Bu mahsule otomatik oran atanmadı. Yerel olarak doğrulanmış tüketim oranını girin.',
+                      ),
                     for (int i = 0; i < 5; i++) kutu(i),
                     const SizedBox(height: 16),
                     const Text(
