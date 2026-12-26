@@ -62,6 +62,8 @@ def baglantiyi_test_et():
             # Mahsul sayisi
             imlec.execute("SELECT COUNT(*) FROM mahsuller;")
             mahsul_sayisi = imlec.fetchone()[0]
+            imlec.execute("SELECT COUNT(DISTINCT mahsul_kodu) FROM mahsuller WHERE mahsul_kodu IN ('apple', 'banana', 'blackgram', 'chickpea', 'coconut', 'coffee', 'cotton', 'grapes', 'jute', 'kidneybeans', 'lentil', 'maize', 'mango', 'mothbeans', 'mungbean', 'muskmelon', 'orange', 'papaya', 'pigeonpeas', 'pomegranate', 'rice', 'watermelon');")
+            model_sayisi = imlec.fetchone()[0]
 
             # Kullanici sayisi
             imlec.execute("SELECT COUNT(*) FROM kullanicilar;")
@@ -103,7 +105,7 @@ def baglantiyi_test_et():
             # Test sonuclari
             test_basarili = (
                 tablo_sayisi == 21
-                and mahsul_sayisi == 22
+                and model_sayisi == 22
                 and rol_sayisi == 3
                 and mahsul_karakter_dogru
                 and rol_karakter_dogru

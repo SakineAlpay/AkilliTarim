@@ -87,7 +87,7 @@ class VeritabaniTestleri(unittest.TestCase):
         self.assertEqual(self.imlec.fetchone()[0], 21)
 
     def test_03_mahsul_sayisi(self):
-        self.imlec.execute("SELECT COUNT(*) FROM mahsuller;")
+        self.imlec.execute("SELECT COUNT(DISTINCT mahsul_kodu) FROM mahsuller WHERE mahsul_kodu IN ('apple', 'banana', 'blackgram', 'chickpea', 'coconut', 'coffee', 'cotton', 'grapes', 'jute', 'kidneybeans', 'lentil', 'maize', 'mango', 'mothbeans', 'mungbean', 'muskmelon', 'orange', 'papaya', 'pigeonpeas', 'pomegranate', 'rice', 'watermelon');")
         self.assertEqual(self.imlec.fetchone()[0], 22)
 
     def test_04_rol_sayisi(self):

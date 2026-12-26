@@ -1,3 +1,4 @@
+import '../../widgets/mahsul_fotografi.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../models/rehber/rehber.dart';
@@ -287,7 +288,7 @@ class _RehberDetayEkraniState extends State<RehberDetayEkrani> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.eco_outlined, color: Colors.white, size: 42),
+          ClipRRect(borderRadius: BorderRadius.circular(14), child: mahsulFotografi(rehber.gorselYolu, boy: 120, en: double.infinity)),
           const SizedBox(height: 14),
           Text(
             rehber.baslik,

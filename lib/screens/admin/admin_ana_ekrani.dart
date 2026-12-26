@@ -1,3 +1,4 @@
+import 'katalog_ekrani.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'bolge_uyari_ekrani.dart';
@@ -156,6 +157,14 @@ class AdminAnaEkrani extends StatelessWidget {
             ),
 
             // MAHSUL YONETIMI
+            _yonetimKarti(
+              context,
+              'Mahsul Yönetimi',
+              'Mahsul ekleyin, düzenleyin ve model desteğini inceleyin.',
+              Icons.eco_outlined,
+              const Color(0xFF29745A),
+              hedefEkran: const KatalogEkrani(),
+            ),
             _yonetimKarti(
   context,
   'Mahsul Rehberi Onayları',

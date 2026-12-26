@@ -293,6 +293,8 @@ def uygulama_olustur():
     app.register_blueprint(sulama_routes_olustur())
     app.register_blueprint(besin_routes_olustur())
     app.register_blueprint(danismanlik_routes_olustur())
+    from routes.katalog import katalog_olustur
+    app.register_blueprint(katalog_olustur(tahmin_servisi.model.classes_))
     app.register_blueprint(bolge_bp)
     return app
 

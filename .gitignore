@@ -67,3 +67,4 @@ backend/database/yedekler/
 
 # Python cache
 .pytest_cache/
+/backend/static/mahsuller/
